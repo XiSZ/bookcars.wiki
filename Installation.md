@@ -314,11 +314,19 @@ sudo ufw allow 443/tcp
 sudo ufw allow 3000/tcp
 ```
 
-11. Finally deploy BookCars:
+11. Deploy BookCars:
 ```
 bc-deploy all
 ```
 
 BookCars backend is accessible on port 3000 and the frontend is accessible on port 80 or 443 if SSL is enabled.
+
+12. Create an admin user by navigating to hostname:3000/sign-up
+
+13. Open backend/src/App.js and comment this line to secure the backend:
+```
+<Route exact path='/sign-up' element={<Signup />} />
+```
+
 
 To change currency, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Change-Currency).
