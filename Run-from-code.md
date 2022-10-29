@@ -1,0 +1,197 @@
+Below are the instructions to run BookCars from code.
+
+# Prerequisites
+
+Install git, Node.js, nginx on Linux or IIS on Windows, MongoDB and mongosh.
+
+Configure MongoDB:
+```
+mongosh
+
+```
+Create admin user:
+```
+db = db.getSiblingDB('admin')
+db.createUser({ user: "admin" , pwd: "PASSWORD", roles: ["userAdminAnyDatabase", "dbAdminAnyDatabase", "readWriteAnyDatabase"]})
+```
+
+Replace PASSWORD with a strong password.
+
+Secure MongoDB by changing mongod.conf as follows:
+```
+net:
+  port: 27017
+  bindIp: 0.0.0.0
+
+security:
+  authorization: enabled
+```
+
+Restart MongoDB service.
+
+# Instructions
+
+1. Clone BookCars repo:
+```
+cd /opt
+sudo git clone https://github.com/aelassas/bookcars.git
+```
+
+2. Add api/.env file:
+
+```
+NODE_ENV = production
+BC_PORT = 4002
+BC_HTTPS = false
+BC_PRIVATE_KEY = /etc/ssl/bookcars.com.key
+BC_CERTIFICATE = /etc/ssl/bookcars.com.crt
+BC_DB_HOST = 127.0.0.1
+BC_DB_PORT = 27017
+BC_DB_SSL = false
+BC_DB_SSL_KEY = /etc/ssl/bookcars.com.key
+BC_DB_SSL_CERT = /etc/ssl/bookcars.com.crt
+BC_DB_SSL_CA = /etc/ssl/bookcars.com.ca.pem
+BC_DB_DEBUG = false
+BC_DB_APP_NAME = bookcars
+BC_DB_AUTH_SOURCE = admin
+BC_DB_USERNAME = admin
+BC_DB_PASSWORD = PASSWORD
+BC_DB_NAME = bookcars
+BC_JWT_SECRET = SECRET
+BC_JWT_EXPIRE_AT = 86400
+BC_TOKEN_EXPIRE_AT = 86400
+BC_SMTP_HOST = in-v3.mailjet.com
+BC_SMTP_PORT = 587
+BC_SMTP_USER = USER
+BC_SMTP_PASS = PASSWORD
+BC_SMTP_FROM = admin@bookcars.com
+BC_ADMIN_EMAIL = admin@bookcars.com
+BC_CDN_USERS = /var/www/bookcars/cdn/users
+BC_CDN_TEMP_USERS = /var/www/bookcars/cdn/temp/users
+BC_CDN_CARS = /var/www/bookcars/cdn/cars
+BC_CDN_TEMP_CARS = /var/www/bookcars/cdn/temp/cars
+BC_DEFAULT_LANGUAGE = en
+BC_BACKEND_HOST = http://localhost:3000/
+BC_FRONTEND_HOST = http://localhost:3001/
+BC_MINIMUM_AGE = 21
+BC_EXPO_ACCESS_TOKEN = TOKEN
+```
+
+You must configure the following options:
+```
+BC_DB_PASSWORD
+BC_SMTP_USER
+BC_SMTP_PASS
+BC_SMTP_FROM
+BC_ADMIN_EMAIL
+BC_BACKEND_HOST
+BC_FRONTEND_HOST
+BC_EXPO_ACCESS_TOKEN
+```
+
+3. Add backend/.env file:
+```
+PORT = 3000
+REACT_APP_NODE_ENV = development
+REACT_APP_BC_API_HOST = http://localhost:4002
+REACT_APP_BC_RECAPTCHA_SITE_KEY = GOOGLE_RECAPTCHA_SITE_KEY 
+REACT_APP_BC_DEFAULT_LANGUAGE = en
+REACT_APP_BC_PAGE_SIZE = 30
+REACT_APP_BC_CARS_PAGE_SIZE = 15
+REACT_APP_BC_BOOKINGS_PAGE_SIZE = 20
+REACT_APP_BC_CDN_USERS = http://localhost/cdn/users
+REACT_APP_BC_CDN_TEMP_USERS = http://localhost/cdn/temp/users
+REACT_APP_BC_CDN_CARS = http://localhost/cdn/cars
+REACT_APP_BC_CDN_TEMP_CARS = http://localhost/cdn/temp/cars
+REACT_APP_BC_COMAPANY_IMAGE_WIDTH = 60
+REACT_APP_BC_COMAPANY_IMAGE_HEIGHT = 30
+REACT_APP_BC_CAR_IMAGE_WIDTH = 300
+REACT_APP_BC_CAR_IMAGE_HEIGHT = 200
+REACT_APP_BC_APP_TYPE = backend
+REACT_APP_BC_MINIMUM_AGE = 21
+```
+
+You must configure the following options:
+```
+REACT_APP_BC_API_HOST
+REACT_APP_BC_RECAPTCHA_SITE_KEY
+REACT_APP_BC_CDN_USERS
+REACT_APP_BC_CDN_TEMP_USERS
+REACT_APP_BC_CDN_CARS
+REACT_APP_BC_CDN_TEMP_CARS
+```
+
+
+4. Add frontend/.env file:
+```
+PORT = 3001
+REACT_APP_NODE_ENV = development
+REACT_APP_BC_API_HOST = http://localhost:4002
+REACT_APP_BC_RECAPTCHA_SITE_KEY = GOOGLE_RECAPTCHA_SITE_KEY
+REACT_APP_BC_DEFAULT_LANGUAGE = en
+REACT_APP_BC_PAGE_SIZE = 30
+REACT_APP_BC_CARS_PAGE_SIZE = 15
+REACT_APP_BC_BOOKINGS_PAGE_SIZE = 20
+REACT_APP_BC_CDN_USERS = http://localhost/cdn/users
+REACT_APP_BC_CDN_CARS = http://localhost/cdn/cars
+REACT_APP_BC_COMAPANY_IMAGE_WIDTH = 60
+REACT_APP_BC_COMAPANY_IMAGE_HEIGHT = 30
+REACT_APP_BC_CAR_IMAGE_WIDTH = 300
+REACT_APP_BC_CAR_IMAGE_HEIGHT = 200
+REACT_APP_BC_APP_TYPE = frontend
+REACT_APP_BC_MINIMUM_AGE = 21
+```
+
+You must configure the following options:
+```
+REACT_APP_BC_API_HOST
+REACT_APP_BC_RECAPTCHA_SITE_KEY
+REACT_APP_BC_CDN_USERS
+REACT_APP_BC_CDN_CARS
+```
+
+5. If you want to use the mobile app, you must add mobile/.env:
+```
+BC_API_HOST = http://localhost:4002
+BC_RECAPTCHA_SITE_KEY = GOOGLE_RECAPTCHA_SITE_KEY
+BC_DEFAULT_LANGUAGE = en
+BC_PAGE_SIZE = 20
+BC_CARS_PAGE_SIZE = 8
+BC_BOOKINGS_PAGE_SIZE = 8
+BC_CDN_USERS = http://localhost/cdn/users
+BC_CDN_CARS = http://localhost/cdn/cars
+BC_COMAPANY_IMAGE_WIDTH = 60
+BC_COMAPANY_IMAGE_HEIGHT = 30
+BC_CAR_IMAGE_WIDTH = 300
+BC_CAR_IMAGE_HEIGHT = 200
+BC_APP_TYPE = frontend
+BC_MINIMUM_AGE = 21
+```
+
+You must configure the following options:
+```
+BC_API_HOST
+BC_RECAPTCHA_SITE_KEY
+BC_CDN_USERS
+BC_CDN_CARS
+```
+
+6. Configure http://localhost/cdn
+
+* On Windows, install IIS and create C:\inetpub\wwwroot\cdn folder.
+* On Linux, install Nginx and add cdn folder by changing /etc/nginx/sites-available/default as follows:
+```
+server {
+    listen 80 default_server;
+    server_name _;
+    
+    ...
+
+    location /cdn {
+      alias /var/www/cdn;
+    }
+}
+```
+
+
+
