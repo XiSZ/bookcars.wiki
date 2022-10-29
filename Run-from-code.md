@@ -193,5 +193,7 @@ server {
 }
 ```
 
+To change currency, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Change-Currency).
+
 
 
