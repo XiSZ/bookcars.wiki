@@ -43,7 +43,7 @@ sudo systemctl restart mongod.service
 sudo systemctl status mongod.service
 ```
 
-## Installation Instructions
+## Instructions
 
 1. Clone BookCars repo:
 ```
