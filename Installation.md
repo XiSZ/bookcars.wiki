@@ -1,0 +1,322 @@
+# Installation (Ubuntu Linux)
+
+## Prerequisites
+
+1. Install [git](https://github.com/git-guides/install-git), [Node.js](https://github.com/nodesource/distributions/blob/master/README.md#debinstall), [nginx](https://ubuntu.com/tutorials/install-and-configure-nginx#1-overview), [MongoDB](https://www.mongodb.com/docs/manual/tutorial/install-mongodb-on-ubuntu/) and [mongosh](https://www.mongodb.com/docs/mongodb-shell/install/).
+
+2. Configure MongoDB:
+
+```
+mongosh
+```
+
+Create admin user:
+
+```
+db = db.getSiblingDB('admin')
+db.createUser({ user: "admin" , pwd: "PASSWORD", roles: ["userAdminAnyDatabase", "dbAdminAnyDatabase", "readWriteAnyDatabase"]})
+```
+
+Replace PASSWORD with a strong password.
+
+Secure MongoDB:
+
+```
+sudo nano /etc/mongod.conf
+```
+
+Change configuration as follows:
+
+```
+net:
+  port: 27017
+  bindIp: 0.0.0.0
+
+security:
+  authorization: enabled
+```
+
+Restart MongoDB service:
+
+```
+sudo systemctl restart mongod.service
+sudo systemctl status mongod.service
+```
+
+## Installation Instructions
+
+1. Clone BookCars repo:
+```
+cd /opt
+sudo git clone https://github.com/aelassas/bookcars.git
+```
+
+2. Add permissions:
+```
+sudo chown -R $USER:$USER /opt/bookcars
+sudo chmod -R +x /opt/bookcars/__scripts
+```
+
+3. Create deployment shortcut:
+```
+sudo ln -s /opt/bookcars/__scripts/bc-deploy.sh /usr/local/bin/bc-deploy
+```
+
+4. Create BookCars services:
+```
+sudo cp /opt/bookcars/__services/bookcars.service /etc/systemd/system
+sudo systemctl enable bookcars.service
+
+sudo cp /opt/bookcars/__services/bookcars-backend.service /etc/systemd/system
+sudo systemctl enable bookcars.service
+
+sudo cp /opt/bookcars/__services/bookcars-frontend.service /etc/systemd/system
+sudo systemctl enable bookcars.service
+```
+
+5. Add /opt/bookcars/api/.env file:
+
+```
+NODE_ENV = production
+BC_PORT = 4002
+BC_HTTPS = false
+BC_PRIVATE_KEY = /etc/ssl/bookcars.com.key
+BC_CERTIFICATE = /etc/ssl/bookcars.com.crt
+BC_DB_HOST = 127.0.0.1
+BC_DB_PORT = 27017
+BC_DB_SSL = false
+BC_DB_SSL_KEY = /etc/ssl/bookcars.com.key
+BC_DB_SSL_CERT = /etc/ssl/bookcars.com.crt
+BC_DB_SSL_CA = /etc/ssl/bookcars.com.ca.pem
+BC_DB_DEBUG = false
+BC_DB_APP_NAME = bookcars
+BC_DB_AUTH_SOURCE = admin
+BC_DB_USERNAME = admin
+BC_DB_PASSWORD = PASSWORD
+BC_DB_NAME = bookcars
+BC_JWT_SECRET = SECRET
+BC_JWT_EXPIRE_AT = 86400
+BC_TOKEN_EXPIRE_AT = 86400
+BC_SMTP_HOST = in-v3.mailjet.com
+BC_SMTP_PORT = 587
+BC_SMTP_USER = USER
+BC_SMTP_PASS = PASSWORD
+BC_SMTP_FROM = admin@bookcars.com
+BC_ADMIN_EMAIL = admin@bookcars.com
+BC_CDN_USERS = /var/www/bookcars/cdn/users
+BC_CDN_TEMP_USERS = /var/www/bookcars/cdn/temp/users
+BC_CDN_CARS = /var/www/bookcars/cdn/cars
+BC_CDN_TEMP_CARS = /var/www/bookcars/cdn/temp/cars
+BC_DEFAULT_LANGUAGE = en
+BC_BACKEND_HOST = https://bookcars.com:81/
+BC_FRONTEND_HOST = https://bookcars.com/
+BC_MINIMUM_AGE = 21
+BC_EXPO_ACCESS_TOKEN = TOKEN
+```
+
+You must configure the following options:
+```
+BC_DB_PASSWORD
+BC_SMTP_USER
+BC_SMTP_PASS
+BC_SMTP_FROM
+BC_ADMIN_EMAIL
+BC_BACKEND_HOST
+BC_FRONTEND_HOST
+BC_EXPO_ACCESS_TOKEN
+```
+
+If you want to enable SSL, You must configure the following options:
+```
+BC_HTTPS = true
+BC_PRIVATE_KEY
+BC_CERTIFICATE
+```
+
+6. Add /opt/bookcars/backend/.env file:
+```
+PORT = 3000
+REACT_APP_NODE_ENV = production
+REACT_APP_BC_API_HOST = https://bookcars.com:4002
+REACT_APP_BC_RECAPTCHA_SITE_KEY = GOOGLE_RECAPTCHA_SITE_KEY 
+REACT_APP_BC_DEFAULT_LANGUAGE = en
+REACT_APP_BC_PAGE_SIZE = 30
+REACT_APP_BC_CARS_PAGE_SIZE = 15
+REACT_APP_BC_BOOKINGS_PAGE_SIZE = 20
+REACT_APP_BC_CDN_USERS = https://bookcars.com/cdn/users
+REACT_APP_BC_CDN_TEMP_USERS = https://bookcars.com/cdn/temp/users
+REACT_APP_BC_CDN_CARS = https://bookcars.com/cdn/cars
+REACT_APP_BC_CDN_TEMP_CARS = https://bookcars.com/cdn/temp/cars
+REACT_APP_BC_COMAPANY_IMAGE_WIDTH = 60
+REACT_APP_BC_COMAPANY_IMAGE_HEIGHT = 30
+REACT_APP_BC_CAR_IMAGE_WIDTH = 300
+REACT_APP_BC_CAR_IMAGE_HEIGHT = 200
+REACT_APP_BC_APP_TYPE = backend
+REACT_APP_BC_MINIMUM_AGE = 21
+```
+
+You must configure the following options:
+```
+REACT_APP_BC_API_HOST
+REACT_APP_BC_RECAPTCHA_SITE_KEY
+REACT_APP_BC_CDN_USERS
+REACT_APP_BC_CDN_TEMP_USERS
+REACT_APP_BC_CDN_CARS
+REACT_APP_BC_CDN_TEMP_CARS
+```
+
+
+7. Add /opt/bookcars/frontend/.env file:
+```
+PORT = 3001
+REACT_APP_NODE_ENV = production
+REACT_APP_BC_API_HOST = https://bookcars.com:4002
+REACT_APP_BC_RECAPTCHA_SITE_KEY = GOOGLE_RECAPTCHA_SITE_KEY
+REACT_APP_BC_DEFAULT_LANGUAGE = en
+REACT_APP_BC_PAGE_SIZE = 30
+REACT_APP_BC_CARS_PAGE_SIZE = 15
+REACT_APP_BC_BOOKINGS_PAGE_SIZE = 20
+REACT_APP_BC_CDN_USERS = https://bookcars.com/cdn/users
+REACT_APP_BC_CDN_CARS = https://bookcars.com/cdn/cars
+REACT_APP_BC_COMAPANY_IMAGE_WIDTH = 60
+REACT_APP_BC_COMAPANY_IMAGE_HEIGHT = 30
+REACT_APP_BC_CAR_IMAGE_WIDTH = 300
+REACT_APP_BC_CAR_IMAGE_HEIGHT = 200
+REACT_APP_BC_APP_TYPE = frontend
+REACT_APP_BC_MINIMUM_AGE = 21
+```
+
+You must configure the following options:
+```
+REACT_APP_BC_API_HOST
+REACT_APP_BC_RECAPTCHA_SITE_KEY
+REACT_APP_BC_CDN_USERS
+REACT_APP_BC_CDN_CARS
+```
+
+8. If you want to use the mobile app, you must add mobile/.env:
+```
+BC_API_HOST = https://bookcars.com:4002
+BC_RECAPTCHA_SITE_KEY = GOOGLE_RECAPTCHA_SITE_KEY
+BC_DEFAULT_LANGUAGE = en
+BC_PAGE_SIZE = 20
+BC_CARS_PAGE_SIZE = 8
+BC_BOOKINGS_PAGE_SIZE = 8
+BC_CDN_USERS = https://bookcars.com/cdn/users
+BC_CDN_CARS = https://bookcars.com/cdn/cars
+BC_COMAPANY_IMAGE_WIDTH = 60
+BC_COMAPANY_IMAGE_HEIGHT = 30
+BC_CAR_IMAGE_WIDTH = 300
+BC_CAR_IMAGE_HEIGHT = 200
+BC_APP_TYPE = frontend
+BC_MINIMUM_AGE = 21
+```
+
+You must configure the following options:
+```
+BC_API_HOST
+BC_RECAPTCHA_SITE_KEY
+BC_CDN_USERS
+BC_CDN_CARS
+```
+
+9. Configure nginx:
+```
+sudo nano /etc/nginx/sites-available/default
+```
+
+Change the configuration as follows for the frontend:
+```
+server {
+    root /var/www/bookcars/frontend;
+    #listen 443 http2 ssl default_server;
+    listen 80 default_server;
+    server_name _;
+    
+    #ssl_certificate_key /etc/ssl/bookcars.com.key;
+    #ssl_certificate /etc/ssl/bookcars.com.pem;
+
+    access_log /var/log/nginx/bookcars.frontend.access.log;
+    error_log /var/log/nginx/bookcars.frontend.error.log;
+
+    index index.html;
+
+    location / {
+      try_files $uri /index.html =404;
+    }
+
+    location /cdn {
+      alias /var/www/cdn;
+    }
+
+    location ~ .(static)/(js|css|media)/(.+)$ {
+      try_files $uri $uri/ /$1/$2/$3;
+    }
+}
+```
+
+If you want to enable SSL, uncomment these lines:
+```
+#listen 443 http2 ssl default_server;
+#ssl_certificate_key /etc/ssl/bookcars.com.key;
+#ssl_certificate /etc/ssl/bookcars.com.pem;
+```
+
+Change the configuration as follows for the backend:
+```
+server {
+    root /var/www/bookcars.ma/backend;
+    #listen 3000 http2 ssl default_server;
+    listen 3000 default_server;
+    server_name _;
+
+    #ssl_certificate_key /etc/ssl/bookcars.com.key;
+    #ssl_certificate /etc/ssl/bookcars.com.pem;
+
+    #error_page 497 301 =307 https://$host:$server_port$request_uri;
+
+    access_log /var/log/nginx/bookcars.backend.access.log;
+    error_log /var/log/nginx/bookcars.backend.error.log;
+
+    index index.html;
+
+    location / {
+      try_files $uri /index.html =404;  
+    }
+
+    location ~ .(static)/(js|css|media)/(.+)$ {
+      try_files $uri $uri/ /$1/$2/$3;
+    }
+}
+```
+
+If you want to enable SSL, uncomment these lines:
+```
+#listen 3000 http2 ssl default_server;
+#ssl_certificate_key /etc/ssl/bookcars.com.key;
+#ssl_certificate /etc/ssl/bookcars.com.pem;
+#error_page 497 301 =307 https://$host:$server_port$request_uri;
+```
+
+Then, check nginx configuration and start nginx service:
+```
+sudo nginx -t
+sudo systemctl restart nginx.service
+sudo systemctl status nginx.service
+```
+
+10. enable firewall and open BookCars ports:
+```
+sudo ufw enable
+sudo ufw allow 4002/tcp
+sudo ufw allow 80/tcp
+sudo ufw allow 443/tcp
+sudo ufw allow 3000/tcp
+```
+
+11. Finally deploy BookCars:
+```
+bc-deploy all
+```
+
+BookCars backend is accessible on port 3000 and the frontend is accessible on port 80 or 443 if SSL is enabled.
