@@ -320,3 +320,5 @@ bc-deploy all
 ```
 
 BookCars backend is accessible on port 3000 and the frontend is accessible on port 80 or 443 if SSL is enabled.
+
+To change currency, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Change-Currency).
