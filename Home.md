@@ -1,1 +1,1 @@
-Welcome to the bookcars wiki!
+Welcome to the BookCars wiki!
