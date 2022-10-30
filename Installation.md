@@ -68,10 +68,10 @@ sudo cp /opt/bookcars/__services/bookcars.service /etc/systemd/system
 sudo systemctl enable bookcars.service
 
 sudo cp /opt/bookcars/__services/bookcars-backend.service /etc/systemd/system
-sudo systemctl enable bookcars.service
+sudo systemctl enable bookcars-backend.service
 
 sudo cp /opt/bookcars/__services/bookcars-frontend.service /etc/systemd/system
-sudo systemctl enable bookcars.service
+sudo systemctl enable bookcars-frontend.service
 ```
 
 5. Add /opt/bookcars/api/.env file:
