@@ -33,7 +33,6 @@ Restart MongoDB service.
 
 1. Clone BookCars repo:
 ```
-cd /opt
 sudo git clone https://github.com/aelassas/bookcars.git
 ```
 
@@ -192,6 +191,8 @@ server {
     }
 }
 ```
+
+7. Create an admin user from http://localhost:3000/sign-up
 
 To change currency, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Change-Currency).
 
