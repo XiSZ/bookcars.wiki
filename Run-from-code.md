@@ -40,7 +40,7 @@ sudo git clone https://github.com/aelassas/bookcars.git
 2. Add api/.env file:
 
 ```
-NODE_ENV = production
+NODE_ENV = development
 BC_PORT = 4002
 BC_HTTPS = false
 BC_PRIVATE_KEY = /etc/ssl/bookcars.com.key
