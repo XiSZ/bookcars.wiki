@@ -195,6 +195,3 @@ server {
 7. Create an admin user from http://localhost:3000/sign-up
 
 To change currency, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Change-Currency).
-
-
-
