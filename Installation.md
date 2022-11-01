@@ -328,5 +328,4 @@ BookCars backend is accessible on port 3000 and the frontend is accessible on po
 <Route exact path='/sign-up' element={<Signup />} />
 ```
 
-
 To change currency, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Change-Currency).
