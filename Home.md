@@ -1,6 +1,10 @@
 Welcome to the BookCars wiki!
 
+<img src="https://bookcars.github.io/content/bookcars.drawio.png" alt="" width="500" />
+
 BookCars is an open source car rental platform, supplier oriented, with a backend for managing car fleet and booking, a frontend and a mobile app for car rental.
+
+<img src="https://bookcars.github.io/content/bookcars-architecture.drawio.png" alt="" width="500" />
 
 BookCars API is built with Node.js, Express and MongoDB.
 
