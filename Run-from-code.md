@@ -195,3 +195,12 @@ server {
 7. Create an admin user from http://localhost:3000/sign-up
 
 To change currency, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Change-Currency).
+
+8. To run mobile app simply download Expo app on you device and run the following commands from ./mobile folder:
+
+```
+npm install
+npm start
+```
+
+To change currency, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Change-Currency).
