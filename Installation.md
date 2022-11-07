@@ -62,16 +62,10 @@ sudo chmod -R +x /opt/bookcars/__scripts
 sudo ln -s /opt/bookcars/__scripts/bc-deploy.sh /usr/local/bin/bc-deploy
 ```
 
-4. Create BookCars services:
+4. Create BookCars service:
 ```
 sudo cp /opt/bookcars/__services/bookcars.service /etc/systemd/system
 sudo systemctl enable bookcars.service
-
-sudo cp /opt/bookcars/__services/bookcars-backend.service /etc/systemd/system
-sudo systemctl enable bookcars-backend.service
-
-sudo cp /opt/bookcars/__services/bookcars-frontend.service /etc/systemd/system
-sudo systemctl enable bookcars-frontend.service
 ```
 
 5. Add /opt/bookcars/api/.env file:
