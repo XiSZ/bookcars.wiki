@@ -177,7 +177,7 @@ BC_CDN_CARS
 
 6. Configure http://localhost/cdn
 
-* On Windows, install IIS and create C:\inetpub\wwwroot\cdn folder.
+* On Windows, install IIS and create C:\inetpub\wwwroot\cdn\bookcars folder.
 * On Linux, install Nginx and add cdn folder by changing /etc/nginx/sites-available/default as follows:
 ```
 server {
