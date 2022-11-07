@@ -7,7 +7,6 @@ Install git, Node.js, nginx on Linux or IIS on Windows, MongoDB and mongosh.
 Configure MongoDB:
 ```
 mongosh
-
 ```
 Create admin user:
 ```
