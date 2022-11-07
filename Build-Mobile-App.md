@@ -18,7 +18,7 @@ If you don't have an Expo [account](https://expo.dev), you'll need to create one
 
 * Follow this [guide](https://docs.expo.dev/push-notifications/using-fcm/) to set up BookCars mobile app to get push notifications using your own FCM credentials.
 
-* Create an Expo Access Token from expo [expo.dev](https://expo.dev) (Account Settings > Access Tokens) and set api/.env BC_EXPO_ACCESS_TOKEN setting:
+* Create an Expo Access Token from [expo.dev](https://expo.dev) (Account Settings > Access Tokens) and set api/.env BC_EXPO_ACCESS_TOKEN setting:
 ```
 BC_EXPO_ACCESS_TOKEN = SECRET_TOKEN
 ```
@@ -37,14 +37,14 @@ cd ./mobile
 
 ## Android
 
-To build BookCars Android app, use the following command:
+To build BookCars Android app, use the following command and follow the instructions:
 ```
 npm run build-android
 ```
 
 ## iOS
 
-To build BookCars Android app, use the following command:
+To build BookCars iOS app, use the following command and follow the instructions:
 ```
 npm run build-ios
 ```
