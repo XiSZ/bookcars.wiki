@@ -259,7 +259,7 @@ If you want to enable SSL, uncomment these lines:
 Change the configuration as follows for the backend:
 ```
 server {
-    root /var/www/bookcars.ma/backend;
+    root /var/www/bookcars/backend;
     #listen 3000 http2 ssl default_server;
     listen 3000 default_server;
     server_name _;
