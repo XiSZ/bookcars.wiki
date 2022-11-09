@@ -166,6 +166,14 @@ REACT_APP_BC_CDN_USERS
 REACT_APP_BC_CDN_CARS
 ```
 
+
+Run frontend:
+```
+cd ./frontend
+npm install
+npm run dev
+```
+
 5. If you want to use the mobile app, you must add mobile/.env:
 ```
 BC_API_HOST = http://localhost:4002
@@ -192,12 +200,8 @@ BC_CDN_USERS
 BC_CDN_CARS
 ```
 
-Run frontend:
-```
-cd ./frontend
-npm install
-npm run dev
-```
+You need to replace localhost with your IP address.
+
 
 6. Configure http://localhost/cdn
 
