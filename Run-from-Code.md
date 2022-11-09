@@ -87,6 +87,18 @@ BC_FRONTEND_HOST
 BC_EXPO_ACCESS_TOKEN
 ```
 
+Install nodemon:
+```
+npm i -g nodemon
+```
+
+Run api:
+```
+cd ./api
+npm install
+npm run dev
+```
+
 3. Add backend/.env file:
 ```
 PORT = 3000
@@ -119,6 +131,12 @@ REACT_APP_BC_CDN_CARS
 REACT_APP_BC_CDN_TEMP_CARS
 ```
 
+Run backend:
+```
+cd ./backend
+npm install
+npm run dev
+```
 
 4. Add frontend/.env file:
 ```
@@ -174,6 +192,13 @@ BC_CDN_USERS
 BC_CDN_CARS
 ```
 
+Run frontend:
+```
+cd ./frontend
+npm install
+npm run dev
+```
+
 6. Configure http://localhost/cdn
 
 * On Windows, install IIS and create C:\inetpub\wwwroot\cdn\bookcars folder.
@@ -198,8 +223,11 @@ To change currency, follow these [instructions](https://github.com/aelassas/book
 8. To run mobile app simply download Expo app on you device and run the following commands from ./mobile folder:
 
 ```
+npm i -g expo-cli
 npm install
 npm start
 ```
+
+You need to download the [google-services.json](https://docs.expo.dev/push-notifications/using-fcm/) file and place it in ./mobile root directory for push notifications. Otherwise the mobile app won't start.
 
 To change currency, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Change-Currency).
