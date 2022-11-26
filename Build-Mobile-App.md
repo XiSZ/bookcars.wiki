@@ -14,14 +14,42 @@ npm i -g expo-cli eas-cli
 
 # Configuration
 
-If you don't have an Expo [account](https://expo.dev), you'll need to create one to build BookCars mobile app.
+* You need to download the [google-services.json](https://docs.expo.dev/push-notifications/using-fcm/) file and place it in *./mobile* root directory for push notifications. Otherwise, the mobile app won't start.
 
-* Follow this [guide](https://docs.expo.dev/push-notifications/using-fcm/) to set up BookCars mobile app to get push notifications using your own FCM credentials.
+* If you don't have an Expo [account](https://expo.dev), you'll need to create one to build BookCars mobile app.
 
 * Create an Expo Access Token from [expo.dev](https://expo.dev) (Account Settings > Access Tokens) and set api/.env BC_EXPO_ACCESS_TOKEN setting:
 ```
 BC_EXPO_ACCESS_TOKEN = SECRET_TOKEN
 ```
+
+* Create mobile/.env file with the following options:
+```
+BC_API_HOST = http://localhost:4002
+BC_RECAPTCHA_SITE_KEY = GOOGLE_RECAPTCHA_SITE_KEY
+BC_DEFAULT_LANGUAGE = en
+BC_PAGE_SIZE = 20
+BC_CARS_PAGE_SIZE = 8
+BC_BOOKINGS_PAGE_SIZE = 8
+BC_CDN_USERS = http://localhost/cdn/bookcars/users
+BC_CDN_CARS = http://localhost/cdn/bookcars/cars
+BC_COMAPANY_IMAGE_WIDTH = 60
+BC_COMAPANY_IMAGE_HEIGHT = 30
+BC_CAR_IMAGE_WIDTH = 300
+BC_CAR_IMAGE_HEIGHT = 200
+BC_APP_TYPE = frontend
+BC_MINIMUM_AGE = 21
+```
+
+You must configure the following options:
+```
+BC_API_HOST
+BC_RECAPTCHA_SITE_KEY
+BC_CDN_USERS
+BC_CDN_CARS
+```
+
+You need to replace localhost with your IP address.
 
 # Instructions
 
