@@ -57,6 +57,7 @@ npm run dev
 
 Run mobile app by simply downloading Expo app on your device and running the following commands from ./mobile folder:
 ```
+cd ./mobile
 npm i -g expo-cli
 npm install
 npm start
