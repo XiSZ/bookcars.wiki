@@ -47,6 +47,8 @@ server {
 }
 ```
 
+Configure *./api* by following these [instructions](https://github.com/aelassas/bookcars/wiki/Run-from-Code).
+
 Run *./api* with the following command:
 ```
 cd ./api
