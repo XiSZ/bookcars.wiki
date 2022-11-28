@@ -234,4 +234,6 @@ npm start
 
 You need to download the [google-services.json](https://docs.expo.dev/push-notifications/using-fcm/) file and place it in ./mobile root directory for push notifications. Otherwise the mobile app won't start.
 
+You can find detailed instructions about running the mobile app [here](https://github.com/aelassas/bookcars/wiki/Run-mobile-app).
+
 To change currency, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Change-Currency).
