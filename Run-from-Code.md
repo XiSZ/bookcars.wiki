@@ -135,7 +135,7 @@ Run backend:
 ```
 cd ./backend
 npm install
-npm run dev
+npm start
 ```
 
 4. Add frontend/.env file:
@@ -171,7 +171,7 @@ Run frontend:
 ```
 cd ./frontend
 npm install
-npm run dev
+npm start
 ```
 
 5. If you want to use the mobile app, you must add mobile/.env:
