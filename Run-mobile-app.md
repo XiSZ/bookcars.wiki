@@ -1,6 +1,6 @@
 Download [google-services.json](https://docs.expo.dev/push-notifications/using-fcm/) file and place it in *./mobile* root directory for push notifications. Otherwise, the mobile app won't start. Its path can be configured from *./mobile/app.json* configuration file through *googleServicesFile* setting option.
 
-To run mobile app, create *./mobile/.env* file with the following options:
+To run the mobile app, create *./mobile/.env* file with the following options:
 ```
 BC_API_HOST = http://localhost:4002
 BC_RECAPTCHA_SITE_KEY = GOOGLE_RECAPTCHA_SITE_KEY
