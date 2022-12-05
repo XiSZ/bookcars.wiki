@@ -25,9 +25,9 @@ BookCars mobile app is built with React Native and Expo.
 
 BookCars is supplier oriented. This means that there are three types of users:
 
-* Admin: He has full access to backend. He can do everything.
-* Supplier: He has restricted access to backend. He can only manage his cars and bookings.
-* User: He has only access to frontend and mobile app. He cannot access the backend.
+* Admin: He has full access to the backend. He can do everything.
+* Supplier: He has restricted access to the backend. He can only manage his cars and bookings.
+* User: He has only access to the frontend and the mobile app. He cannot access the backend.
 
 BookCars is designed to work with multiple suppliers. Each supplier can manage his car fleet and bookings from the backend. BookCars can also work with only one supplier too.
 
