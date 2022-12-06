@@ -224,7 +224,7 @@ server {
 
 To change currency, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Change-Currency).
 
-8. To run mobile app simply download Expo app on your device and run the following commands from ./mobile folder:
+8. To run the mobile app simply download Expo app on your device and run the following commands from ./mobile folder:
 
 ```
 npm i -g expo-cli
