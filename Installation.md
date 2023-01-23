@@ -121,6 +121,8 @@ BC_FRONTEND_HOST
 BC_EXPO_ACCESS_TOKEN
 ```
 
+If you want to run the mobile app, you'll need to set up BC_EXPO_ACCESS_TOKEN by following these [instructions](https://github.com/aelassas/bookcars/wiki/Build-Mobile-App#configuration).
+
 If you want to enable SSL, You must configure the following options:
 ```
 BC_HTTPS = true
