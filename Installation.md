@@ -68,6 +68,8 @@ sudo cp /opt/bookcars/__services/bookcars.service /etc/systemd/system
 sudo systemctl enable bookcars.service
 ```
 
+You'll need to update User and Group settings in /opt/bookcars/__services/bookcars.service.
+
 5. Add /opt/bookcars/api/.env file:
 
 ```
