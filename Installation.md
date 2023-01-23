@@ -335,7 +335,7 @@ tail -f /var/log/bookcars.log
 
 BookCars backend is accessible on port 3000 and the frontend is accessible on port 80 or 443 if SSL is enabled.
 
-13. If you don't want to use demo db, Create an admin user by navigating to hostname:3000/sign-up
+13. If you don't want to use demo db, create an admin user by navigating to hostname:3000/sign-up
 
 14. Open backend/src/App.js and comment this line to secure the backend:
 ```
