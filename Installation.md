@@ -322,4 +322,10 @@ BookCars backend is accessible on port 3000 and the frontend is accessible on po
 <Route exact path='/sign-up' element={<Signup />} />
 ```
 
+14. Deploy BookCars again if you run the step 13:
+```
+bc-deploy all
+```
+
+
 To change currency, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Change-Currency).
