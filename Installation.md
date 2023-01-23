@@ -311,12 +311,7 @@ sudo ufw allow 443/tcp
 sudo ufw allow 3000/tcp
 ```
 
-11. Deploy BookCars:
-```
-bc-deploy all
-```
-
-12. Start bookcars service:
+11. Start bookcars service:
 ```
 sudo systemctl start bookcars.service
 ```
@@ -331,6 +326,11 @@ Make sure that the database connection is established by checking the logs:
 
 ```
 tail -f /var/log/bookcars.log
+```
+
+12. Deploy BookCars:
+```
+bc-deploy all
 ```
 
 BookCars backend is accessible on port 3000 and the frontend is accessible on port 80 or 443 if SSL is enabled.
