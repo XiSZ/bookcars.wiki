@@ -111,6 +111,7 @@ BC_EXPO_ACCESS_TOKEN = TOKEN
 You must configure the following options:
 ```
 BC_DB_PASSWORD
+BC_SMTP_HOST
 BC_SMTP_USER
 BC_SMTP_PASS
 BC_SMTP_FROM
