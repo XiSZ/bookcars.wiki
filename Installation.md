@@ -313,16 +313,33 @@ sudo ufw allow 3000/tcp
 bc-deploy all
 ```
 
+12. Start bookcars service:
+```
+sudo systemctl start bookcars.service
+```
+
+Make sure that bookcars service is running with the following command:
+
+```
+sudo systemctl status bookcars.service
+```
+
+Make sure that the database connection is established by checking the logs:
+
+```
+tail -f /var/log/bookcars.log
+```
+
 BookCars backend is accessible on port 3000 and the frontend is accessible on port 80 or 443 if SSL is enabled.
 
-12. Create an admin user by navigating to hostname:3000/sign-up
+13. Create an admin user by navigating to hostname:3000/sign-up
 
-13. Open backend/src/App.js and comment this line to secure the backend:
+14. Open backend/src/App.js and comment this line to secure the backend:
 ```
 <Route exact path='/sign-up' element={<Signup />} />
 ```
 
-14. Deploy BookCars again if you run the step 13:
+15. Deploy BookCars again if you run the step 13:
 ```
 bc-deploy all
 ```
