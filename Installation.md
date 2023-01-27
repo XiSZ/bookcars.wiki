@@ -164,7 +164,6 @@ REACT_APP_BC_CDN_CARS
 REACT_APP_BC_CDN_TEMP_CARS
 ```
 
-
 7. Add /opt/bookcars/frontend/.env file:
 ```
 PORT = 3001
@@ -315,6 +314,8 @@ sudo ufw allow 3000/tcp
 
 11. Start bookcars service:
 ```
+cd /opt/bookcars/api
+npm ci
 sudo systemctl start bookcars.service
 ```
 
