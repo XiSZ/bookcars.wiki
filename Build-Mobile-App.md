@@ -26,7 +26,6 @@ BC_EXPO_ACCESS_TOKEN = SECRET_TOKEN
 * Create mobile/.env file with the following options:
 ```
 BC_API_HOST = http://localhost:4002
-BC_RECAPTCHA_SITE_KEY = GOOGLE_RECAPTCHA_SITE_KEY
 BC_DEFAULT_LANGUAGE = en
 BC_PAGE_SIZE = 20
 BC_CARS_PAGE_SIZE = 8
@@ -44,7 +43,6 @@ BC_MINIMUM_AGE = 21
 You must configure the following options:
 ```
 BC_API_HOST
-BC_RECAPTCHA_SITE_KEY
 BC_CDN_USERS
 BC_CDN_CARS
 ```
