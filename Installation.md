@@ -209,12 +209,11 @@ BC_MINIMUM_AGE = 21
 You must configure the following options:
 ```
 BC_API_HOST
-BC_RECAPTCHA_SITE_KEY
 BC_CDN_USERS
 BC_CDN_CARS
 ```
 
-9. Configure nginx:
+9. Configure NGINX:
 ```
 sudo nano /etc/nginx/sites-available/default
 ```
