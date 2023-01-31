@@ -152,7 +152,6 @@ You must configure the following option:
 REACT_APP_BC_RECAPTCHA_SITE_KEY
 ```
 
-
 Run frontend:
 ```
 cd ./frontend
@@ -177,8 +176,14 @@ BC_APP_TYPE = frontend
 BC_MINIMUM_AGE = 21
 ```
 
-You need to replace localhost with your IP address.
+You must configure the following options:
+```
+BC_API_HOST
+BC_CDN_USERS
+BC_CDN_CARS
+```
 
+You need to replace localhost with your IP address.
 
 6. Configure http://localhost/cdn
 
