@@ -104,7 +104,6 @@ npm run dev
 PORT = 3000
 REACT_APP_NODE_ENV = development
 REACT_APP_BC_API_HOST = http://localhost:4002
-REACT_APP_BC_RECAPTCHA_SITE_KEY = GOOGLE_RECAPTCHA_SITE_KEY 
 REACT_APP_BC_DEFAULT_LANGUAGE = en
 REACT_APP_BC_PAGE_SIZE = 30
 REACT_APP_BC_CARS_PAGE_SIZE = 15
@@ -119,16 +118,6 @@ REACT_APP_BC_CAR_IMAGE_WIDTH = 300
 REACT_APP_BC_CAR_IMAGE_HEIGHT = 200
 REACT_APP_BC_APP_TYPE = backend
 REACT_APP_BC_MINIMUM_AGE = 21
-```
-
-You must configure the following options:
-```
-REACT_APP_BC_API_HOST
-REACT_APP_BC_RECAPTCHA_SITE_KEY
-REACT_APP_BC_CDN_USERS
-REACT_APP_BC_CDN_TEMP_USERS
-REACT_APP_BC_CDN_CARS
-REACT_APP_BC_CDN_TEMP_CARS
 ```
 
 Run backend:
@@ -158,12 +147,9 @@ REACT_APP_BC_APP_TYPE = frontend
 REACT_APP_BC_MINIMUM_AGE = 21
 ```
 
-You must configure the following options:
+You must configure the following option:
 ```
-REACT_APP_BC_API_HOST
 REACT_APP_BC_RECAPTCHA_SITE_KEY
-REACT_APP_BC_CDN_USERS
-REACT_APP_BC_CDN_CARS
 ```
 
 
@@ -177,7 +163,6 @@ npm start
 5. If you want to use the mobile app, you must add mobile/.env:
 ```
 BC_API_HOST = http://localhost:4002
-BC_RECAPTCHA_SITE_KEY = GOOGLE_RECAPTCHA_SITE_KEY
 BC_DEFAULT_LANGUAGE = en
 BC_PAGE_SIZE = 20
 BC_CARS_PAGE_SIZE = 8
@@ -190,14 +175,6 @@ BC_CAR_IMAGE_WIDTH = 300
 BC_CAR_IMAGE_HEIGHT = 200
 BC_APP_TYPE = frontend
 BC_MINIMUM_AGE = 21
-```
-
-You must configure the following options:
-```
-BC_API_HOST
-BC_RECAPTCHA_SITE_KEY
-BC_CDN_USERS
-BC_CDN_CARS
 ```
 
 You need to replace localhost with your IP address.
