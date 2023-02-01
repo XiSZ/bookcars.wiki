@@ -32,7 +32,7 @@ Restart MongoDB service.
 
 1. Clone BookCars repo:
 ```
-sudo git clone https://github.com/aelassas/bookcars.git
+git clone https://github.com/aelassas/bookcars.git
 ```
 
 2. Add api/.env file:
