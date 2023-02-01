@@ -31,7 +31,7 @@ Install demo database by following these [instructions](https://github.com/aelas
 Configure http://localhost/cdn
 
 * On Windows, install IIS and create C:\inetpub\wwwroot\cdn\bookcars folder.
-* On Linux, install Nginx and add cdn folder by changing /etc/nginx/sites-available/default as follows:
+* On Linux, install NGINX and add cdn folder by changing /etc/nginx/sites-available/default as follows:
 ```
 server {
     listen 80 default_server;
