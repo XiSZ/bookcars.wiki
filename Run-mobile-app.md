@@ -53,7 +53,7 @@ cd ./api
 npm run dev
 ```
 
-Run mobile app by simply downloading Expo app on your device and running the following commands from ./mobile folder:
+Run mobile app by simply installing Expo app on your device from App Store/Play Store and running the following commands from ./mobile folder:
 ```
 cd ./mobile
 npm i -g expo-cli
