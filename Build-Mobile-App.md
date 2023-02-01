@@ -53,7 +53,7 @@ You need to replace localhost with your IP address.
 
 * Clone the source down to your machine:
 ```
-sudo git clone https://github.com/aelassas/bookcars.git
+git clone https://github.com/aelassas/bookcars.git
 ```
 
 * Go to mobile folder:
