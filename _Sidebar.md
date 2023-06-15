@@ -1,4 +1,4 @@
-1. [Installation](https://github.com/aelassas/bookcars/wiki/Installation)
+1. [Installing](https://github.com/aelassas/bookcars/wiki/Installing)
 2. [Build Mobile App](https://github.com/aelassas/bookcars/wiki/Build-Mobile-App)
 3. [Demo Database](https://github.com/aelassas/bookcars/wiki/Demo-Database)
 4. [Run from Source](https://github.com/aelassas/bookcars/wiki/Run-from-Source)
