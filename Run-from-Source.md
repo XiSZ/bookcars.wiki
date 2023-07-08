@@ -85,11 +85,6 @@ BC_ADMIN_EMAIL
 BC_EXPO_ACCESS_TOKEN
 ```
 
-Install nodemon:
-```
-npm i -g nodemon
-```
-
 Run api:
 ```
 cd ./api
