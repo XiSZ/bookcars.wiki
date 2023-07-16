@@ -20,6 +20,7 @@ BookCars mobile app is built with React Native and Expo.
 * Multiple language support
 * Responsive backend and frontend
 * Native Mobile app for Android and iOS with single code base
+* Push notifications
 
 # Supplier Oriented
 
