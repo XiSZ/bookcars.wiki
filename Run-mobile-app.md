@@ -56,9 +56,8 @@ npm run dev
 Run mobile app by simply installing Expo app on your device from App Store/Play Store and running the following commands from ./mobile folder:
 ```
 cd ./mobile
-npm i -g expo-cli
-npm install
-npm start
+yarn
+yarn start
 ```
 
 Open Expo app on your device and scan the QR code to run BookCars mobile app.
