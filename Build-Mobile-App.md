@@ -4,12 +4,11 @@ To build BookCars mobile app, you need to have the following tools installed on 
 
 * [Node.js LTS release](https://nodejs.org/en/)
 * [Git](https://git-scm.com/)
-* [expo-cli](https://docs.expo.dev/workflow/expo-cli/) 
 * [eas-cli](https://expo.dev/eas)
 
-Install expo-cli and eas-cli with the following command:
+Install eas-cli with the following command:
 ```
-npm i -g expo-cli eas-cli
+npm i -g eas-cli
 ```
 
 # Configuration
@@ -65,12 +64,12 @@ cd ./mobile
 
 To build BookCars Android app, use the following command and follow the instructions:
 ```
-npm run build-android
+npm run build:android
 ```
 
 ## iOS
 
 To build BookCars iOS app, use the following command and follow the instructions:
 ```
-npm run build-ios
+npm run build:ios
 ```
