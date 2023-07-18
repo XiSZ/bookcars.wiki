@@ -64,12 +64,12 @@ cd ./mobile
 
 To build BookCars Android app, use the following command and follow the instructions:
 ```
-npm run build:android
+yarn build:android
 ```
 
 ## iOS
 
 To build BookCars iOS app, use the following command and follow the instructions:
 ```
-npm run build:ios
+yarn build:ios
 ```
