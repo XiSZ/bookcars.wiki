@@ -202,9 +202,8 @@ To change currency, follow these [instructions](https://github.com/aelassas/book
 8. To run the mobile app simply download Expo app on your device and run the following commands from ./mobile folder:
 
 ```
-npm i -g expo-cli
-npm install
-npm start
+yarn
+yarn start
 ```
 
 You need to download the [google-services.json](https://docs.expo.dev/push-notifications/using-fcm/) file and place it in ./mobile root directory for push notifications. Otherwise the mobile app won't start.
