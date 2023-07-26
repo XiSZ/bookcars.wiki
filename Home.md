@@ -13,7 +13,7 @@ BookCars mobile app is built with React Native and Expo.
 # Features
 
 * Supplier management
-* Ready for only one supplier
+* Ready for one or multiple suppliers
 * Car fleet management
 * Booking management
 * Client management
