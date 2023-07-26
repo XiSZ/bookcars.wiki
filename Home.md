@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://bookcars.github.io/content/bookcars.drawio.png" alt="" width="500" />
+  <img src="https://bookcars.github.io/content/bookcars.drawio.png" alt="" width="380" />
 </p>
 
 BookCars is an open source car rental platform, supplier oriented, with a backend for managing car fleet and booking, a frontend and a mobile app for car rental.
@@ -17,7 +17,7 @@ BookCars mobile app is built with React Native and Expo.
 * Car fleet management
 * Booking management
 * Client management
-* Multiple payment methods (Credit card, Pay Later)
+* Multiple payment methods (Credit Card, Pay Later)
 * Multiple language support (English, French)
 * Multiple pagination options (Classic pagination with next and previous buttons, infinite scroll)
 * Responsive backend and frontend
