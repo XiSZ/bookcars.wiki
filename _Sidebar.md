@@ -2,5 +2,5 @@
 2. [Build Mobile App](https://github.com/aelassas/bookcars/wiki/Build-Mobile-App)
 3. [Demo Database](https://github.com/aelassas/bookcars/wiki/Demo-Database)
 4. [Run from Source](https://github.com/aelassas/bookcars/wiki/Run-from-Source)
-5. [Run Mobile App](https://github.com/aelassas/bookcars/wiki/Run-mobile-app)
+5. [Run Mobile App](https://github.com/aelassas/bookcars/wiki/Run-Mobile-App)
 6. [Change Currency](https://github.com/aelassas/bookcars/wiki/Change-Currency)
