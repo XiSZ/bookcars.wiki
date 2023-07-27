@@ -2,11 +2,11 @@ To change currency, follow the instructions below:
 
 # Frontend
 
-Open frontend/src/lang/common.js and change en.CURRENCY and fr.CURRENCY tags.
+Open frontend/src/lang/common.js and change en.CURRENCY and fr.CURRENCY.
 
 # Backend
 
-Open backend/src/lang/common.js and change en.CURRENCY and fr.CURRENCY tags.
+Open backend/src/lang/common.js and change en.CURRENCY and fr.CURRENCY.
 
 # Mobile App
 
