@@ -267,8 +267,8 @@ Change the configuration as follows for the backend:
 ```
 server {
     root /var/www/bookcars/backend;
-    #listen 3000 http2 ssl default_server;
-    listen 3000 default_server;
+    #listen 3001 http2 ssl default_server;
+    listen 3001 default_server;
     server_name _;
 
     #ssl_certificate_key /etc/ssl/bookcars.com.key;
@@ -339,7 +339,7 @@ tail -f /var/log/bookcars.log
 bc-deploy all
 ```
 
-BookCars backend is accessible on port 3000 and the frontend is accessible on port 80 or 443 if SSL is enabled.
+BookCars backend is accessible on port 3001 and the frontend is accessible on port 80 or 443 if SSL is enabled.
 
 13. If you don't want to use the demo database, create an admin user by navigating to hostname:3000/sign-up
 
