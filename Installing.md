@@ -165,16 +165,18 @@ REACT_APP_BC_CDN_TEMP_CARS
 
 7. Add /opt/bookcars/frontend/.env file:
 ```
-PORT = 3001
-REACT_APP_NODE_ENV = production
-REACT_APP_BC_API_HOST = https://bookcars.com:4002
+PORT = 3002
+REACT_APP_NODE_ENV = development
+REACT_APP_BC_API_HOST = http://bookcars.com:4002
+REACT_APP_BC_RECAPTCHA_ENABLED = false
 REACT_APP_BC_RECAPTCHA_SITE_KEY = GOOGLE_RECAPTCHA_SITE_KEY
-REACT_APP_BC_DEFAULT_LANGUAGE = en
+REACT_APP_BC_DEFAULT_LANGUAGE = fr
 REACT_APP_BC_PAGE_SIZE = 30
 REACT_APP_BC_CARS_PAGE_SIZE = 15
 REACT_APP_BC_BOOKINGS_PAGE_SIZE = 20
-REACT_APP_BC_CDN_USERS = https://bookcars.com/cdn/bookcars/users
-REACT_APP_BC_CDN_CARS = https://bookcars.com/cdn/bookcars/cars
+REACT_APP_BC_BOOKINGS_MOBILE_PAGE_SIZE = 10
+REACT_APP_BC_CDN_USERS = http://bookcars.com/cdn/bookcars/users
+REACT_APP_BC_CDN_CARS = http://bookcars.com/cdn/bookcars/cars
 REACT_APP_BC_COMAPANY_IMAGE_WIDTH = 60
 REACT_APP_BC_COMAPANY_IMAGE_HEIGHT = 30
 REACT_APP_BC_CAR_IMAGE_WIDTH = 300
@@ -187,10 +189,11 @@ REACT_APP_BC_PAGINATION_MODE = classic
 You must configure the following options:
 ```
 REACT_APP_BC_API_HOST
-REACT_APP_BC_RECAPTCHA_SITE_KEY
 REACT_APP_BC_CDN_USERS
 REACT_APP_BC_CDN_CARS
 ```
+
+reCAPTCHA is by default disabled. If you want to enable it, you have to set `REACT_APP_BC_RECAPTCHA_ENABLED` to `true` and `REACT_APP_BC_RECAPTCHA_SITE_KEY` to Google reCAPTCHA site key.
 
 8. If you want to use the mobile app, you must add mobile/.env:
 ```
