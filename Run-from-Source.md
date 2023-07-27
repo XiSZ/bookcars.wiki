@@ -2,9 +2,9 @@ Below are the instructions to run BookCars from code.
 
 # Prerequisites
 
-Install git, Node.js, nginx on Linux or IIS on Windows, MongoDB and mongosh.
+1. Install [git](https://github.com/git-guides/install-git), [Node.js](https://github.com/nodesource/distributions/blob/master/README.md#debinstall), [NGINX](https://ubuntu.com/tutorials/install-and-configure-nginx#1-overview) or [IIS](https://www.iis.net/) on Windows, [MongoDB](https://www.mongodb.com/docs/manual/tutorial/install-mongodb-on-ubuntu/) and [mongosh](https://www.mongodb.com/docs/mongodb-shell/install/).
 
-Configure MongoDB:
+2. Configure MongoDB:
 ```
 mongosh
 ```
