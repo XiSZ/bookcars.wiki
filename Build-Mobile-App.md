@@ -24,13 +24,13 @@ BC_EXPO_ACCESS_TOKEN = SECRET_TOKEN
 
 * Create mobile/.env file with the following options:
 ```
-BC_API_HOST = http://localhost:4002
+BC_API_HOST = https://bookcars.com:4002
 BC_DEFAULT_LANGUAGE = en
 BC_PAGE_SIZE = 20
 BC_CARS_PAGE_SIZE = 8
 BC_BOOKINGS_PAGE_SIZE = 8
-BC_CDN_USERS = http://localhost/cdn/bookcars/users
-BC_CDN_CARS = http://localhost/cdn/bookcars/cars
+BC_CDN_USERS = https://bookcars.com/cdn/bookcars/users
+BC_CDN_CARS = https://bookcars.com/cdn/bookcars/cars
 BC_COMAPANY_IMAGE_WIDTH = 60
 BC_COMAPANY_IMAGE_HEIGHT = 30
 BC_CAR_IMAGE_WIDTH = 300
@@ -46,7 +46,7 @@ BC_CDN_USERS
 BC_CDN_CARS
 ```
 
-You need to replace localhost with your IP address.
+You need to replace bookcars.com with your IP address or DNS.
 
 # Instructions
 
