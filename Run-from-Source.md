@@ -180,7 +180,7 @@ BC_CDN_USERS
 BC_CDN_CARS
 ```
 
-You need to replace localhost with your IP address.
+You need to replace bookcars.com with your IP address or DNS.
 
 6. Configure http://localhost/cdn
 
