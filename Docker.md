@@ -115,7 +115,6 @@ sudo docker compose up
 If you want to rebuild, use the following commands:
 ```bash
 sudo docker compose build --no-cache
-sudo docker compose down
 sudo docker compose up -d
 sudo docker compose up
 ```
@@ -132,9 +131,18 @@ If you run BookCars for the first time, you'll start from an empty database. So 
 <Route exact path='/sign-up' element={<Signup />} />
 ```
 
+You'll need to rebuild and run Docker image:
+```bash
+sudo docker compose build --no-cache
+sudo docker compose up -d
+sudo docker compose up
+```
+
 Once you create the admin user, do the following:
 * Go to the suppliers page and create one or multiple suppliers
 * Go to the locations page and create one or multiple locations
 * Go to the cars page and create one or multiple cars
 
 You can also sign up from the frontend, choose a car and book it. Then you will see bookings listed in the backend dashboard.
+
+That's it. You can explore the other pages in the backend and the frontend.
