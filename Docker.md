@@ -1,0 +1,140 @@
+This section describes how to run BookCars on a Docker container.
+
+1. Clone BookCars repo:
+```bash
+git clone https://github.com/aelassas/bookcars.git
+```
+2. Set up `./api/.env.docker` by setting the following options:
+```
+BC_DB_PASSWORD=PASSWORD
+BC_JWT_SECRET=JWT_SECRET
+BC_SMTP_HOST=in-v3.mailjet.com
+BC_SMTP_PORT=587
+BC_SMTP_USER=USER
+BC_SMTP_PASS=PASSWORD
+BC_SMTP_FROM=admin@bookcars.com
+BC_ADMIN_EMAIL=admin@bookcars.com
+BC_BACKEND_HOST=http://localhost:3001/
+BC_FRONTEND_HOST=http://localhost/
+```
+
+Replace `PASSWORD` with a strong password of your choice and `JWT_SECRET` with a secret token. Finally, set the SMTP options. These options are needed for sign up.
+
+Replace `localhost` with an IP, a hostname or an FQDN.
+
+If you want to enable push notifications, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Build-Mobile-App#configuration) and set the following option:
+```
+BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
+```
+
+3. Set up `./backend/.env.docker` by setting the following options:
+```
+REACT_APP_BC_API_HOST=http://localhost:4002
+REACT_APP_BC_CDN_USERS=http://localhost/cdn/bookcars/users
+REACT_APP_BC_CDN_TEMP_USERS=http://localhost/cdn/bookcars/temp/users
+REACT_APP_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
+REACT_APP_BC_CDN_TEMP_CARS=http://localhost/cdn/bookcars/temp/cars
+```
+
+Replace `localhost` with an IP, a hostname or an FQDN.
+
+If you want to change pagination mode, change `REACT_APP_BC_PAGINATION_MODE` option. You can choose between `classic` or `infinite_scroll`. This option defaults to `classic`. If you choose `classic`, you will get a classic pagination with next and previous buttons on desktop and infinite scroll on mobile. If you choose `infinite_scroll`, you will get infinite scroll on desktop and mobile.
+
+4. Set up `./frontend/.env.docker` by setting the following options:
+```
+REACT_APP_BC_API_HOST=http://localhost:4002
+REACT_APP_BC_CDN_USERS=http://localhost/cdn/bookcars/users
+REACT_APP_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
+```
+
+Replace `localhost` with an IP, a hostname or an FQDN.
+
+If you want to change pagination mode, change `REACT_APP_BC_PAGINATION_MODE` option.
+
+reCAPTCHA is by default disabled. If you want to enable it, you have to set `REACT_APP_BC_RECAPTCHA_ENABLED` to `true` and `REACT_APP_BC_RECAPTCHA_SITE_KEY` to Google reCAPTCHA site key.
+
+5. Open `./docker-compose.yml` and set MongoDB password:
+```yaml
+version: "3.8"
+services:
+   api:
+     build:
+      context: ./api
+      dockerfile: ./Dockerfile
+     env_file: ./api/.env.docker
+     restart: always
+     ports:
+       - 4002:4002
+       - 4003:4003
+     depends_on:
+       - mongo
+     volumes:
+       - cdn:/var/www/cdn/bookcars
+
+   mongo:
+     image: mongo:latest
+     restart: always
+     environment:
+        # provide your credentials here
+        MONGO_INITDB_ROOT_USERNAME: admin
+        MONGO_INITDB_ROOT_PASSWORD: PASSWORD
+     ports:
+       - 27017:27017
+
+   backend:
+     build:
+      context: ./backend
+      dockerfile: ./Dockerfile
+     depends_on:
+       - api  
+     ports:
+       - 3001:80
+
+   frontend:
+     build:
+      context: ./frontend
+      dockerfile: ./Dockerfile
+     depends_on:
+       - api 
+     ports:
+       - 80:80
+     volumes:
+       - cdn:/var/www/cdn/bookcars
+
+volumes:
+   cdn:
+```
+
+Replace `PASSWORD` with the same password used in `BC_DB_PASSWORD` in `./api/.env.docker`.
+
+6. Build and run docker image:
+```bash
+sudo docker compose up
+```
+
+If you want to rebuild, use the following commands:
+```bash
+sudo docker compose build --no-cache
+sudo docker compose down
+sudo docker compose up -d
+sudo docker compose up
+```
+
+If you want to stop and remove containers, volumes, networks, and images created by `docker-compose up`, use the following command:
+```bash
+sudo docker compose down
+```
+
+That's it! BookCars backend is accessible from http://\<hostname\>:3001 and BookCars frontend is accessible from http://\<hostname\>.
+
+If you run BookCars for the first time, you'll start from an empty database. So you have to create an admin user from the backend by filling the from http://\<hostname\>:3001/sign-up. SMTP settings need to be configured to process sign up. Then, secure the backend by opening `backend/src/App.js` and commenting the following line:
+```
+<Route exact path='/sign-up' element={<Signup />} />
+```
+
+Once you create the admin user, do the following:
+* Go to the suppliers page and create one or multiple suppliers
+* Go to the locations page and create one or multiple locations
+* Go to the cars page and create one or multiple cars
+
+You can also sign up from the frontend, choose a car and book it. Then you will see bookings listed in the backend dashboard.
