@@ -18,11 +18,11 @@ BC_BACKEND_HOST=http://localhost:3001/
 BC_FRONTEND_HOST=http://localhost/
 ```
 
-Replace `PASSWORD` with a strong password of your choice and `JWT_SECRET` with a secret token. Finally, set the SMTP options. These options are needed for sign up.
+Replace `PASSWORD` with a strong password of your choice and `JWT_SECRET` with a secret token. Finally, set the SMTP options. SMTP options are necessary for sign up.
 
 Replace `localhost` with an IP, a hostname or an FQDN.
 
-If you want to enable push notifications, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Build-Mobile-App#configuration) and set the following option:
+If you want to enable push notifications in the mobile app, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Build-Mobile-App#configuration) and set the following option:
 ```
 BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 ```
@@ -51,7 +51,7 @@ Replace `localhost` with an IP, a hostname or an FQDN.
 
 If you want to change pagination mode, change `REACT_APP_BC_PAGINATION_MODE` option.
 
-reCAPTCHA is by default disabled. If you want to enable it, you have to set `REACT_APP_BC_RECAPTCHA_ENABLED` to `true` and `REACT_APP_BC_RECAPTCHA_SITE_KEY` to Google reCAPTCHA site key.
+reCAPTCHA is by default disabled on the frontend. If you want to enable it, you have to set `REACT_APP_BC_RECAPTCHA_ENABLED` to `true` and `REACT_APP_BC_RECAPTCHA_SITE_KEY` to Google reCAPTCHA site key.
 
 5. Open `./docker-compose.yml` and set MongoDB password:
 ```yaml
@@ -104,7 +104,7 @@ volumes:
    cdn:
 ```
 
-Replace `PASSWORD` with the same password used in `BC_DB_PASSWORD` in `./api/.env.docker`.
+Replace `PASSWORD` with the password that you have set in `BC_DB_PASSWORD` in `./api/.env.docker`.
 
 6. Build and run docker image:
 ```bash
@@ -125,7 +125,7 @@ sudo docker compose down
 
 That's it! BookCars backend is accessible from http://\<hostname\>:3001 and BookCars frontend is accessible from http://\<hostname\>.
 
-If you run BookCars for the first time, you'll start from an empty database. So you have to create an admin user from the backend by filling the from http://\<hostname\>:3001/sign-up. SMTP settings need to be configured to process sign up. Then, secure the backend by opening `backend/src/App.js` and commenting the following line:
+If you run BookCars for the first time, you'll start from an empty database. So you have to create an admin user from the backend by filling the from http://\<hostname\>:3001/sign-up. SMTP settings must configured to process sign up. Then, secure the backend by opening `backend/src/App.js` and commenting the following line:
 ```
 <Route exact path='/sign-up' element={<Signup />} />
 ```
@@ -141,8 +141,9 @@ Once you create the admin user, do the following:
 * Go to the suppliers page and create one or multiple suppliers
 * Go to the locations page and create one or multiple locations
 * Go to the cars page and create one or multiple cars
+* Go to the frontend, sign up, choose a car and checkout. 
 
-You can also sign up from the frontend, choose a car and book it. Then you will see bookings listed in the backend dashboard.
+Finally, you will see bookings listed in the backend dashboard.
 
 You can use the [demo database](https://github.com/aelassas/bookcars/wiki/Demo-Database) if you want to.
 
