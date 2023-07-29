@@ -144,4 +144,6 @@ Once you create the admin user, do the following:
 
 You can also sign up from the frontend, choose a car and book it. Then you will see bookings listed in the backend dashboard.
 
+You can use the [demo database](https://github.com/aelassas/bookcars/wiki/Demo-Database) if you want to.
+
 That's it. You can explore the other pages in the backend and the frontend.
