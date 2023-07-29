@@ -118,9 +118,12 @@ sudo docker compose up -d
 sudo docker compose up
 ```
 
-If you want to stop and remove containers, volumes, networks, and images created by `docker-compose up`, use the following command:
+If you want to stop and remove containers, volumes, networks, and images created by `docker-compose up`, use the following commands:
 ```bash
+sudo docker compose build --no-cache
 sudo docker compose down
+sudo docker compose up -d
+sudo docker compose up
 ```
 
 That's it! BookCars backend is accessible from http://\<hostname\>:3001 and BookCars frontend is accessible from http://\<hostname\>.
