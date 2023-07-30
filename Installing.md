@@ -121,7 +121,7 @@ BC_FRONTEND_HOST
 BC_EXPO_ACCESS_TOKEN
 ```
 
-If you want to run the mobile app, you'll need to set up BC_EXPO_ACCESS_TOKEN by following these [instructions](https://github.com/aelassas/bookcars/wiki/Build-Mobile-App#configuration).
+If you want to build the mobile app and enable push notifications, you'll need to set up `BC_EXPO_ACCESS_TOKEN` by following these [instructions](https://github.com/aelassas/bookcars/wiki/Build-Mobile-App#configuration).
 
 If you want to enable SSL, You must configure the following options:
 ```
@@ -243,20 +243,18 @@ server {
     index index.html;
 
     location / {
-      try_files $uri /index.html =404;
+        # First attempt to serve request as file, then as directory,
+        # then as index.html, then fall back to displaying a 404.
+        try_files $uri $uri/ /index.html =404;
     }
 
     location /cdn {
       alias /var/www/cdn;
     }
-
-    location ~ .(static)/(js|css|media)/(.+)$ {
-      try_files $uri $uri/ /$1/$2/$3;
-    }
 }
 ```
 
-If you want to enable SSL, uncomment these lines:
+If you want to enable SSL, uncomment and update these lines:
 ```
 #listen 443 http2 ssl default_server;
 #ssl_certificate_key /etc/ssl/bookcars.com.key;
@@ -282,16 +280,14 @@ server {
     index index.html;
 
     location / {
-      try_files $uri /index.html =404;  
-    }
-
-    location ~ .(static)/(js|css|media)/(.+)$ {
-      try_files $uri $uri/ /$1/$2/$3;
+        # First attempt to serve request as file, then as directory,
+        # then as index.html, then fall back to displaying a 404.
+        try_files $uri $uri/ /index.html =404;
     }
 }
 ```
 
-If you want to enable SSL, uncomment these lines:
+If you want to enable SSL, uncomment and update these lines:
 ```
 #listen 3000 http2 ssl default_server;
 #ssl_certificate_key /etc/ssl/bookcars.com.key;
@@ -312,7 +308,7 @@ sudo ufw enable
 sudo ufw allow 4002/tcp
 sudo ufw allow 80/tcp
 sudo ufw allow 443/tcp
-sudo ufw allow 3000/tcp
+sudo ufw allow 3001/tcp
 ```
 
 11. Start bookcars service:
@@ -339,7 +335,7 @@ tail -f /var/log/bookcars.log
 bc-deploy all
 ```
 
-BookCars backend is accessible on port 3001 and the frontend is accessible on port 80 or 443 if SSL is enabled.
+BookCars backend is accessible on port 3001 and the frontend is accessible on port 80.
 
 13. If you don't want to use the demo database, create an admin user by navigating to hostname:3000/sign-up
 
@@ -354,4 +350,4 @@ bc-deploy all
 ```
 
 
-To change currency, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Change-Currency).
+To change the currency, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Change-Currency).
