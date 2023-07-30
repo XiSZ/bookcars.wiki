@@ -126,6 +126,8 @@ sudo docker compose up -d
 sudo docker compose up
 ```
 
+Be careful when using the commands above. MongoDB database and cdn content will be deleted. So make sure you backup the database and cdn content before to run these commands.
+
 That's it! BookCars backend is accessible from http://\<hostname\>:3001 and BookCars frontend is accessible from http://\<hostname\>.
 
 If you run BookCars for the first time, you'll start from an empty database. So you have to create an admin user from the backend by filling the from http://\<hostname\>:3001/sign-up. SMTP settings must configured to process sign up. Then, secure the backend by opening `backend/src/App.js` and commenting the following line:
