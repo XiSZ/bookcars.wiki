@@ -48,6 +48,10 @@ BC_CDN_CARS
 
 You need to replace bookcars.com with your IP address or DNS.
 
+# Production Build
+
+If you want to use BookCars mobile app on production, you should use HTTPS in BookCars API and disable `usesCleartextTraffic` expo plugin in `./mobile/app.json` by removing the line `"./plugins/usesCleartextTraffic"` in `plugins` section.
+
 # Instructions
 
 * Clone the source down to your machine:
@@ -62,7 +66,15 @@ cd ./mobile
 
 ## Android
 
-To build BookCars Android app, use the following command and follow the instructions:
+### Local Build
+
+You need to install Android SDK, JDK 17, and set `ANDROID_HOME` and `JAVA_HOME` environment variables. Then, run the following command:
+```
+yarn build:android:local
+```
+
+### EAS Build
+To build BookCars Android app with EAS Build hosted service, use the following command and follow the instructions:
 ```
 yarn build:android
 ```
