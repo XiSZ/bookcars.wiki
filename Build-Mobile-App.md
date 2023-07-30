@@ -4,6 +4,7 @@ To build BookCars mobile app, you need to have the following tools installed on 
 
 * [Node.js LTS release](https://nodejs.org/en/)
 * [Git](https://git-scm.com/)
+* [yarn](https://yarnpkg.com/)
 * [eas-cli](https://expo.dev/eas)
 
 Install eas-cli with the following command:
