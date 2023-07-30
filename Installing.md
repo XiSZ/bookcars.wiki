@@ -199,7 +199,6 @@ reCAPTCHA is by default disabled. If you want to enable it, you have to set `REA
 8. If you want to use the mobile app, you must add mobile/.env:
 ```
 BC_API_HOST = https://bookcars.com:4002
-BC_RECAPTCHA_SITE_KEY = GOOGLE_RECAPTCHA_SITE_KEY
 BC_DEFAULT_LANGUAGE = en
 BC_PAGE_SIZE = 20
 BC_CARS_PAGE_SIZE = 8
