@@ -1,4 +1,4 @@
-Below are the instructions to run BookCars from code.
+Below are the instructions to run BookCars from source code.
 
 # Prerequisites
 
