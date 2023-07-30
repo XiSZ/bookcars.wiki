@@ -1,4 +1,4 @@
-Download [google-services.json](https://docs.expo.dev/push-notifications/using-fcm/) file and place it in *./mobile* root directory for push notifications. Otherwise, the mobile app won't start. Its path can be configured from *./mobile/app.json* configuration file through *googleServicesFile* setting option.
+# Instructions
 
 To run the mobile app, create *./mobile/.env* file with the following options:
 ```
@@ -61,3 +61,7 @@ yarn start
 ```
 
 Open Expo app on your device and scan the QR code to run BookCars mobile app.
+
+# Push Notifications
+
+If you want to enable BookCars push notifications, Download [google-services.json](https://docs.expo.dev/push-notifications/using-fcm/) file and place it in *./mobile* root directory for push notifications. Its path can be configured from *./mobile/app.json* configuration file through *googleServicesFile* setting option.
