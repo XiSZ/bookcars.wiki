@@ -47,7 +47,7 @@ BC_CDN_USERS
 BC_CDN_CARS
 ```
 
-You need to replace bookcars.com with your IP address or DNS.
+You need to replace bookcars.com with your IP address or FQDN.
 
 # Production Build
 
