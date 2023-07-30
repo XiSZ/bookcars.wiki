@@ -10,8 +10,8 @@ Unzip cdn.zip on your web server so that the files will be accessible through ht
 
 cdn/bookcars/ contains the following folders:
 
-* cdn/bookcars/users: This folder contains users avatars and suppliers images.
-* cdn/bookcars/cars: This folder contains cars images.
+* cdn/bookcars/users: This folder contains users’ avatars and suppliers’ images.
+* cdn/bookcars/cars: This folder contains cars’ images.
 * cdn/bookcars/temp: This folder contains temporay files.
 
 **Admin user:** admin@bookcars.ma<br>
