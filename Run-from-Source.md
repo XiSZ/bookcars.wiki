@@ -185,7 +185,7 @@ You need to replace bookcars.com with an IP address or a FQDN.
 6. Configure http://localhost/cdn
 
 * On Windows, install IIS and create C:\inetpub\wwwroot\cdn\bookcars folder.
-* On Linux, install Nginx and add cdn folder by changing /etc/nginx/sites-available/default as follows:
+* On Linux, install NGINX and add cdn folder by changing /etc/nginx/sites-available/default as follows:
 ```
 server {
     listen 80 default_server;
@@ -201,8 +201,6 @@ server {
 
 7. Create an admin user from http://localhost:3000/sign-up
 
-To change currency, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Change-Currency).
-
 8. To run the mobile app simply download Expo app on your device and run the following commands from ./mobile folder:
 
 ```
@@ -210,8 +208,8 @@ yarn
 yarn start
 ```
 
-You need to download the [google-services.json](https://docs.expo.dev/push-notifications/using-fcm/) file and place it in ./mobile root directory for push notifications. Otherwise the mobile app won't start.
+You need to download the [google-services.json](https://docs.expo.dev/push-notifications/using-fcm/) file and place it in ./mobile root directory for push notifications.
 
 You can find detailed instructions about running the mobile app [here](https://github.com/aelassas/bookcars/wiki/Run-mobile-app).
 
-To change currency, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Change-Currency).
+To change the currency, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Change-Currency).
