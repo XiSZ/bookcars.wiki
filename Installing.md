@@ -288,7 +288,7 @@ server {
 
 If you want to enable SSL, uncomment and update these lines:
 ```
-#listen 3000 http2 ssl default_server;
+#listen 3001 http2 ssl default_server;
 #ssl_certificate_key /etc/ssl/bookcars.com.key;
 #ssl_certificate /etc/ssl/bookcars.com.pem;
 #error_page 497 301 =307 https://$host:$server_port$request_uri;
@@ -336,7 +336,7 @@ bc-deploy all
 
 BookCars backend is accessible on port 3001 and the frontend is accessible on port 80.
 
-13. If you don't want to use the demo database, create an admin user by navigating to hostname:3000/sign-up
+13. If you don't want to use the demo database, create an admin user by navigating to hostname:3001/sign-up
 
 14. Open backend/src/App.js and comment this line to secure the backend:
 ```
