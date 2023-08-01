@@ -286,7 +286,7 @@ server {
 }
 ```
 
-If you want to enable SSL, uncomment and update these lines:
+If you want to enable SSL, uncomment and set these lines:
 ```
 #listen 3001 http2 ssl default_server;
 #ssl_certificate_key /etc/ssl/bookcars.com.key;
