@@ -20,7 +20,7 @@ npm i -g eas-cli
 
 * Create an Expo Access Token from [expo.dev](https://expo.dev) (Account Settings > Access Tokens) and set api/.env BC_EXPO_ACCESS_TOKEN setting:
 ```
-BC_EXPO_ACCESS_TOKEN = SECRET_TOKEN
+BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 ```
 
 * Create mobile/.env file with the following options:
