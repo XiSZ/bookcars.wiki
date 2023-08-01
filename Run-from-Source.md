@@ -38,41 +38,41 @@ git clone https://github.com/aelassas/bookcars.git
 2. Add api/.env file:
 
 ```
-NODE_ENV = development
-BC_PORT = 4002
-BC_HTTPS = false
-BC_PRIVATE_KEY = /etc/ssl/bookcars.com.key
-BC_CERTIFICATE = /etc/ssl/bookcars.com.crt
-BC_DB_HOST = 127.0.0.1
-BC_DB_PORT = 27017
-BC_DB_SSL = false
-BC_DB_SSL_KEY = /etc/ssl/bookcars.com.key
-BC_DB_SSL_CERT = /etc/ssl/bookcars.com.crt
-BC_DB_SSL_CA = /etc/ssl/bookcars.com.ca.pem
-BC_DB_DEBUG = false
-BC_DB_APP_NAME = bookcars
-BC_DB_AUTH_SOURCE = admin
-BC_DB_USERNAME = admin
-BC_DB_PASSWORD = PASSWORD
-BC_DB_NAME = bookcars
-BC_JWT_SECRET = SECRET
-BC_JWT_EXPIRE_AT = 86400
-BC_TOKEN_EXPIRE_AT = 86400
-BC_SMTP_HOST = in-v3.mailjet.com
-BC_SMTP_PORT = 587
-BC_SMTP_USER = USER
-BC_SMTP_PASS = PASSWORD
-BC_SMTP_FROM = admin@bookcars.com
-BC_ADMIN_EMAIL = admin@bookcars.com
-BC_CDN_USERS = /var/www/cdn/bookcars/users
-BC_CDN_TEMP_USERS = /var/www/cdn/bookcars/temp/users
-BC_CDN_CARS = /var/www/cdn/bookcars/cars
-BC_CDN_TEMP_CARS = /var/www/cdn/bookcars/temp/cars
-BC_DEFAULT_LANGUAGE = en
-BC_BACKEND_HOST = http://localhost:3000/
-BC_FRONTEND_HOST = http://localhost:3001/
-BC_MINIMUM_AGE = 21
-BC_EXPO_ACCESS_TOKEN = TOKEN
+NODE_ENV=development
+BC_PORT=4002
+BC_HTTPS=false
+BC_PRIVATE_KEY=/etc/ssl/bookcars.com.key
+BC_CERTIFICATE=/etc/ssl/bookcars.com.crt
+BC_DB_HOST=127.0.0.1
+BC_DB_PORT=27017
+BC_DB_SSL=false
+BC_DB_SSL_KEY=/etc/ssl/bookcars.com.key
+BC_DB_SSL_CERT=/etc/ssl/bookcars.com.crt
+BC_DB_SSL_CA=/etc/ssl/bookcars.com.ca.pem
+BC_DB_DEBUG=false
+BC_DB_APP_NAME=bookcars
+BC_DB_AUTH_SOURCE=admin
+BC_DB_USERNAME=admin
+BC_DB_PASSWORD=PASSWORD
+BC_DB_NAME=bookcars
+BC_JWT_SECRET=JWT_SECRET
+BC_JWT_EXPIRE_AT=86400
+BC_TOKEN_EXPIRE_AT=86400
+BC_SMTP_HOST=in-v3.mailjet.com
+BC_SMTP_PORT=587
+BC_SMTP_USER=USER
+BC_SMTP_PASS=PASSWORD
+BC_SMTP_FROM=admin@bookcars.com
+BC_ADMIN_EMAIL=admin@bookcars.com
+BC_CDN_USERS=/var/www/cdn/bookcars/users
+BC_CDN_TEMP_USERS=/var/www/cdn/bookcars/temp/users
+BC_CDN_CARS=/var/www/cdn/bookcars/cars
+BC_CDN_TEMP_CARS=/var/www/cdn/bookcars/temp/cars
+BC_DEFAULT_LANGUAGE=en
+BC_BACKEND_HOST=http://localhost:3000/
+BC_FRONTEND_HOST=http://localhost:3001/
+BC_MINIMUM_AGE=21
+BC_EXPO_ACCESS_TOKEN=TOKEN
 ```
 
 You must configure the following options:
@@ -94,25 +94,25 @@ npm run dev
 
 3. Add backend/.env file:
 ```
-PORT = 3001
-REACT_APP_NODE_ENV = development
-REACT_APP_BC_API_HOST = http://localhost:4002
-REACT_APP_BC_DEFAULT_LANGUAGE = en
-REACT_APP_BC_PAGE_SIZE = 30
-REACT_APP_BC_CARS_PAGE_SIZE = 15
-REACT_APP_BC_BOOKINGS_PAGE_SIZE = 20
-REACT_APP_BC_BOOKINGS_MOBILE_PAGE_SIZE = 10
-REACT_APP_BC_CDN_USERS = http://localhost/cdn/bookcars/users
-REACT_APP_BC_CDN_TEMP_USERS = http://localhost/cdn/bookcars/temp/users
-REACT_APP_BC_CDN_CARS = http://localhost/cdn/bookcars/cars
-REACT_APP_BC_CDN_TEMP_CARS = http://localhost/cdn/bookcars/temp/cars
-REACT_APP_BC_COMAPANY_IMAGE_WIDTH = 60
-REACT_APP_BC_COMAPANY_IMAGE_HEIGHT = 30
-REACT_APP_BC_CAR_IMAGE_WIDTH = 300
-REACT_APP_BC_CAR_IMAGE_HEIGHT = 200
-REACT_APP_BC_APP_TYPE = backend
-REACT_APP_BC_MINIMUM_AGE = 21
-REACT_APP_BC_PAGINATION_MODE = classic
+PORT=3001
+REACT_APP_NODE_ENV=development
+REACT_APP_BC_API_HOST=http://localhost:4002
+REACT_APP_BC_DEFAULT_LANGUAGE=en
+REACT_APP_BC_PAGE_SIZE=30
+REACT_APP_BC_CARS_PAGE_SIZE=15
+REACT_APP_BC_BOOKINGS_PAGE_SIZE=20
+REACT_APP_BC_BOOKINGS_MOBILE_PAGE_SIZE=10
+REACT_APP_BC_CDN_USERS=http://localhost/cdn/bookcars/users
+REACT_APP_BC_CDN_TEMP_USERS=http://localhost/cdn/bookcars/temp/users
+REACT_APP_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
+REACT_APP_BC_CDN_TEMP_CARS=http://localhost/cdn/bookcars/temp/cars
+REACT_APP_BC_COMAPANY_IMAGE_WIDTH=60
+REACT_APP_BC_COMAPANY_IMAGE_HEIGHT=30
+REACT_APP_BC_CAR_IMAGE_WIDTH=300
+REACT_APP_BC_CAR_IMAGE_HEIGHT=200
+REACT_APP_BC_APP_TYPE=backend
+REACT_APP_BC_MINIMUM_AGE=21
+REACT_APP_BC_PAGINATION_MODE=classic
 ```
 
 `REACT_APP_BC_PAGINATION_MODE`: You can choose between `classic` or `infinite_scroll`. This option defaults to `classic`. If you choose `classic`, you will get a classic pager with next and previous buttons on desktop and infinite scroll on mobile. If you choose `infinite_scroll`, you will get infinite scroll on desktop and mobile.
@@ -126,25 +126,25 @@ npm start
 
 4. Add frontend/.env file:
 ```
-PORT = 3002
-REACT_APP_NODE_ENV = development
-REACT_APP_BC_API_HOST = http://localhost:4002
-REACT_APP_BC_RECAPTCHA_ENABLED = false
-REACT_APP_BC_RECAPTCHA_SITE_KEY = GOOGLE_RECAPTCHA_SITE_KEY
-REACT_APP_BC_DEFAULT_LANGUAGE = en
-REACT_APP_BC_PAGE_SIZE = 30
-REACT_APP_BC_CARS_PAGE_SIZE = 15
-REACT_APP_BC_BOOKINGS_PAGE_SIZE = 20
-REACT_APP_BC_BOOKINGS_MOBILE_PAGE_SIZE = 10
-REACT_APP_BC_CDN_USERS = http://localhost/cdn/bookcars/users
-REACT_APP_BC_CDN_CARS = http://localhost/cdn/bookcars/cars
-REACT_APP_BC_COMAPANY_IMAGE_WIDTH = 60
-REACT_APP_BC_COMAPANY_IMAGE_HEIGHT = 30
-REACT_APP_BC_CAR_IMAGE_WIDTH = 300
-REACT_APP_BC_CAR_IMAGE_HEIGHT = 200
-REACT_APP_BC_APP_TYPE = frontend
-REACT_APP_BC_MINIMUM_AGE = 21
-REACT_APP_BC_PAGINATION_MODE = classic
+PORT=3002
+REACT_APP_NODE_ENV=development
+REACT_APP_BC_API_HOST=http://localhost:4002
+REACT_APP_BC_RECAPTCHA_ENABLED=false
+REACT_APP_BC_RECAPTCHA_SITE_KEY=GOOGLE_RECAPTCHA_SITE_KEY
+REACT_APP_BC_DEFAULT_LANGUAGE=en
+REACT_APP_BC_PAGE_SIZE=30
+REACT_APP_BC_CARS_PAGE_SIZE=15
+REACT_APP_BC_BOOKINGS_PAGE_SIZE=20
+REACT_APP_BC_BOOKINGS_MOBILE_PAGE_SIZE=10
+REACT_APP_BC_CDN_USERS=http://localhost/cdn/bookcars/users
+REACT_APP_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
+REACT_APP_BC_COMAPANY_IMAGE_WIDTH=60
+REACT_APP_BC_COMAPANY_IMAGE_HEIGHT=30
+REACT_APP_BC_CAR_IMAGE_WIDTH=300
+REACT_APP_BC_CAR_IMAGE_HEIGHT=200
+REACT_APP_BC_APP_TYPE=frontend
+REACT_APP_BC_MINIMUM_AGE=21
+REACT_APP_BC_PAGINATION_MODE=classic
 ```
 
 reCAPTCHA is by default disabled. If you want to enable it, you have to set `REACT_APP_BC_RECAPTCHA_ENABLED` to `true` and `REACT_APP_BC_RECAPTCHA_SITE_KEY` to Google reCAPTCHA site key.
@@ -158,19 +158,19 @@ npm start
 
 5. If you want to use the mobile app, you must add mobile/.env:
 ```
-BC_API_HOST = https://bookcars.com:4002
-BC_DEFAULT_LANGUAGE = en
-BC_PAGE_SIZE = 20
-BC_CARS_PAGE_SIZE = 8
-BC_BOOKINGS_PAGE_SIZE = 8
-BC_CDN_USERS = https://bookcars.com/cdn/bookcars/users
-BC_CDN_CARS = https://bookcars.com/cdn/bookcars/cars
-BC_COMAPANY_IMAGE_WIDTH = 60
-BC_COMAPANY_IMAGE_HEIGHT = 30
-BC_CAR_IMAGE_WIDTH = 300
-BC_CAR_IMAGE_HEIGHT = 200
-BC_APP_TYPE = frontend
-BC_MINIMUM_AGE = 21
+BC_API_HOST=https://bookcars.com:4002
+BC_DEFAULT_LANGUAGE=en
+BC_PAGE_SIZE=20
+BC_CARS_PAGE_SIZE=8
+BC_BOOKINGS_PAGE_SIZE=8
+BC_CDN_USERS=https://bookcars.com/cdn/bookcars/users
+BC_CDN_CARS=https://bookcars.com/cdn/bookcars/cars
+BC_COMAPANY_IMAGE_WIDTH=60
+BC_COMAPANY_IMAGE_HEIGHT=30
+BC_CAR_IMAGE_WIDTH=300
+BC_CAR_IMAGE_HEIGHT=200
+BC_APP_TYPE=frontend
+BC_MINIMUM_AGE=21
 ```
 
 You must configure the following options:
@@ -199,12 +199,12 @@ server {
 }
 ```
 
-7. Create an admin user from http://localhost:3000/sign-up
+7. Create an admin user from http://localhost:3001/sign-up
 
 8. To run the mobile app simply download Expo app on your device and run the following commands from ./mobile folder:
 
 ```
-yarn
+yarn install
 yarn start
 ```
 
