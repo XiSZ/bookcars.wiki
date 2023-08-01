@@ -72,7 +72,7 @@ BC_DEFAULT_LANGUAGE=en
 BC_BACKEND_HOST=http://localhost:3000/
 BC_FRONTEND_HOST=http://localhost:3001/
 BC_MINIMUM_AGE=21
-BC_EXPO_ACCESS_TOKEN=TOKEN
+BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 ```
 
 You must configure the following options:
