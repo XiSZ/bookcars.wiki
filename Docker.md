@@ -157,4 +157,10 @@ Finally, you will see bookings listed in the backend dashboard.
 
 You can use the [demo database](https://github.com/aelassas/bookcars/wiki/Demo-Database) if you want to.
 
+Below are Docker configuration files:
+* API: [Dockerfile](https://github.com/aelassas/bookcars/blob/main/api/Dockerfile)
+* Backend: [Dockerfile](https://github.com/aelassas/bookcars/blob/main/backend/Dockerfile)
+* Frontend: [Dockerfile](https://github.com/aelassas/bookcars/blob/main/frontend/Dockerfile)
+* BookCars: [docker-compose.yml](https://github.com/aelassas/bookcars/blob/main/docker-compose.yml)
+
 That's it. You can explore the other pages in the backend and the frontend.
