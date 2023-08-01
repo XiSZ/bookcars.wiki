@@ -123,7 +123,7 @@ BC_EXPO_ACCESS_TOKEN
 
 If you want to build the mobile app and enable push notifications, you'll need to set up `BC_EXPO_ACCESS_TOKEN` by following these [instructions](https://github.com/aelassas/bookcars/wiki/Build-Mobile-App#configuration).
 
-If you want to enable HTTPS, you must configure the following options:
+If you want to enable HTTPS, you have to set the following options:
 ```
 BC_HTTPS=true
 BC_PRIVATE_KEY
