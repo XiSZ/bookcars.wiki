@@ -69,7 +69,7 @@ cd ./mobile
 
 ### Local Build
 
-You need to install Android SDK, JDK 17, and set `ANDROID_HOME` and `JAVA_HOME` environment variables. Then, run the following command:
+You need to install Android SDK, JDK 11, and set `ANDROID_HOME` and `JAVA_HOME` environment variables. Then, run the following command:
 ```
 yarn build:android:local
 ```
