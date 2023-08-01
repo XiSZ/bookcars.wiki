@@ -2,19 +2,19 @@
 
 To run the mobile app, create *./mobile/.env* file with the following options:
 ```
-BC_API_HOST = https://bookcars.com:4002
-BC_DEFAULT_LANGUAGE = en
-BC_PAGE_SIZE = 20
-BC_CARS_PAGE_SIZE = 8
-BC_BOOKINGS_PAGE_SIZE = 8
-BC_CDN_USERS = https://bookcars.com/cdn/bookcars/users
-BC_CDN_CARS = https://bookcars.com/cdn/bookcars/cars
-BC_COMAPANY_IMAGE_WIDTH = 60
-BC_COMAPANY_IMAGE_HEIGHT = 30
-BC_CAR_IMAGE_WIDTH = 300
-BC_CAR_IMAGE_HEIGHT = 200
-BC_APP_TYPE = frontend
-BC_MINIMUM_AGE = 21
+BC_API_HOST=https://bookcars.com:4002
+BC_DEFAULT_LANGUAGE=en
+BC_PAGE_SIZE=20
+BC_CARS_PAGE_SIZE=8
+BC_BOOKINGS_PAGE_SIZE=8
+BC_CDN_USERS=https://bookcars.com/cdn/bookcars/users
+BC_CDN_CARS=https://bookcars.com/cdn/bookcars/cars
+BC_COMAPANY_IMAGE_WIDTH=60
+BC_COMAPANY_IMAGE_HEIGHT=30
+BC_CAR_IMAGE_WIDTH=300
+BC_CAR_IMAGE_HEIGHT=200
+BC_APP_TYPE=frontend
+BC_MINIMUM_AGE=21
 ```
 
 You must configure the following options:
@@ -56,7 +56,7 @@ npm run dev
 Run mobile app by simply installing Expo app on your device from App Store/Play Store and running the following commands from ./mobile folder:
 ```
 cd ./mobile
-yarn
+yarn install
 yarn start
 ```
 
