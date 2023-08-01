@@ -1,4 +1,4 @@
-To change the currency, follow the instructions below:
+To change the currency, follow these instructions:
 
 # Frontend
 
