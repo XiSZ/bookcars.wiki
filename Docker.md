@@ -27,6 +27,13 @@ If you want to enable push notifications in the mobile app, follow these [instru
 BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 ```
 
+If you want to use HTTPS, you have to set the following options:
+```
+BC_HTTPS=true
+BC_PRIVATE_KEY
+BC_CERTIFICATE
+```
+
 3. Set up `./backend/.env.docker` by setting the following options:
 ```
 REACT_APP_BC_API_HOST=http://localhost:4002
