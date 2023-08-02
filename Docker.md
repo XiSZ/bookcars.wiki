@@ -131,7 +131,6 @@ If you want to stop and remove containers, volumes, networks, and images created
 ```bash
 sudo docker compose down --volumes
 sudo docker compose build --no-cache
-sudo docker compose up -d
 sudo docker compose up
 ```
 
@@ -147,7 +146,6 @@ If you run BookCars for the first time, you'll start from an empty database. So 
 You'll need to rebuild and run Docker image:
 ```bash
 sudo docker compose build --no-cache
-sudo docker compose up -d
 sudo docker compose up
 ```
 
