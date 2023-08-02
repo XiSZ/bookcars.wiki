@@ -88,7 +88,7 @@ BC_DB_AUTH_SOURCE=admin
 BC_DB_USERNAME=admin
 BC_DB_PASSWORD=PASSWORD
 BC_DB_NAME=bookcars
-BC_JWT_SECRET=SECRET
+BC_JWT_SECRET=JWT_SECRET
 BC_JWT_EXPIRE_AT=86400
 BC_TOKEN_EXPIRE_AT=86400
 BC_SMTP_HOST=in-v3.mailjet.com
@@ -110,18 +110,26 @@ BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 
 You must configure the following options:
 ```
-BC_DB_PASSWORD
-BC_SMTP_HOST
-BC_SMTP_USER
-BC_SMTP_PASS
-BC_SMTP_FROM
-BC_ADMIN_EMAIL
-BC_BACKEND_HOST
-BC_FRONTEND_HOST
-BC_EXPO_ACCESS_TOKEN
+BC_DB_PASSWORD=PASSWORD
+BC_JWT_SECRET=JWT_SECRET
+BC_SMTP_HOST=in-v3.mailjet.com
+BC_SMTP_PORT=587
+BC_SMTP_USER=USER
+BC_SMTP_PASS=PASSWORD
+BC_SMTP_FROM=admin@bookcars.com
+BC_ADMIN_EMAIL=admin@bookcars.com
+BC_BACKEND_HOST=http://localhost:3001/
+BC_FRONTEND_HOST=http://localhost/
 ```
 
-If you want to build the mobile app and enable push notifications, you'll need to set up `BC_EXPO_ACCESS_TOKEN` by following these [instructions](https://github.com/aelassas/bookcars/wiki/Build-Mobile-App#configuration).
+Replace `PASSWORD` with a strong password of your choice and `JWT_SECRET` with a secret token. Finally, set the SMTP options. SMTP options are necessary for sign up.
+
+Replace `localhost` with an IP, hostname or FQDN.
+
+If you want to enable push notifications in the mobile app, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Build-Mobile-App#configuration) and set the following option:
+```
+BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
+```
 
 If you want to enable HTTPS, you have to set the following options:
 ```
@@ -155,12 +163,14 @@ REACT_APP_BC_PAGINATION_MODE=classic
 
 You must configure the following options:
 ```
-REACT_APP_BC_API_HOST
-REACT_APP_BC_CDN_USERS
-REACT_APP_BC_CDN_TEMP_USERS
-REACT_APP_BC_CDN_CARS
-REACT_APP_BC_CDN_TEMP_CARS
+REACT_APP_BC_API_HOST=http://localhost:4002
+REACT_APP_BC_CDN_USERS=http://localhost/cdn/bookcars/users
+REACT_APP_BC_CDN_TEMP_USERS=http://localhost/cdn/bookcars/temp/users
+REACT_APP_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
+REACT_APP_BC_CDN_TEMP_CARS=http://localhost/cdn/bookcars/temp/cars
 ```
+
+Replace `localhost` with an IP, hostname or FQDN.
 
 `REACT_APP_BC_PAGINATION_MODE`: You can choose between `classic` or `infinite_scroll`. This option defaults to `classic`. If you choose `classic`, you will get a classic pagination with next and previous buttons on desktop and infinite scroll on mobile. If you choose `infinite_scroll`, you will get infinite scroll on desktop and mobile.
 
@@ -189,9 +199,9 @@ REACT_APP_BC_PAGINATION_MODE=classic
 
 You must configure the following options:
 ```
-REACT_APP_BC_API_HOST
-REACT_APP_BC_CDN_USERS
-REACT_APP_BC_CDN_CARS
+REACT_APP_BC_API_HOST=http://localhost:4002
+REACT_APP_BC_CDN_USERS=http://localhost/cdn/bookcars/users
+REACT_APP_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
 ```
 
 reCAPTCHA is by default disabled. If you want to enable it, you have to set `REACT_APP_BC_RECAPTCHA_ENABLED` to `true` and `REACT_APP_BC_RECAPTCHA_SITE_KEY` to Google reCAPTCHA site key.
@@ -215,9 +225,9 @@ BC_MINIMUM_AGE=21
 
 You must configure the following options:
 ```
-BC_API_HOST
-BC_CDN_USERS
-BC_CDN_CARS
+BC_API_HOST=https://bookcars.com:4002
+BC_CDN_USERS=https://bookcars.com/cdn/bookcars/users
+BC_CDN_CARS=https://bookcars.com/cdn/bookcars/cars
 ```
 
 9. Configure NGINX:
