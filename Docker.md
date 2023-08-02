@@ -123,7 +123,6 @@ sudo docker compose up
 If you want to rebuild, use the following commands:
 ```bash
 sudo docker compose build --no-cache
-sudo docker compose up -d
 sudo docker compose up
 ```
 
