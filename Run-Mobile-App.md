@@ -19,9 +19,9 @@ BC_MINIMUM_AGE=21
 
 You must configure the following options:
 ```
-BC_API_HOST
-BC_CDN_USERS
-BC_CDN_CARS
+BC_API_HOST=https://bookcars.com:4002
+BC_CDN_USERS=https://bookcars.com/cdn/bookcars/users
+BC_CDN_CARS=https://bookcars.com/cdn/bookcars/cars
 ```
 
 You need to replace bookcars.com with an IP address or a FQDN.
