@@ -131,7 +131,7 @@ sudo docker compose build --no-cache
 sudo docker compose up
 ```
 
-If you want to check the logs of the containers for troubleshooting, use the following commands:
+If you want to check the logs of the containers for troubleshooting, use the following command:
 ```
 sudo docker compose logs
 ```
