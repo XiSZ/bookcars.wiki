@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://bookcars.github.io/content/docker.png" alt="" width="280" />
+  <img src="https://bookcars.github.io/content/docker.png" alt="" width="220" />
 </p>
 
 This section describes how to run BookCars on a Docker container.
