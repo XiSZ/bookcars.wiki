@@ -2,7 +2,7 @@
   <img src="https://bookcars.github.io/content/docker.png" alt="" width="220" />
 </p>
 
-This section describes how to build BookCars Docker image and run it on a Docker container.
+This section describes how to build BookCars Docker image and run it in a Docker container.
 
 1. Clone BookCars repo:
 ```bash
