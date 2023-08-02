@@ -24,7 +24,7 @@ BC_CDN_USERS=https://bookcars.com/cdn/bookcars/users
 BC_CDN_CARS=https://bookcars.com/cdn/bookcars/cars
 ```
 
-You need to replace bookcars.com with an IP address or a FQDN.
+You need to replace bookcars.com with an IP address or FQDN.
 
 Install demo database by following these [instructions](https://github.com/aelassas/bookcars/wiki/Demo-Database).
 
