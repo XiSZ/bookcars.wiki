@@ -131,6 +131,11 @@ sudo docker compose build --no-cache
 sudo docker compose up
 ```
 
+If you want to check the logs of the containers for troubleshooting, use the following commands:
+```
+sudo docker compose logs
+```
+
 If you want to stop and remove containers, volumes, networks, and images created by `docker-compose up`, and start from a clean image, use the following commands:
 ```bash
 sudo docker compose down --volumes
