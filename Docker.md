@@ -129,7 +129,7 @@ sudo docker compose up
 
 If you want to stop and remove containers, volumes, networks, and images created by `docker-compose up`, and start from a clean image, use the following commands:
 ```bash
-sudo docker compose down
+sudo docker compose down --volumes
 sudo docker compose build --no-cache
 sudo docker compose up -d
 sudo docker compose up
