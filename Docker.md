@@ -1,5 +1,5 @@
-<p align="center">
-  <img src="https://bookcars.github.io/content/docker.png" alt="" width="220" />
+<p>
+  <img src="https://bookcars.github.io/content/docker.png" alt="" width="180" />
 </p>
 
 This section describes how to build BookCars Docker image and run it in a Docker container.
@@ -8,7 +8,46 @@ This section describes how to build BookCars Docker image and run it in a Docker
 ```bash
 git clone https://github.com/aelassas/bookcars.git
 ```
-2. Set up `./api/.env.docker` by setting the following options:
+2. Create `./api/.env.docker` file with the following content:
+```
+NODE_ENV=production
+BC_PORT=4002
+BC_HTTPS=false
+BC_PRIVATE_KEY=/etc/ssl/www.bookcars.com.key
+BC_CERTIFICATE=/etc/ssl/www.bookcars.com.crt
+BC_DB_HOST=mongo
+BC_DB_PORT=27017
+BC_DB_SSL=false
+BC_DB_SSL_KEY=/etc/ssl/www.bookcars.com.key
+BC_DB_SSL_CERT=/etc/ssl/www.bookcars.com.crt
+BC_DB_SSL_CA=/etc/ssl/www.bookcars.com.ca.pem
+BC_DB_DEBUG=false
+BC_DB_APP_NAME=bookcars
+BC_DB_AUTH_SOURCE=admin
+BC_DB_USERNAME=admin
+BC_DB_PASSWORD=PASSWORD
+BC_DB_NAME=bookcars
+BC_JWT_SECRET=JWT_SECRET
+BC_JWT_EXPIRE_AT=86400
+BC_TOKEN_EXPIRE_AT=86400
+BC_SMTP_HOST=in-v3.mailjet.com
+BC_SMTP_PORT=587
+BC_SMTP_USER=USER
+BC_SMTP_PASS=PASSWORD
+BC_SMTP_FROM=admin@bookcars.ma
+BC_ADMIN_EMAIL=admin@bookcars.ma
+BC_CDN_USERS=/var/www/cdn/bookcars/users
+BC_CDN_TEMP_USERS=/var/www/cdn/bookcars/temp/users
+BC_CDN_CARS=/var/www/cdn/bookcars/cars
+BC_CDN_TEMP_CARS=/var/www/cdn/bookcars/temp/cars
+BC_DEFAULT_LANGUAGE=en
+BC_BACKEND_HOST=http://localhost:3001/
+BC_FRONTEND_HOST=http://localhost/
+BC_MINIMUM_AGE=21
+BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
+```
+
+Set the following options:
 ```
 BC_DB_PASSWORD=PASSWORD
 BC_JWT_SECRET=JWT_SECRET
@@ -24,7 +63,7 @@ BC_FRONTEND_HOST=http://localhost/
 
 Replace `PASSWORD` with a strong password of your choice and `JWT_SECRET` with a secret token. Finally, set the SMTP options. SMTP options are necessary for sign up.
 
-Replace `localhost` with an IP, a hostname or a FQDN.
+Replace `localhost` with an IP, hostname or FQDN.
 
 If you want to enable push notifications in the mobile app, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Build-Mobile-App#configuration) and set the following option:
 ```
@@ -38,7 +77,30 @@ BC_PRIVATE_KEY
 BC_CERTIFICATE
 ```
 
-3. Set up `./backend/.env.docker` by setting the following options:
+3. Create `./backend/.env.docker` file with the following content:
+```
+PORT=3001
+REACT_APP_NODE_ENV=production
+REACT_APP_BC_API_HOST=http://localhost:4002
+REACT_APP_BC_DEFAULT_LANGUAGE=en
+REACT_APP_BC_PAGE_SIZE=30
+REACT_APP_BC_CARS_PAGE_SIZE=15
+REACT_APP_BC_BOOKINGS_PAGE_SIZE=20
+REACT_APP_BC_BOOKINGS_MOBILE_PAGE_SIZE=10
+REACT_APP_BC_CDN_USERS=http://localhost/cdn/bookcars/users
+REACT_APP_BC_CDN_TEMP_USERS=http://localhost/cdn/bookcars/temp/users
+REACT_APP_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
+REACT_APP_BC_CDN_TEMP_CARS=http://localhost/cdn/bookcars/temp/cars
+REACT_APP_BC_COMAPANY_IMAGE_WIDTH=60
+REACT_APP_BC_COMAPANY_IMAGE_HEIGHT=30
+REACT_APP_BC_CAR_IMAGE_WIDTH=300
+REACT_APP_BC_CAR_IMAGE_HEIGHT=200
+REACT_APP_BC_APP_TYPE=backend
+REACT_APP_BC_MINIMUM_AGE=21
+REACT_APP_BC_PAGINATION_MODE=classic
+```
+
+Set the following options:
 ```
 REACT_APP_BC_API_HOST=http://localhost:4002
 REACT_APP_BC_CDN_USERS=http://localhost/cdn/bookcars/users
@@ -47,20 +109,42 @@ REACT_APP_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
 REACT_APP_BC_CDN_TEMP_CARS=http://localhost/cdn/bookcars/temp/cars
 ```
 
-Replace `localhost` with an IP, a hostname or a FQDN.
+Replace `localhost` with an IP, hostname or FQDN.
 
 If you want to change pagination mode, change `REACT_APP_BC_PAGINATION_MODE` option. You can choose between `classic` or `infinite_scroll`. This option defaults to `classic`. If you choose `classic`, you will get a classic pagination with next and previous buttons on desktop and infinite scroll on mobile. If you choose `infinite_scroll`, you will get infinite scroll on desktop and mobile.
 
 If you want to use HTTPS, you have to update `./backend/nginx.conf`.
 
-4. Set up `./frontend/.env.docker` by setting the following options:
+4. Create `./frontend/.env.docker` file with the following content:
+```
+PORT=3002
+REACT_APP_NODE_ENV=production
+REACT_APP_BC_API_HOST=http://localhost:4002
+REACT_APP_BC_RECAPTCHA_ENABLED=false
+REACT_APP_BC_DEFAULT_LANGUAGE=en
+REACT_APP_BC_PAGE_SIZE=30
+REACT_APP_BC_CARS_PAGE_SIZE=15
+REACT_APP_BC_BOOKINGS_PAGE_SIZE=20
+REACT_APP_BC_BOOKINGS_MOBILE_PAGE_SIZE=10
+REACT_APP_BC_CDN_USERS=http://localhost/cdn/bookcars/users
+REACT_APP_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
+REACT_APP_BC_COMAPANY_IMAGE_WIDTH=60
+REACT_APP_BC_COMAPANY_IMAGE_HEIGHT=30
+REACT_APP_BC_CAR_IMAGE_WIDTH=300
+REACT_APP_BC_CAR_IMAGE_HEIGHT=200
+REACT_APP_BC_APP_TYPE=frontend
+REACT_APP_BC_MINIMUM_AGE=21
+REACT_APP_BC_PAGINATION_MODE=classic
+```
+
+Set the following options:
 ```
 REACT_APP_BC_API_HOST=http://localhost:4002
 REACT_APP_BC_CDN_USERS=http://localhost/cdn/bookcars/users
 REACT_APP_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
 ```
 
-Replace `localhost` with an IP, a hostname or a FQDN.
+Replace `localhost` with an IP, hostname or FQDN.
 
 If you want to change pagination mode, change `REACT_APP_BC_PAGINATION_MODE` option.
 
