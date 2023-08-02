@@ -69,20 +69,29 @@ BC_CDN_TEMP_USERS=/var/www/cdn/bookcars/temp/users
 BC_CDN_CARS=/var/www/cdn/bookcars/cars
 BC_CDN_TEMP_CARS=/var/www/cdn/bookcars/temp/cars
 BC_DEFAULT_LANGUAGE=en
-BC_BACKEND_HOST=http://localhost:3000/
-BC_FRONTEND_HOST=http://localhost:3001/
+BC_BACKEND_HOST=http://localhost:3001/
+BC_FRONTEND_HOST=http://localhost:3002/
 BC_MINIMUM_AGE=21
 BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 ```
 
 You must configure the following options:
 ```
-BC_DB_PASSWORD
-BC_SMTP_USER
-BC_SMTP_PASS
-BC_SMTP_FROM
-BC_ADMIN_EMAIL
-BC_EXPO_ACCESS_TOKEN
+BC_DB_PASSWORD=PASSWORD
+BC_JWT_SECRET=JWT_SECRET
+BC_SMTP_HOST=in-v3.mailjet.com
+BC_SMTP_PORT=587
+BC_SMTP_USER=USER
+BC_SMTP_PASS=PASSWORD
+BC_SMTP_FROM=admin@bookcars.com
+BC_ADMIN_EMAIL=admin@bookcars.com
+```
+
+Replace `PASSWORD` with a strong password of your choice and `JWT_SECRET` with a secret token. Finally, set the SMTP options. SMTP options are necessary for sign up.
+
+If you want to enable push notifications in the mobile app, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Build-Mobile-App#configuration) and set the following option:
+```
+BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 ```
 
 Run api:
@@ -175,12 +184,12 @@ BC_MINIMUM_AGE=21
 
 You must configure the following options:
 ```
-BC_API_HOST
-BC_CDN_USERS
-BC_CDN_CARS
+BC_API_HOST=https://bookcars.com:4002
+BC_CDN_USERS=https://bookcars.com/cdn/bookcars/users
+BC_CDN_CARS=https://bookcars.com/cdn/bookcars/cars
 ```
 
-You need to replace bookcars.com with an IP address or a FQDN.
+You need to replace bookcars.com with an IP address or FQDN.
 
 6. Configure http://localhost/cdn
 
