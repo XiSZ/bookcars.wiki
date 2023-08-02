@@ -120,7 +120,7 @@ Replace `PASSWORD` with the password that you have set in `BC_DB_PASSWORD` in `.
 sudo docker compose up
 ```
 
-To run the compose in background, add the -d option with the command:
+To run the compose in background, add the `-d` option with the command:
 ```bash
 sudo docker compose up -d
 ```
