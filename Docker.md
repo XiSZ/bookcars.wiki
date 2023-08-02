@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://bookcars.github.io/content/docker.png" alt="" width="380" />
+</p>
+
 This section describes how to run BookCars on a Docker container.
 
 1. Clone BookCars repo:
