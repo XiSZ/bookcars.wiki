@@ -104,8 +104,6 @@ Replace `localhost` with an IP, hostname or FQDN.
 
 If you want to change pagination mode, change `REACT_APP_BC_PAGINATION_MODE` option. You can choose between `classic` or `infinite_scroll`. This option defaults to `classic`. If you choose `classic`, you will get a classic pagination with next and previous buttons on desktop and infinite scroll on mobile. If you choose `infinite_scroll`, you will get infinite scroll on desktop and mobile.
 
-If you want to use HTTPS, you have to update `./backend/nginx.conf`.
-
 4. Create `./frontend/.env.docker` file with the following content:
 ```
 PORT=3002
@@ -140,8 +138,6 @@ Replace `localhost` with an IP, hostname or FQDN.
 If you want to change pagination mode, change `REACT_APP_BC_PAGINATION_MODE` option.
 
 reCAPTCHA is by default disabled on the frontend. If you want to enable it, you have to set `REACT_APP_BC_RECAPTCHA_ENABLED` to `true` and `REACT_APP_BC_RECAPTCHA_SITE_KEY` to Google reCAPTCHA site key.
-
-If you want to use HTTPS, you have to update `./frontend/nginx.conf`.
 
 5. Open `./docker-compose.yml` and set MongoDB password:
 ```yaml
