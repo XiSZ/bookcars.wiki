@@ -259,3 +259,145 @@ Below are Docker configuration files:
 * BookCars: [docker-compose.yml](https://github.com/aelassas/bookcars/blob/main/docker-compose.yml)
 
 That's it. You can explore the other pages in the backend and the frontend.
+
+# SSL
+
+This section will walk you trough enabling SSL in the API, the backend and the frontend in a docker container.
+
+Copy your private key `bookcars.key` and your certificate `bookcars.crt` in `./`.
+
+`bookcars.key` will be loaded as `/etc/ssl/bookcars.key` and `bookcars.crt` will be loaded as `/etc/ssl/bookcars.crt` in `./docker-compose.yml`.
+
+### API
+For the API, update `./api/.env.docker` as follows to enable SSL:
+```
+BC_HTTPS=true
+BC_PRIVATE_KEY=/etc/ssl/bookcars.key
+BC_CERTIFICATE=/etc/ssl/bookcars.crt
+```
+
+### Backend
+For the backend, update the following options in `./backend/.env.docker`:
+```
+REACT_APP_BC_API_HOST=http://localhost:4002
+REACT_APP_BC_CDN_USERS=http://localhost/cdn/bookcars/users
+REACT_APP_BC_CDN_TEMP_USERS=http://localhost/cdn/bookcars/temp/users
+REACT_APP_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
+REACT_APP_BC_CDN_TEMP_CARS=http://localhost/cdn/bookcars/temp/cars
+```
+
+Replace `http://localhost` with `https://<hostname>`.
+
+Then, update `./backend/nginx.conf` as follows to enable SSL:
+```
+server {
+    listen 3001 ssl;
+    root /usr/share/nginx/html;
+    index index.html;
+
+    ssl_certificate_key /etc/ssl/bookcars.key;
+    ssl_certificate /etc/ssl/bookcars.crt;
+
+    error_page 497 301 =307 https://$host:$server_port$request_uri;
+
+    access_log /var/log/nginx/backend.access.log;
+    error_log /var/log/nginx/backend.error.log;
+
+    location / {
+        # First attempt to serve request as file, then as directory,
+        # then as index.html, then fall back to displaying a 404.
+        try_files $uri $uri/ /index.html =404;
+    }
+}
+```
+
+### Frontend
+For the frontend, update the following options in `./frontend/.env.docker`:
+```
+REACT_APP_BC_API_HOST=http://localhost:4002
+REACT_APP_BC_CDN_USERS=http://localhost/cdn/bookcars/users
+REACT_APP_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
+```
+
+Replace `http://localhost` with `https://<hostname>`.
+
+Then, update `./frontend/nginx.conf` as follows to enable SSL:
+```
+server {
+    listen 3002 ssl;
+    root /usr/share/nginx/html;
+    index index.html;
+
+    ssl_certificate_key /etc/ssl/bookcars.key;
+    ssl_certificate /etc/ssl/bookcars.crt;
+
+    access_log /var/log/nginx/frontend.access.log;
+    error_log /var/log/nginx/frontend.error.log;
+
+    location / {
+      # First attempt to serve request as file, then as directory,
+      # then as index.html, then fall back to displaying a 404.
+      try_files $uri $uri/ /index.html =404;
+    }
+
+    location /cdn {
+      alias /var/www/cdn;
+    }
+}
+```
+
+### docker-compose.yml
+Update `./docker-compose.yml` to load your private key `bookcars.key` and your certificate `bookcars.crt` as follows:
+```yaml
+version: "3.8"
+services:
+  api:
+    build: ./api
+    env_file: ./api/.env.docker
+    restart: always
+    ports:
+      - 4002:4002
+    depends_on:
+      - mongo
+    volumes:
+      - cdn:/var/www/cdn/bookcars
+      # Provide your key and certificate here
+      - ./bookcars.key:/etc/ssl/bookcars.key
+      - ./bookcars.crt:/etc/ssl/bookcars.crt
+
+  mongo:
+    image: mongo:latest
+    restart: always
+    environment:
+      # Provide your credentials here
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: PASSWORD
+    ports:
+      - 27017:27017
+
+  backend:
+    build: ./backend
+    depends_on:
+      - api
+    ports:
+      - 3001:3001
+    volumes:
+      # Provide your key and certificate here
+      - ./bookcars.key:/etc/ssl/bookcars.key
+      - ./bookcars.crt:/etc/ssl/bookcars.crt
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - api
+    ports:
+      - 80:3002
+    volumes:
+      - cdn:/var/www/cdn/bookcars
+      # Provide your key and certificate here
+      - ./bookcars.key:/etc/ssl/bookcars.key
+      - ./bookcars.crt:/etc/ssl/bookcars.crt
+
+volumes:
+  cdn:
+```
