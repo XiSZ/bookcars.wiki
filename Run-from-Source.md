@@ -35,7 +35,7 @@ Restart MongoDB service.
 git clone https://github.com/aelassas/bookcars.git
 ```
 
-2. Add api/.env file:
+2. Create `api/.env` file with the following content:
 
 ```
 NODE_ENV=development
@@ -75,7 +75,7 @@ BC_MINIMUM_AGE=21
 BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 ```
 
-You must configure the following options:
+Set the following options:
 ```
 BC_DB_PASSWORD=PASSWORD
 BC_JWT_SECRET=JWT_SECRET
@@ -94,14 +94,14 @@ If you want to enable push notifications in the mobile app, follow these [instru
 BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 ```
 
-Run api:
+Run the api:
 ```
 cd ./api
 npm install
 npm run dev
 ```
 
-3. Add backend/.env file:
+3. Create `backend/.env` file with the following content:
 ```
 PORT=3001
 REACT_APP_NODE_ENV=development
@@ -126,14 +126,14 @@ REACT_APP_BC_PAGINATION_MODE=classic
 
 `REACT_APP_BC_PAGINATION_MODE`: You can choose between `classic` or `infinite_scroll`. This option defaults to `classic`. If you choose `classic`, you will get a classic pager with next and previous buttons on desktop and infinite scroll on mobile. If you choose `infinite_scroll`, you will get infinite scroll on desktop and mobile.
 
-Run backend:
+Run the backend:
 ```
 cd ./backend
 npm install
 npm start
 ```
 
-4. Add frontend/.env file:
+4. Create `frontend/.env` file with the following content:
 ```
 PORT=3002
 REACT_APP_NODE_ENV=development
@@ -158,14 +158,14 @@ REACT_APP_BC_PAGINATION_MODE=classic
 
 reCAPTCHA is by default disabled. If you want to enable it, you have to set `REACT_APP_BC_RECAPTCHA_ENABLED` to `true` and `REACT_APP_BC_RECAPTCHA_SITE_KEY` to Google reCAPTCHA site key.
 
-Run frontend:
+Run the frontend:
 ```
 cd ./frontend
 npm install
 npm start
 ```
 
-5. If you want to use the mobile app, you must add mobile/.env:
+5. If you want to use the mobile app, create `mobile/.env` file with the following content:
 ```
 BC_API_HOST=https://bookcars.com:4002
 BC_DEFAULT_LANGUAGE=en
@@ -182,14 +182,14 @@ BC_APP_TYPE=frontend
 BC_MINIMUM_AGE=21
 ```
 
-You must configure the following options:
+Set the following options:
 ```
 BC_API_HOST=https://bookcars.com:4002
 BC_CDN_USERS=https://bookcars.com/cdn/bookcars/users
 BC_CDN_CARS=https://bookcars.com/cdn/bookcars/cars
 ```
 
-You need to replace bookcars.com with an IP address or FQDN.
+You need to replace `https://bookcars.com` with an IP or hostname.
 
 6. Configure http://localhost/cdn
 
