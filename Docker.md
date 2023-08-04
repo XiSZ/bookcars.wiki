@@ -389,6 +389,7 @@ services:
     depends_on:
       - api
     ports:
+      - 443:3002
       - 80:3002
     volumes:
       - cdn:/var/www/cdn/bookcars
