@@ -400,8 +400,8 @@ services:
     depends_on:
       - api
     ports:
-      - 443:443
       - 80:80
+      - 443:443
     volumes:
       - cdn:/var/www/cdn/bookcars
       # Provide your key and certificate here
