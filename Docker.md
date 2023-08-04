@@ -309,7 +309,12 @@ Replace `http://localhost` with `https://<hostname>`.
 Then, update `./frontend/nginx.conf` as follows to enable SSL:
 ```
 server {
-    listen 3002 ssl;
+    listen 80 default_server;
+    server_name _;
+    return 301 https://$host$request_uri;
+}
+server {
+    listen 443 ssl;
     root /usr/share/nginx/html;
     index index.html;
 
@@ -376,8 +381,8 @@ services:
     depends_on:
       - api
     ports:
-      - 443:3002
-      - 80:3002
+      - 443:443
+      - 80:80
     volumes:
       - cdn:/var/www/cdn/bookcars
       # Provide your key and certificate here
