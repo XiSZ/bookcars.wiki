@@ -306,11 +306,30 @@ REACT_APP_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
 
 Replace `http://localhost` with `https://<hostname>`.
 
+Add the port 443 to `./frontend/Dokerfile` as follows:
+```
+# syntax=docker/dockerfile:1
+
+FROM node:18-alpine as build
+WORKDIR /frontend
+COPY . .
+COPY ./.env.docker ./.env
+RUN npm install
+RUN npm run build
+
+FROM nginx:stable-alpine
+COPY --from=build /frontend/build /usr/share/nginx/html
+RUN rm /etc/nginx/conf.d/default.conf
+COPY nginx.conf /etc/nginx/conf.d/
+CMD ["nginx", "-g", "daemon off;"]
+EXPOSE 80
+EXPOSE 443
+```
+
 Then, update `./frontend/nginx.conf` as follows to enable SSL:
 ```
 server {
-    listen 80 default_server;
-    server_name _;
+    listen 80;
     return 301 https://$host$request_uri;
 }
 server {
