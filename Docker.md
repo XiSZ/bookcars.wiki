@@ -70,7 +70,6 @@ BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 
 3. Create `./backend/.env.docker` file with the following content:
 ```
-PORT=3001
 REACT_APP_NODE_ENV=production
 REACT_APP_BC_API_HOST=http://localhost:4002
 REACT_APP_BC_DEFAULT_LANGUAGE=en
@@ -106,7 +105,6 @@ If you want to change pagination mode, change `REACT_APP_BC_PAGINATION_MODE` opt
 
 4. Create `./frontend/.env.docker` file with the following content:
 ```
-PORT=3002
 REACT_APP_NODE_ENV=production
 REACT_APP_BC_API_HOST=http://localhost:4002
 REACT_APP_BC_RECAPTCHA_ENABLED=false
@@ -176,7 +174,7 @@ services:
     depends_on:
       - api
     ports:
-      - 80:3002
+      - 80:80
     volumes:
       - cdn:/var/www/cdn/bookcars
 
