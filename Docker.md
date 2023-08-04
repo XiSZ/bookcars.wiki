@@ -262,7 +262,7 @@ That's it. You can explore the other pages in the backend and the frontend.
 
 # SSL
 
-This section will walk you trough enabling SSL in the API, the backend and the frontend in a docker container.
+This section will walk you through how to enable SSL in the API, the backend and the frontend in a docker container.
 
 Copy your private key `bookcars.key` and your certificate `bookcars.crt` in `./`.
 
