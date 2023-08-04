@@ -1,8 +1,8 @@
+# Docker Image
+
 <p>
   <img src="https://bookcars.github.io/content/docker.png" alt="" width="180" />
 </p>
-
-# Docker Image
 
 This section describes how to build BookCars Docker image and run it in a Docker container.
 
