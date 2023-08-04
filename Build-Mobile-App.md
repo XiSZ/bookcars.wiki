@@ -23,7 +23,7 @@ npm i -g eas-cli
 BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 ```
 
-* Create mobile/.env file with the following options:
+* Create `mobile/.env` file with the following content:
 ```
 BC_API_HOST=https://bookcars.com:4002
 BC_DEFAULT_LANGUAGE=en
@@ -40,14 +40,14 @@ BC_APP_TYPE=frontend
 BC_MINIMUM_AGE=21
 ```
 
-You must configure the following options:
+Set the following options:
 ```
 BC_API_HOST=https://bookcars.com:4002
 BC_CDN_USERS=https://bookcars.com/cdn/bookcars/users
 BC_CDN_CARS=https://bookcars.com/cdn/bookcars/cars
 ```
 
-You need to replace bookcars.com with an IP address or FQDN.
+Replace `https://bookcars.com` with an IP, hostname or FQDN.
 
 # Production Build
 
