@@ -68,7 +68,7 @@ sudo cp /opt/bookcars/__services/bookcars.service /etc/systemd/system
 sudo systemctl enable bookcars.service
 ```
 
-5. Add /opt/bookcars/api/.env file:
+5. Create `/opt/bookcars/api/.env` file with the following content:
 
 ```
 NODE_ENV=production
@@ -108,7 +108,7 @@ BC_MINIMUM_AGE=21
 BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 ```
 
-You must configure the following options:
+Set the following options:
 ```
 BC_DB_PASSWORD=PASSWORD
 BC_JWT_SECRET=JWT_SECRET
@@ -138,7 +138,7 @@ BC_PRIVATE_KEY
 BC_CERTIFICATE
 ```
 
-6. Add /opt/bookcars/backend/.env file:
+6. Create `/opt/bookcars/backend/.env` file with the following content:
 ```
 PORT=3001
 REACT_APP_NODE_ENV=production
@@ -161,7 +161,7 @@ REACT_APP_BC_MINIMUM_AGE=21
 REACT_APP_BC_PAGINATION_MODE=classic
 ```
 
-You must configure the following options:
+Set the following options:
 ```
 REACT_APP_BC_API_HOST=http://localhost:4002
 REACT_APP_BC_CDN_USERS=http://localhost/cdn/bookcars/users
@@ -174,7 +174,7 @@ Replace `localhost` with an IP, hostname or FQDN.
 
 `REACT_APP_BC_PAGINATION_MODE`: You can choose between `classic` or `infinite_scroll`. This option defaults to `classic`. If you choose `classic`, you will get a classic pagination with next and previous buttons on desktop and infinite scroll on mobile. If you choose `infinite_scroll`, you will get infinite scroll on desktop and mobile.
 
-7. Add /opt/bookcars/frontend/.env file:
+7. Create `/opt/bookcars/frontend/.env` file with the following content:
 ```
 PORT=3002
 REACT_APP_NODE_ENV=production
@@ -197,16 +197,18 @@ REACT_APP_BC_MINIMUM_AGE=21
 REACT_APP_BC_PAGINATION_MODE=classic
 ```
 
-You must configure the following options:
+Set the following options:
 ```
 REACT_APP_BC_API_HOST=http://localhost:4002
 REACT_APP_BC_CDN_USERS=http://localhost/cdn/bookcars/users
 REACT_APP_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
 ```
 
+Replace `localhost` with an IP, hostname or FQDN.
+
 reCAPTCHA is by default disabled. If you want to enable it, you have to set `REACT_APP_BC_RECAPTCHA_ENABLED` to `true` and `REACT_APP_BC_RECAPTCHA_SITE_KEY` to Google reCAPTCHA site key.
 
-8. If you want to use the mobile app, you must add mobile/.env:
+8. If you want to use the mobile app, create `mobile/.env` file with the following content:
 ```
 BC_API_HOST=https://bookcars.com:4002
 BC_DEFAULT_LANGUAGE=en
@@ -223,12 +225,14 @@ BC_APP_TYPE=frontend
 BC_MINIMUM_AGE=21
 ```
 
-You must configure the following options:
+Set the following options:
 ```
 BC_API_HOST=https://bookcars.com:4002
 BC_CDN_USERS=https://bookcars.com/cdn/bookcars/users
 BC_CDN_CARS=https://bookcars.com/cdn/bookcars/cars
 ```
+
+Replace `https://bookcars.com` with an IP, hostname or FQDN.
 
 9. Configure NGINX:
 ```
