@@ -259,7 +259,11 @@ For the API, update `./api/.env.docker` as follows to enable SSL:
 BC_HTTPS=true
 BC_PRIVATE_KEY=/etc/ssl/bookcars.key
 BC_CERTIFICATE=/etc/ssl/bookcars.crt
+BC_BACKEND_HOST=http://localhost:3001/
+BC_FRONTEND_HOST=http://localhost/
 ```
+
+Replace `http://localhost` with `https://<fqdn>`.
 
 ### Backend
 For the backend, update the following options in `./backend/.env.docker`:
@@ -271,7 +275,7 @@ REACT_APP_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
 REACT_APP_BC_CDN_TEMP_CARS=http://localhost/cdn/bookcars/temp/cars
 ```
 
-Replace `http://localhost` with `https://<hostname>`.
+Replace `http://localhost` with `https://<fqdn>`.
 
 Then, update `./backend/nginx.conf` as follows to enable SSL:
 ```
@@ -304,7 +308,7 @@ REACT_APP_BC_CDN_USERS=http://localhost/cdn/bookcars/users
 REACT_APP_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
 ```
 
-Replace `http://localhost` with `https://<hostname>`.
+Replace `http://localhost` with `https://<fqdn>`.
 
 Add the port 443 to `./frontend/Dokerfile` as follows:
 ```
