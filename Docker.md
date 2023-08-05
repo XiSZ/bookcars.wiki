@@ -360,7 +360,7 @@ server {
 ```
 
 ### docker-compose.yml
-Update `./docker-compose.yml` to load your private key `bookcars.key` and your certificate `bookcars.crt` as follows:
+Update `./docker-compose.yml` to load your private key `bookcars.key` and your certificate `bookcars.crt`, and add the port 443 to the frontend as follows:
 ```yaml
 version: "3.8"
 services:
