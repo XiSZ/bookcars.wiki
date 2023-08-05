@@ -415,3 +415,9 @@ services:
 volumes:
   cdn:
 ```
+
+Rebuild and run Docker image:
+```bash
+sudo docker compose build --no-cache
+sudo docker compose up
+```
