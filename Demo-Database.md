@@ -4,7 +4,7 @@
 mongorestore --verbose --drop --gzip --host=127.0.0.1 --port=27017 --username=admin --password=$PASSWORD --authenticationDatabase=admin --nsInclude="bookcars.*" --archive=bookcars.gz
 ```
 
-Don't forget to set $PASSWORD.
+Replace **$PASSWORD** with your MongoDB password.
 
 Unzip cdn.zip on your web server so that the files will be accessible through http://localhost/cdn/bookcars/
 
