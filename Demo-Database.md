@@ -1,3 +1,5 @@
+* Download and install [MongoDB Command Line Database Tools](https://www.mongodb.com/try/download/database-tools).
+* Add MongoDB Command Line Database Tools folder to `Path` environment variable.
 * Download [bookcars-db.zip](https://github.com/aelassas/bookcars/releases/latest) down to your machine.
 * Restore BookCars demo db by using the following command:
 ```
