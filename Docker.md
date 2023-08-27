@@ -59,7 +59,7 @@ BC_BACKEND_HOST=http://localhost:3001/
 BC_FRONTEND_HOST=http://localhost/
 ```
 
-Replace `PASSWORD` with a strong password of your choice and `JWT_SECRET` with a secret token. Finally, set the SMTP options. SMTP options are necessary for sign up.
+Replace `PASSWORD` with a strong password of your choice and `JWT_SECRET` with a secret token. Finally, set the SMTP options. SMTP options are necessary for sign up. You can use mailjet, brevo, sendgrid or any other transactional email provider.
 
 Replace `localhost` with an IP, hostname or FQDN.
 
