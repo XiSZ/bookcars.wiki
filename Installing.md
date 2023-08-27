@@ -134,8 +134,8 @@ BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 If you want to enable HTTPS, you have to set the following options:
 ```
 BC_HTTPS=true
-BC_PRIVATE_KEY
-BC_CERTIFICATE
+BC_PRIVATE_KEY=/etc/ssl/bookcars.com.key
+BC_CERTIFICATE=/etc/ssl/bookcars.com.crt
 ```
 
 6. Create `/opt/bookcars/backend/.env` file with the following content:
