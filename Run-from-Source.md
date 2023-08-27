@@ -75,7 +75,7 @@ BC_MINIMUM_AGE=21
 BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 ```
 
-On Windows, update the following settings with these values:
+On Windows, install IIS and update the following settings with these values:
 ```
 BC_CDN_USERS=C:\inetpub\wwwroot\cdn\bookcars\users
 BC_CDN_TEMP_USERS=C:\inetpub\wwwroot\cdn\bookcars\temp\users
@@ -83,7 +83,9 @@ BC_CDN_CARS=C:\inetpub\wwwroot\cdn\bookcars\cars
 BC_CDN_TEMP_CARS=C:\inetpub\wwwroot\cdn\bookcars\temp\cars
 ```
 
-Set the following options:
+Add full access permissions to the user who is running BookCars API on `C:\inetpub\wwwroot\cdn\bookcars`.
+
+Then, set the following options:
 ```
 BC_DB_PASSWORD=PASSWORD
 BC_JWT_SECRET=JWT_SECRET
@@ -95,7 +97,7 @@ BC_SMTP_FROM=admin@bookcars.com
 BC_ADMIN_EMAIL=admin@bookcars.com
 ```
 
-Replace `PASSWORD` with a strong password of your choice and `JWT_SECRET` with a secret token. Finally, set the SMTP options. SMTP options are necessary for sign up.
+Replace `PASSWORD` with a strong password of your choice and `JWT_SECRET` with a secret token. Finally, set the SMTP options. SMTP options are necessary for sign up. You can use mailjet, brevo, sendgrid or any other transactional email provider.
 
 If you want to enable push notifications in the mobile app, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Build-Mobile-App#configuration) and set the following option:
 ```
