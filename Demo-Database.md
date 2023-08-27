@@ -8,13 +8,31 @@ mongorestore --verbose --drop --gzip --host=127.0.0.1 --port=27017 --username=ad
 
 Replace **$PASSWORD** with your MongoDB password.
 
-Unzip cdn.zip on your web server so that the files will be accessible through http://localhost/cdn/bookcars/
+Copy the content of `cdn` folder on your web server so that the files will be accessible through http://localhost/cdn/bookcars/
 
-cdn/bookcars/ contains the following folders:
+`cdn` folder contains the following folders:
 
-* cdn/bookcars/users: This folder contains users’ avatars and suppliers’ images.
-* cdn/bookcars/cars: This folder contains cars’ images.
-* cdn/bookcars/temp: This folder contains temporay files.
+* `users`: This folder contains users’ avatars and suppliers’ images.
+* `cars`: This folder contains cars’ images.
+* `temp`: This folder contains temporay files.
+
+On Windows, install IIS and copy the content of `cdn` folder in `C:\inetpub\wwwroot\cdn\bookcars`. Finally, add full access permissions to the user who is running BookCars API on `C:\inetpub\wwwroot\cdn\bookcars`.
+
+On Linux, install NGINX and copy content of `cdn` folder in `/var/www/cdn/bookcars`. Then, update `/etc/nginx/sites-enabled/default` as follows:
+```
+server {
+    listen 80 default_server;
+    server_name _;
+    
+    ...
+
+    location /cdn {
+      alias /var/www/cdn;
+    }
+}
+```
+
+Finally, add full access permissions to the user who is running BookCars API on `/var/www/cdn/bookcars`.
 
 **Admin user:** admin@bookcars.ma<br>
 **Password:** B00kC4r5<br>
