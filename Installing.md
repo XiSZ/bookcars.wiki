@@ -274,7 +274,7 @@ If you want to enable SSL, uncomment and set these lines:
 #ssl_certificate /etc/ssl/bookcars.com.pem;
 ```
 
-Change the configuration as follows for the backend:
+Add the following configuration for the backend:
 ```
 server {
     root /var/www/bookcars/backend;
@@ -308,7 +308,7 @@ If you want to enable SSL, uncomment and set these lines:
 #error_page 497 301 =307 https://$host:$server_port$request_uri;
 ```
 
-Then, check NGINX configuration and start NGINX service:
+Then, check NGINX configuration and restart NGINX service:
 ```
 sudo nginx -t
 sudo systemctl restart nginx.service
@@ -327,7 +327,7 @@ sudo ufw allow 3001/tcp
 11. Start bookcars service:
 ```
 cd /opt/bookcars/api
-npm ci
+npm install --omit=dev
 sudo systemctl start bookcars.service
 ```
 
