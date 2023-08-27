@@ -30,8 +30,9 @@ Install the demo database by following these [instructions](https://github.com/a
 
 Configure http://localhost/cdn
 
-* On Windows, install IIS and create C:\inetpub\wwwroot\cdn\bookcars folder.
-* On Linux, install NGINX and add cdn folder by changing /etc/nginx/sites-available/default as follows:
+On Windows, install IIS and add full access permissions to the user who is running BookCars API on `C:\inetpub\wwwroot\cdn\bookcars`.
+
+On Linux, install NGINX and update `/etc/nginx/sites-enabled/default` as follows:
 ```
 server {
     listen 80 default_server;
@@ -44,6 +45,8 @@ server {
     }
 }
 ```
+
+Finally, add full access permissions to the user who is running BookCars API on `/var/www/cdn/bookcars`.
 
 Configure `./api` by following these [instructions](https://github.com/aelassas/bookcars/wiki/Run-from-Code).
 
