@@ -75,6 +75,14 @@ BC_MINIMUM_AGE=21
 BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 ```
 
+On Windows, update the following settings with these values:
+```
+BC_CDN_USERS=C:\inetpub\wwwroot\cdn\bookcars\users
+BC_CDN_TEMP_USERS=C:\inetpub\wwwroot\cdn\bookcars\temp\users
+BC_CDN_CARS=C:\inetpub\wwwroot\cdn\bookcars\cars
+BC_CDN_TEMP_CARS=C:\inetpub\wwwroot\cdn\bookcars\temp\cars
+```
+
 Set the following options:
 ```
 BC_DB_PASSWORD=PASSWORD
