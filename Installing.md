@@ -76,18 +76,11 @@ BC_PORT=4002
 BC_HTTPS=false
 BC_PRIVATE_KEY=/etc/ssl/bookcars.com.key
 BC_CERTIFICATE=/etc/ssl/bookcars.com.crt
-BC_DB_HOST=127.0.0.1
-BC_DB_PORT=27017
+BC_DB_URI=mongodb://admin:PASSWORD@127.0.0.1:27017/bookcars?authSource=admin&appName=bookcars
 BC_DB_SSL=false
-BC_DB_SSL_KEY=/etc/ssl/bookcars.com.key
 BC_DB_SSL_CERT=/etc/ssl/bookcars.com.crt
 BC_DB_SSL_CA=/etc/ssl/bookcars.com.ca.pem
 BC_DB_DEBUG=false
-BC_DB_APP_NAME=bookcars
-BC_DB_AUTH_SOURCE=admin
-BC_DB_USERNAME=admin
-BC_DB_PASSWORD=PASSWORD
-BC_DB_NAME=bookcars
 BC_JWT_SECRET=JWT_SECRET
 BC_JWT_EXPIRE_AT=86400
 BC_TOKEN_EXPIRE_AT=86400
@@ -110,7 +103,7 @@ BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 
 Set the following options:
 ```
-BC_DB_PASSWORD=PASSWORD
+BC_DB_URI=mongodb://admin:PASSWORD@127.0.0.1:27017/bookcars?authSource=admin&appName=bookcars
 BC_JWT_SECRET=JWT_SECRET
 BC_SMTP_HOST=in-v3.mailjet.com
 BC_SMTP_PORT=587
