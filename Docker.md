@@ -13,18 +13,11 @@ BC_PORT=4002
 BC_HTTPS=false
 BC_PRIVATE_KEY=/etc/ssl/bookcars.key
 BC_CERTIFICATE=/etc/ssl/bookcars.crt
-BC_DB_HOST=mongo
-BC_DB_PORT=27017
+BC_DB_URI=mongodb://admin:PASSWORD@mongo:27017/bookcars?authSource=admin&appName=bookcars
 BC_DB_SSL=false
-BC_DB_SSL_KEY=/etc/ssl/bookcars.key
 BC_DB_SSL_CERT=/etc/ssl/bookcars.crt
 BC_DB_SSL_CA=/etc/ssl/bookcars.ca.pem
 BC_DB_DEBUG=false
-BC_DB_APP_NAME=bookcars
-BC_DB_AUTH_SOURCE=admin
-BC_DB_USERNAME=admin
-BC_DB_PASSWORD=PASSWORD
-BC_DB_NAME=bookcars
 BC_JWT_SECRET=JWT_SECRET
 BC_JWT_EXPIRE_AT=86400
 BC_TOKEN_EXPIRE_AT=86400
@@ -47,7 +40,7 @@ BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 
 Set the following options:
 ```
-BC_DB_PASSWORD=PASSWORD
+BC_DB_URI=mongodb://admin:PASSWORD@mongo:27017/bookcars?authSource=admin&appName=bookcars
 BC_JWT_SECRET=JWT_SECRET
 BC_SMTP_HOST=in-v3.mailjet.com
 BC_SMTP_PORT=587
@@ -182,7 +175,7 @@ volumes:
   cdn:
 ```
 
-Replace `PASSWORD` with the password that you have set in `BC_DB_PASSWORD` in `./api/.env.docker`.
+Replace `PASSWORD` with the password that you have set in `BC_DB_URI` in `./api/.env.docker`.
 
 6. Build and run docker image:
 ```bash
