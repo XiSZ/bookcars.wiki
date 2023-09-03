@@ -144,6 +144,7 @@ services:
       - mongo
     volumes:
       - cdn:/var/www/cdn/bookcars
+      - ./packages:/bookcars/packages
 
   mongo:
     image: mongo:latest
@@ -161,6 +162,8 @@ services:
       - api
     ports:
       - 3001:3001
+    volumes:
+      - ./packages:/bookcars/packages
 
   frontend:
     build: ./frontend
@@ -170,6 +173,7 @@ services:
       - 80:80
     volumes:
       - cdn:/var/www/cdn/bookcars
+      - ./packages:/bookcars/packages
 
 volumes:
   cdn:
@@ -309,14 +313,14 @@ Add the port 443 to `./frontend/Dokerfile` as follows:
 # syntax=docker/dockerfile:1
 
 FROM node:18-alpine as build
-WORKDIR /frontend
+WORKDIR /bookcars/frontend
 COPY . .
 COPY ./.env.docker ./.env
 RUN npm install
 RUN npm run build
 
 FROM nginx:stable-alpine
-COPY --from=build /frontend/build /usr/share/nginx/html
+COPY --from=build /bookcars/frontend/build /usr/share/nginx/html
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 CMD ["nginx", "-g", "daemon off;"]
 EXPOSE 80
@@ -367,7 +371,7 @@ services:
       - mongo
     volumes:
       - cdn:/var/www/cdn/bookcars
-      # Provide your key and certificate here
+      - ./packages:/bookcars/packages
       - ./bookcars.key:/etc/ssl/bookcars.key
       - ./bookcars.crt:/etc/ssl/bookcars.crt
 
@@ -388,7 +392,7 @@ services:
     ports:
       - 3001:3001
     volumes:
-      # Provide your key and certificate here
+      - ./packages:/bookcars/packages
       - ./bookcars.key:/etc/ssl/bookcars.key
       - ./bookcars.crt:/etc/ssl/bookcars.crt
 
@@ -401,7 +405,7 @@ services:
       - 443:443
     volumes:
       - cdn:/var/www/cdn/bookcars
-      # Provide your key and certificate here
+      - ./packages:/bookcars/packages
       - ./bookcars.key:/etc/ssl/bookcars.key
       - ./bookcars.crt:/etc/ssl/bookcars.crt
 
