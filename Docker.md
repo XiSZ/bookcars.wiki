@@ -183,30 +183,30 @@ Replace `PASSWORD` with the password that you have set in `BC_DB_URI` in `./api/
 
 6. Build and run docker image:
 ```bash
-sudo docker compose up
+docker compose up
 ```
 
 To run the compose in background, add the `-d` option with the command:
 ```bash
-sudo docker compose up -d
+docker compose up -d
 ```
 
 If you want to rebuild, use the following commands:
 ```bash
-sudo docker compose build --no-cache
-sudo docker compose up
+docker compose build --no-cache
+docker compose up
 ```
 
 If you want to check the logs of the containers for troubleshooting, use the following command:
 ```
-sudo docker compose logs
+docker compose logs
 ```
 
 If you want to stop and remove containers, volumes, networks, and images created by `docker-compose up`, and start from a clean image, use the following commands:
 ```bash
-sudo docker compose down --volumes
-sudo docker compose build --no-cache
-sudo docker compose up
+docker compose down --volumes
+docker compose build --no-cache
+docker compose up
 ```
 
 Be careful when using the commands above. MongoDB database and cdn content will be deleted. So make sure you backup the database and cdn content before to run these commands.
@@ -221,8 +221,8 @@ const SignUp = lazy(() => import('./pages/SignUp'))
 
 You'll need to rebuild and run Docker image:
 ```bash
-sudo docker compose build --no-cache
-sudo docker compose up
+docker compose build --no-cache
+docker compose up
 ```
 
 Once you create the admin user, do the following:
@@ -415,6 +415,6 @@ volumes:
 
 Rebuild and run Docker image:
 ```bash
-sudo docker compose build --no-cache
-sudo docker compose up
+docker compose build --no-cache
+docker compose up
 ```
