@@ -69,6 +69,8 @@ cd ./mobile
 
 ### Local Build
 
+macOS or Linux are required for local build. For Windows, you should use EAS Build.
+
 You need to install Android SDK, JDK 11, and set `ANDROID_HOME` and `JAVA_HOME` environment variables. Then, run the following command:
 ```
 yarn build:android:local
