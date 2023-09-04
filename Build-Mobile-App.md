@@ -18,6 +18,11 @@ npm i -g eas-cli
 
 * If you don't have an Expo [account](https://expo.dev), you'll need to create one to build BookCars mobile app.
 
+* Go to *./mobile* folder and run the following command to login to expo:
+```
+npx expo login
+```
+
 * Create an Expo Access Token from [expo.dev](https://expo.dev) (Account Settings > Access Tokens) and set api/.env BC_EXPO_ACCESS_TOKEN setting:
 ```
 BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
