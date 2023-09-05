@@ -135,7 +135,9 @@ reCAPTCHA is by default disabled on the frontend. If you want to enable it, you 
 version: "3.8"
 services:
   api:
-    build: ./api
+    build: 
+      context: .
+      dockerfile: ./api/Dockerfile
     env_file: ./api/.env.docker
     restart: always
     ports:
@@ -144,10 +146,10 @@ services:
       - mongo
     volumes:
       - cdn:/var/www/cdn/bookcars
-      - ./packages:/bookcars/packages
 
   mongo:
     image: mongo:latest
+    command: mongod --quiet --logpath /dev/null
     restart: always
     environment:
       # Provide your credentials here
@@ -157,23 +159,24 @@ services:
       - 27017:27017
 
   backend:
-    build: ./backend
+    build: 
+      context: .
+      dockerfile: ./backend/Dockerfile
     depends_on:
       - api
     ports:
       - 3001:3001
-    volumes:
-      - ./packages:/bookcars/packages
 
   frontend:
-    build: ./frontend
+    build: 
+      context: .
+      dockerfile: ./frontend/Dockerfile
     depends_on:
       - api
     ports:
       - 80:80
     volumes:
       - cdn:/var/www/cdn/bookcars
-      - ./packages:/bookcars/packages
 
 volumes:
   cdn:
@@ -314,14 +317,17 @@ Add the port 443 to `./frontend/Dokerfile` as follows:
 
 FROM node:18-alpine as build
 WORKDIR /bookcars/frontend
-COPY . .
-COPY ./.env.docker ./.env
+COPY ./frontend ./
+COPY ./frontend/.env.docker .env
+COPY ./packages /bookcars/packages
 RUN npm install
 RUN npm run build
 
 FROM nginx:stable-alpine
-COPY --from=build /bookcars/frontend/build /usr/share/nginx/html
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+WORKDIR /usr/share/nginx/html
+RUN rm -rf *
+COPY --from=build /bookcars/frontend/build .
+COPY ./frontend/nginx.conf /etc/nginx/conf.d/default.conf
 CMD ["nginx", "-g", "daemon off;"]
 EXPOSE 80
 EXPOSE 443
@@ -362,7 +368,9 @@ Update `./docker-compose.yml` to load your private key `bookcars.key` and your c
 version: "3.8"
 services:
   api:
-    build: ./api
+    build: 
+      context: .
+      dockerfile: ./api/Dockerfile
     env_file: ./api/.env.docker
     restart: always
     ports:
@@ -386,7 +394,9 @@ services:
       - 27017:27017
 
   backend:
-    build: ./backend
+    build: 
+      context: .
+      dockerfile: ./backend/Dockerfile
     depends_on:
       - api
     ports:
@@ -397,7 +407,9 @@ services:
       - ./bookcars.crt:/etc/ssl/bookcars.crt
 
   frontend:
-    build: ./frontend
+    build: 
+      context: .
+      dockerfile: ./frontend/Dockerfile
     depends_on:
       - api
     ports:
