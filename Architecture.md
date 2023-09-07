@@ -10,6 +10,8 @@ BookCars backend and frontend are built with Node.js, React and MUI.
 
 BookCars mobile app is built with React Native and Expo.
 
+A key design decision was made to use TypeScript instead of JavaScript due to its numerous advantages. TypeScript offers strong typing, tooling, and integration, resulting in high-quality, scalable, more readable and maintainable code that is easy to debug and test.
+
 ### API
 
 <p align="center">
