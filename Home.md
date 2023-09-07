@@ -1,14 +1,18 @@
-<p align="center">
+<!--<p align="center">
   <img src="https://bookcars.github.io/content/bookcars.drawio.png" alt="" width="380" />
-</p>
+</p>-->
 
 BookCars is an open source car rental platform, supplier oriented, with a backend for managing car fleet and booking, a frontend and a mobile app for car rental.
 
-BookCars API is built with Node.js, Express and MongoDB.
+BookCars is designed to work with multiple suppliers. Each supplier can manage his car fleet and bookings from the backend. BookCars can also work with only one supplier as well.
 
-BookCars backend and frontend are built with Node.js, React and MUI.
+From the backend, admin users can create and manage suppliers, cars, locations, users and bookings.
 
-BookCars mobile app is built with React Native and Expo.
+When new suppliers are created, they will receive an email prompting them to create an account in order to access the backend and manage their car fleet and bookings.
+
+Users can sign up from the frontend or the mobile app, search for available cars based on pickup and drop-off points and time, choose a car and complete the checkout process.
+
+A key design decision was made to use TypeScript instead of JavaScript due to its numerous advantages. TypeScript offers strong typing, tooling, and integration, resulting in high-quality, scalable, more readable and maintainable code that is easy to debug and test.
 
 # Features
 
@@ -21,7 +25,7 @@ BookCars mobile app is built with React Native and Expo.
 * Multiple language support (English, French)
 * Multiple pagination options (Classic pagination with next and previous buttons, infinite scroll)
 * Responsive backend and frontend
-* Native Mobile app for Android and iOS with single code base
+* Native Mobile app for Android and iOS with single codebase
 * Push notifications
 
 # Supplier Oriented
@@ -32,8 +36,8 @@ BookCars is supplier oriented. This means that there are three types of users:
 * Supplier: He has restricted access to the backend. He can only manage his cars and bookings.
 * User: He has only access to the frontend and the mobile app. He cannot access the backend.
 
-BookCars is designed to work with multiple suppliers. Each supplier can manage his car fleet and bookings from the backend. BookCars can also work with only one supplier too.
+BookCars is designed to work with multiple suppliers. Each supplier can manage his car fleet and bookings from the backend. BookCars can also work with only one supplier as well.
 
-From the backend, the admin user can create and manage suppliers, cars, locations, users and bookings.
+From the backend, admin users can create and manage suppliers, cars, locations, users and bookings.
 
-When the admin user creates a new supplier, the supplier will receive an automatic email for creating his account to access the backend so he can manage his car fleet and bookings.
+When new suppliers are created, they will receive an email prompting them to create an account in order to access the backend and manage their car fleet and bookings.
