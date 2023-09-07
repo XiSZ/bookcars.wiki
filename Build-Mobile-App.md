@@ -4,7 +4,6 @@ To build BookCars mobile app, you need to have the following tools installed on 
 
 * [Node.js LTS release](https://nodejs.org/en/)
 * [Git](https://git-scm.com/)
-* [yarn](https://yarnpkg.com/)
 * [eas-cli](https://expo.dev/eas)
 
 Install eas-cli with the following command:
@@ -74,7 +73,18 @@ git clone https://github.com/aelassas/bookcars.git
 cd ./mobile
 ```
 
+* Run the following command
+```
+npm install
+```
+
 ## Android
+
+### EAS Build
+To build BookCars Android app with EAS Build hosted service, use the following command and follow the instructions:
+```
+npm run build:android
+```
 
 ### Local Build
 
@@ -82,18 +92,12 @@ macOS or Linux are required for local build. For Windows, you should use EAS Bui
 
 You need to install Android SDK, JDK 11, and set `ANDROID_HOME` and `JAVA_HOME` environment variables. Then, run the following command:
 ```
-yarn build:android:local
-```
-
-### EAS Build
-To build BookCars Android app with EAS Build hosted service, use the following command and follow the instructions:
-```
-yarn build:android
+npm run build:android:local
 ```
 
 ## iOS
 
 To build BookCars iOS app, use the following command and follow the instructions:
 ```
-yarn build:ios
+npm run build:ios
 ```
