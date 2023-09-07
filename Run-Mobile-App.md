@@ -1,3 +1,16 @@
+# Prerequisites
+
+* If you don't have an Expo [account](https://expo.dev), you'll need to create one.
+
+* Go to ./mobile folder and run the following command to login to expo:
+```
+npx expo login
+```
+
+* Go to [expo.dev](https://expo.dev), Click on *Pojects* then *Create a Project*. Set *BookCars* as project name and click on *Create*.
+
+* Go to *BookCars* project and copy the **project ID**. Open *./mobile/app.json* and paste the **project ID** in **extra.eas.projectId**.
+
 # Instructions
 
 To run the mobile app, create `./mobile/.env` file with the following content:
