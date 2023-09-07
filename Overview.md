@@ -1,5 +1,3 @@
-## Overview
-
 In this section, you'll see the main pages of the frontend, the backend and the mobile app.
 
 ### Frontend
