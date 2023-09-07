@@ -1,4 +1,4 @@
-Below are the installation instructions on Ubuntu Linux.
+Below are the installation instructions on Linux.
 
 ## Prerequisites
 
