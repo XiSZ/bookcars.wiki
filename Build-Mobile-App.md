@@ -81,7 +81,7 @@ npm install
 ## Android
 
 ### EAS Build
-To build BookCars Android app with EAS Build hosted service, use the following command and follow the instructions:
+To build BookCars Android app with EAS Build hosted service, run the following command:
 ```
 npm run build:android
 ```
@@ -97,7 +97,7 @@ npm run build:android:local
 
 ## iOS
 
-To build BookCars iOS app, use the following command and follow the instructions:
+To build BookCars iOS app, run the following command:
 ```
 npm run build:ios
 ```
