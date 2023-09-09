@@ -349,7 +349,7 @@ BookCars backend is accessible on port 3001 and the frontend is accessible on po
 
 13. If you don't want to use the demo database, create an admin user by navigating to hostname:3001/sign-up
 
-14. Open backend/src/App.js and comment these lines to secure the backend:
+14. Open backend/src/App.tsx and comment these lines to secure the backend:
 ```
 const SignUp = lazy(() => import('./pages/SignUp'))
 <Route exact path='/sign-up' element={<Signup />} />
