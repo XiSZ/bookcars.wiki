@@ -54,9 +54,9 @@ BC_BACKEND_HOST=http://localhost:3001/
 BC_FRONTEND_HOST=http://localhost/
 ```
 
-Replace `PASSWORD` with a strong password of your choice and `JWT_SECRET` with a secret token. Finally, set the SMTP options. SMTP options are necessary for sign up. You can use mailjet, brevo, sendgrid or any other transactional email provider.
+Replace `PASSWORD` in `BC_DB_URI` with a strong password of your choice and `JWT_SECRET` with a secret token. Finally, set the SMTP options. SMTP options are necessary for sign up. You can use mailjet, brevo, sendgrid or any other transactional email provider.
 
-Replace `localhost` with an IP, hostname or FQDN.
+Leave `localhost` if you want to test locally or Replace it with an IP, hostname or FQDN.
 
 If you want to enable push notifications in the mobile app, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Build-Mobile-App#configuration) and set the following option:
 ```
@@ -94,7 +94,7 @@ REACT_APP_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
 REACT_APP_BC_CDN_TEMP_CARS=http://localhost/cdn/bookcars/temp/cars
 ```
 
-Replace `localhost` with an IP, hostname or FQDN.
+Leave `localhost` if you want to test locally or Replace it with an IP, hostname or FQDN.
 
 If you want to change pagination mode, change `REACT_APP_BC_PAGINATION_MODE` option. You can choose between `classic` or `infinite_scroll`. This option defaults to `classic`. If you choose `classic`, you will get a classic pagination with next and previous buttons on desktop and infinite scroll on mobile. If you choose `infinite_scroll`, you will get infinite scroll on desktop and mobile.
 
@@ -126,7 +126,7 @@ REACT_APP_BC_CDN_USERS=http://localhost/cdn/bookcars/users
 REACT_APP_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
 ```
 
-Replace `localhost` with an IP, hostname or FQDN.
+Leave `localhost` if you want to test locally or Replace it with an IP, hostname or FQDN.
 
 If you want to change pagination mode, change `REACT_APP_BC_PAGINATION_MODE` option.
 
