@@ -1,3 +1,5 @@
+BookCars can run in a Docker container on Linux and Docker Desktop for Windows WSL 2 or Mac.
+
 # Docker Image
 
 This section describes how to build BookCars Docker image and run it in a Docker container.
