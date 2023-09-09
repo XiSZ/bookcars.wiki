@@ -48,8 +48,7 @@ The user receives push notifications when his bookings are updated. Push notific
 * *./mobile/screens/* folder contains main pages.
 * *./mobile/components/* folder contains React Native components.
 * *./mobile/services/* contains BookCars API client services.
-* *./mobile/App.js* is the main React Native App.
-* *./mobile/index.js* is the main entry point of the mobile app.
+* *./mobile/App.tsx* is the main React Native App.
 
 ### Backend
 
