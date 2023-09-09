@@ -117,7 +117,7 @@ BC_BACKEND_HOST=http://localhost:3001/
 BC_FRONTEND_HOST=http://localhost/
 ```
 
-Replace `PASSWORD` with MongoDB password and `JWT_SECRET` with a secret token. Finally, set the SMTP options. SMTP options are necessary for sign up.
+Replace `PASSWORD` in `BC_DB_URI` with MongoDB password and `JWT_SECRET` with a secret token. Finally, set the SMTP options. SMTP options are necessary for sign up.
 
 Replace `localhost` with an IP, hostname or FQDN.
 
