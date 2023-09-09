@@ -90,7 +90,7 @@ BC_SMTP_FROM=admin@bookcars.com
 BC_ADMIN_EMAIL=admin@bookcars.com
 ```
 
-Replace `PASSWORD` with MongoDB password and `JWT_SECRET` with a secret token. Finally, set the SMTP options. SMTP options are necessary for sign up. You can use mailjet, brevo, sendgrid or any other transactional email provider.
+Replace `PASSWORD` in `BC_DB_URI` with MongoDB password and `JWT_SECRET` with a secret token. Finally, set the SMTP options. SMTP options are necessary for sign up. You can use mailjet, brevo, sendgrid or any other transactional email provider.
 
 If you want to enable push notifications in the mobile app, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Build-Mobile-App#configuration) and set the following option:
 ```
@@ -168,7 +168,7 @@ npm install
 npm start
 ```
 
-5. If you want to use the mobile app, create `mobile/.env` file with the following content:
+5. If you want to run the mobile app, create `mobile/.env` file with the following content:
 ```
 BC_API_HOST=https://bookcars.com:4002
 BC_DEFAULT_LANGUAGE=en
@@ -196,7 +196,7 @@ You need to replace `https://bookcars.com` with an IP or hostname.
 
 6. Configure http://localhost/cdn
 
-* On Windows, install IIS and create C:\inetpub\wwwroot\cdn\bookcars folder.
+* On Windows, install IIS and create`C:\inetpub\wwwroot\cdn\bookcars`folder. Finally, add full access permissions to the user who is running BookCars API on `C:\inetpub\wwwroot\cdn\bookcars`.
 * On Linux, install NGINX and add cdn folder by changing /etc/nginx/sites-available/default as follows:
 ```
 server {
@@ -210,14 +210,15 @@ server {
     }
 }
 ```
+Create `/var/www/cdn/bookcars` folder and add full access permissions to the user who is running BookCars API on `/var/www/cdn/bookcars`.
 
 7. Create an admin user from http://localhost:3001/sign-up
 
 8. To run the mobile app simply download Expo app on your device and run the following commands from ./mobile folder:
 
 ```
-yarn install
-yarn start
+npm install
+npm start
 ```
 
 You need to download the [google-services.json](https://docs.expo.dev/push-notifications/using-fcm/) file and place it in ./mobile root directory for push notifications.
