@@ -1,5 +1,3 @@
-<img src="https://bookcars.github.io/content/docker.png" alt="" width="220" />
-
 BookCars can run in a Docker container on Linux and Docker Desktop for Windows or Mac.
 
 # Docker Image
