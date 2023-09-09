@@ -59,7 +59,7 @@ server {
 }
 ```
 
-Finally, add full access permissions to the user who is running BookCars API on `/var/www/cdn/bookcars`.
+Create `/var/www/cdn/bookcars` folder add full access permissions to the user who is running BookCars API on `/var/www/cdn/bookcars`.
 
 Configure `./api` by following these [instructions](https://github.com/aelassas/bookcars/wiki/Run-from-Code).
 
