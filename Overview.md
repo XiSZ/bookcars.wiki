@@ -105,7 +105,7 @@ Below is the page where car fleet is displayed and can be managed.
 
 ![Backend](https://bookcars.github.io/content/screenshots/backend-3.png?raw=true)
 
-Below is the page where admins and suppliers can create new cars by providing an image and car info. For car options to be included, set 0 for the corresponding car option.
+Below is the page where admins and suppliers can create new cars by providing an image and car info. For car options to be included for free, set 0 for the corresponding car option. Otherwise, set the price of the option or leave it empty if you don't want to include it.
 
 ![Backend](https://bookcars.github.io/content/screenshots/backend-4.png?raw=true)
 
