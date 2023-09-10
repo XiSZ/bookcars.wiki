@@ -20,23 +20,24 @@ A key design decision was made to use TypeScript instead of JavaScript due to it
 
 BookCars API exposes all BookCars functions needed for the backend, the frontend and the mobile app. The API follows the MVC design pattern. JWT is used for authentication. There are some functions that need authentication and others that does not need authentication.
 
-* *./api/models/* folder contains MongoDB models.
-* *./api/routes/* folder contains Express routes.
-* *./api/controllers/* folder contains controllers.
-* *./api/middlewares/* folder contains middlewares.
-* *./api/server.ts* is the main server where database connection is established and routes are loaded.
-* *./api/index.ts* is the main entry point of BookCars API.
+* *./api/src/models/* folder contains MongoDB models.
+* *./api/src/routes/* folder contains Express routes.
+* *./api/src/controllers/* folder contains controllers.
+* *./api/src/middlewares/* folder contains middlewares.
+* *./api/src/config/env.config.ts* contains the configuration and TypeScript type definitions.
+* *./api/src/server.ts* is the main server where database connection is established and routes are loaded.
+* *./api/src/index.ts* is the main entry point of BookCars API.
 
 ### Frontend
 
 The frontend is a web application built with Node.js, ReactJS and MUI. From the frontend the user can search for available cars depending on pickup and drop-off points and time. He can then select his booking options and finally checkout.
 
-* *./frontend/assets/* folder contains CSS and images.
-* *./frontend/pages/* folder contains ReactJS pages.
-* *./frontend/components/* folder contains ReactJS components.
-* *./frontend/services/* contains BookCars API client services.
-* *./frontend/App.tsx* is the main ReactJS App that contains routes.
-* *./frontend/index.tsx* is the main entry point of the frontend.
+* *./frontend/src/assets/* folder contains CSS and images.
+* *./frontend/src/pages/* folder contains ReactJS pages.
+* *./frontend/src/components/* folder contains ReactJS components.
+* *./frontend/src/services/* contains BookCars API client services.
+* *./frontend/src/App.tsx* is the main ReactJS App that contains routes.
+* *./frontend/src/index.tsx* is the main entry point of the frontend.
 
 ### Mobile App
 
@@ -50,16 +51,18 @@ The user receives push notifications when his bookings are updated. Push notific
 * *./mobile/services/* contains BookCars API client services.
 * *./mobile/App.tsx* is the main React Native App.
 
+TypeScript type definitions are defined in the package *./packages/bookcars-types*.
+
 ### Backend
 
 The backend is a web application built with Node.js, ReactJS and MUI. From the backend, admin users can create and manage suppliers, cars, locations, users and bookings. When an admin user creates a new supplier, the supplier will receive an automatic email for creating his account to access the backend so he can manage his car fleet and bookings.
 
-* *./backend/assets/* folder contains CSS and images.
-* *./backend/pages/* folder contains ReactJS pages.
-* *./backend/components/* folder contains ReactJS components.
-* *./backend/services/* contains BookCars API client services.
-* *./backend/App.tsx* is the main ReactJS App that contains routes.
-* *./backend/index.tsx* is the main entry point of the backend.
+* *./backend/src/assets/* folder contains CSS and images.
+* *./backend/src/pages/* folder contains ReactJS pages.
+* *./backend/src/components/* folder contains ReactJS components.
+* *./backend/src/services/* contains BookCars API client services.
+* *./backend/src/App.tsx* is the main ReactJS App that contains routes.
+* *./backend/src/index.tsx* is the main entry point of the backend.
 
 # 
 You can find out more about this project on this [CodeProject](https://www.codeproject.com/Articles/5346604/BookCars-Car-Rental-Platform-with-Mobile-App) article.
