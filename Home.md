@@ -30,7 +30,7 @@ A key design decision was made to use TypeScript instead of JavaScript due to it
 
 # Supplier Oriented
 
-BookCars is supplier oriented. This means that there are three types of users:
+BookCars is supplier-oriented. This means that there are three types of users:
 
 * Admin: He has full access to the backend. He can do everything.
 * Supplier: He has restricted access to the backend. He can only manage his cars and bookings.
