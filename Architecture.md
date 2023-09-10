@@ -39,6 +39,8 @@ The frontend is a web application built with Node.js, ReactJS and MUI. From the 
 * *./frontend/src/App.tsx* is the main ReactJS App that contains routes.
 * *./frontend/src/index.tsx* is the main entry point of the frontend.
 
+TypeScript type definitions are defined in the package *./packages/bookcars-types*.
+
 ### Mobile App
 
 BookCars provides a native mobile app for Android and iOS. The mobile app is built with React Native and Expo. Like for the frontend, the mobile app allows the user to search for available cars depending on pickup and drop-off points and time. He can then select his booking options and finally checkout.
@@ -51,7 +53,11 @@ The user receives push notifications when his bookings are updated. Push notific
 * *./mobile/services/* contains BookCars API client services.
 * *./mobile/App.tsx* is the main React Native App.
 
-TypeScript type definitions are defined in the package *./packages/bookcars-types*.
+TypeScript type definitions are defined in:
+
+* *./mobile/types/index.d.ts*
+* *./mobile/types/env.d.ts*
+* *./mobile/miscellaneous/bookcarsTypes.ts*
 
 ### Backend
 
@@ -64,5 +70,7 @@ The backend is a web application built with Node.js, ReactJS and MUI. From the b
 * *./backend/src/App.tsx* is the main ReactJS App that contains routes.
 * *./backend/src/index.tsx* is the main entry point of the backend.
 
+TypeScript type definitions are defined in the package *./packages/bookcars-types*.
+
 # 
-You can find out more about this project on this [CodeProject](https://www.codeproject.com/Articles/5346604/BookCars-Car-Rental-Platform-with-Mobile-App) article.
+You can find out more about this project on this [article](https://www.codeproject.com/Articles/5346604/BookCars-Car-Rental-Platform-with-Mobile-App).
