@@ -319,6 +319,7 @@ sudo ufw allow 4002/tcp
 sudo ufw allow 80/tcp
 sudo ufw allow 443/tcp
 sudo ufw allow 3001/tcp
+sudo ufw allow 27017/tcp
 ```
 
 11. Start bookcars service:
