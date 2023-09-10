@@ -16,7 +16,7 @@ Copy the content of `cdn` folder on your web server so that the files will be ac
 * `cars`: This folder contains cars’ images.
 * `temp`: This folder contains temporay files.
 
-If you want to run BookCars from the source or install it on Windows or Linux without using Docker, proceed as follow:
+If you want to run BookCars from the source code or install it on Windows or Linux without using Docker, proceed as follow:
 
 * On Windows, install IIS and copy the content of `cdn` folder in `C:\inetpub\wwwroot\cdn\bookcars`. Finally, add full access permissions to the user who is running BookCars API on `C:\inetpub\wwwroot\cdn\bookcars`.
 
