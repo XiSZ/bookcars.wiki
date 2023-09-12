@@ -97,6 +97,8 @@ npm run build:android:local
 
 ## iOS
 
+### EAS Build
+
 To build BookCars iOS app, run the following command:
 ```
 npm run build:ios
