@@ -97,6 +97,8 @@ npm run build:android:local
 
 ## iOS
 
+You need a paid Apple Developer account to build the iOS app for both EAS builds and local builds.
+
 ### EAS Build
 
 To build BookCars iOS app, run the following command:
