@@ -101,3 +101,12 @@ To build BookCars iOS app, run the following command:
 ```
 npm run build:ios
 ```
+
+### Local Build
+
+You need to install fastlane and CocoaPods on macOS.
+
+To build BookCars iOS app locally, run the following command:
+```
+npm run build:ios:local
+```
