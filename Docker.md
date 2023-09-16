@@ -56,6 +56,8 @@ BC_FRONTEND_HOST=http://localhost/
 
 Replace `PASSWORD` in `BC_DB_URI` with a strong password of your choice and `JWT_SECRET` with a secret token. Finally, set the SMTP options. SMTP options are necessary for sign up. You can use mailjet, brevo, sendgrid or any other transactional email provider.
 
+`JWT_SECRET` should at least be 32 characters long, but the longer the better. You can use an online password generator and set the password length to 32 or longer.
+
 Leave `localhost` if you want to test locally or Replace it with an IP, hostname or FQDN.
 
 If you want to enable push notifications in the mobile app, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Build-Mobile-App#configuration) and set the following option:
