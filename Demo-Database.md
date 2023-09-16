@@ -38,9 +38,13 @@ server {
 
 Finally, add full access permissions to the user who is running BookCars API on `/var/www/cdn/bookcars`.
 
-**Admin user:** admin@bookcars.ma<br>
-**Password:** B00kC4r5<br>
-**Other users Password:** B00kC4r5<br>
+Backend credentials:
+* **Username:** admin@bookcars.ma<br>
+* **Password:** B00kC4r5<br>
+
+Frontend and mobile app credentials:
+* **Username:** jdoe@bookcars.ma<br>
+* **Password:** B00kC4r5<br>
 
 ## Docker
 
