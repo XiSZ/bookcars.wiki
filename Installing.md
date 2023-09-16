@@ -119,6 +119,8 @@ BC_FRONTEND_HOST=http://localhost/
 
 Replace `PASSWORD` in `BC_DB_URI` with MongoDB password and `JWT_SECRET` with a secret token. Finally, set the SMTP options. SMTP options are necessary for sign up.
 
+`JWT_SECRET` should at least be 32 characters long, but the longer the better. You can use an online password generator and set the password length to 32 or longer.
+
 Replace `localhost` with an IP, hostname or FQDN.
 
 If you want to enable push notifications in the mobile app, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Build-Mobile-App#configuration) and set the following option:
