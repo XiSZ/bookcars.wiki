@@ -53,12 +53,12 @@ To restore BookCars demo database in Docker containers, proceed as follow:
 Replace <code>$PASSWORD</code> with your MongoDB password set in your docker-compose.yml
 7. Get API Docker container name with the following command:<pre lang="Shell">docker container ls</pre>
 The name should be something like this: <code>src-api-1</code>
-8. Go to <i>bookcars-db/cdn</i> folder and copy the content of the folder in api container with the following commands: <pre lang="Shell">docker cp ./cdn/users src-api-1:/var/www/cdn/bookcars
+8. Go to <i>bookcars-db/cdn</i> folder and copy the content of the folder in API container with the following commands: <pre lang="Shell">docker cp ./cdn/users src-api-1:/var/www/cdn/bookcars
 docker cp ./cdn/cars src-api-1:/var/www/cdn/bookcars</pre>
 Replace <code>src-api-1</code> with your API container name.
 9. Go to the backend http://localhost:3001 and login with the following credentials:<br>
 <b>Username</b>: admin@bookcars.ma<br>
 <b>Password</b>: B00kC4r5
-10. Go to the backend http://localhost and login with the following credentials:<br>
+10. Go to the frontend http://localhost and login with the following credentials:<br>
 <b>Username</b>: jdoe@bookcars.ma<br>
 <b>Password</b>: B00kC4r5
