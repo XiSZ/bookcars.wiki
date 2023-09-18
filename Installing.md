@@ -337,10 +337,15 @@ Make sure that bookcars service is running with the following command:
 sudo systemctl status bookcars.service
 ```
 
-Make sure that the database connection is established by checking the logs:
+Make sure that the database connection is established by checking the logs with the following command:
 
 ```
 tail -f /var/log/bookcars.log
+```
+
+Or this one:
+```
+sudo journalctl -xfu bookcars.service
 ```
 
 12. Deploy BookCars:
