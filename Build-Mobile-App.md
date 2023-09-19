@@ -13,7 +13,7 @@ npm i -g eas-cli
 
 # Configuration
 
-* You need to download the [google-services.json](https://docs.expo.dev/push-notifications/using-fcm/) file and place it in *./mobile* root directory for push notifications. Otherwise, the mobile app won't build.
+* You need to download the [google-services.json](https://docs.expo.dev/push-notifications/push-notifications-setup/#android) file and place it in *./mobile* root directory for push notifications. Otherwise, the mobile app won't build.
 
 * If you don't have an Expo [account](https://expo.dev), you'll need to create one to build BookCars mobile app.
 
