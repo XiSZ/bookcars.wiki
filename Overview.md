@@ -32,7 +32,7 @@ Below is the page where the user can see a booking in detail.
 
 ![Frontend](https://bookcars.github.io/content/screenshots/frontend-7.png?raw=true)
 
-That's it. That's the main pages of the frontend.
+There are other pages but these are the main pages of the frontend.
 
 ### Mobile App
 
