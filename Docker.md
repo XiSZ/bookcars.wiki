@@ -317,7 +317,7 @@ Add the port 443 to `./frontend/Dokerfile` as follows:
 ```
 # syntax=docker/dockerfile:1
 
-FROM node:18-alpine as build
+FROM node:lts-alpine as build
 WORKDIR /bookcars/frontend
 COPY ./frontend ./
 COPY ./frontend/.env.docker .env
