@@ -362,8 +362,22 @@ const SignUp = lazy(() => import('./pages/SignUp'))
 
 And run backend deployment again:
 ```
-bc-deploy all
+bc-deploy backend
 ```
 
+If you want to deploy the frontend only, run the following command:
+```
+bc-deploy frontend
+```
+
+If you want to deploy the api only, run the following command:
+```
+bc-deploy api
+```
+
+If you want to deploy the api, the backend and the frontend, run the following command:
+```
+bc-deploy all
+```
 
 To change the currency, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Change-Currency).
