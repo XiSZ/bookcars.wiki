@@ -26,11 +26,11 @@ Below is the sign up page.
 
 Below is the page where the user can see and manage his bookings.
 
-![Frontend](https://bookcars.github.io/content/screenshots/frontend-6.png?raw=true)
+![Frontend](https://bookcars.github.io/content/screenshots/frontend-6.png)
 
 Below is the page where the user can see a booking in detail.
 
-![Frontend](https://bookcars.github.io/content/screenshots/frontend-7.png?raw=true)
+![Frontend](https://bookcars.github.io/content/screenshots/frontend-7.png)
 
 Below is the page where the customer can see and manage his notifications.
 
