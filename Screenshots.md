@@ -133,4 +133,4 @@ Below is the page where to edit bookings.
 
 ![Backend](https://bookcars.github.io/content/screenshots/backend-7.png?raw=true)
 
-That's it. That's the main pages of the backend
+There are other pages but these are the main pages of the backend.
