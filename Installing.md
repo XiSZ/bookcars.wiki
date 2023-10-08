@@ -107,6 +107,7 @@ BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 Set the following options:
 ```
 BC_DB_URI=mongodb://admin:PASSWORD@127.0.0.1:27017/bookcars?authSource=admin&appName=bookcars
+BC_COOKIE_SECRET=COOKIE_SECRET
 BC_JWT_SECRET=JWT_SECRET
 BC_SMTP_HOST=in-v3.mailjet.com
 BC_SMTP_PORT=587
@@ -120,7 +121,7 @@ BC_FRONTEND_HOST=http://localhost/
 
 Replace `PASSWORD` in `BC_DB_URI` with MongoDB password and `JWT_SECRET` with a secret token. Finally, set the SMTP options. SMTP options are necessary for sign up.
 
-`JWT_SECRET` should at least be 32 characters long, but the longer the better. You can use an online password generator and set the password length to 32 or longer.
+`COOKIE_SECRET` and `JWT_SECRET` should at least be 32 characters long, but the longer the better. You can use an online password generator and set the password length to 32 or longer.
 
 Replace `localhost` with an IP, hostname or FQDN.
 
