@@ -383,7 +383,6 @@ services:
       - mongo
     volumes:
       - cdn:/var/www/cdn/bookcars
-      - ./packages:/bookcars/packages
       - ./bookcars.key:/etc/ssl/bookcars.key
       - ./bookcars.crt:/etc/ssl/bookcars.crt
 
@@ -406,7 +405,6 @@ services:
     ports:
       - 3001:3001
     volumes:
-      - ./packages:/bookcars/packages
       - ./bookcars.key:/etc/ssl/bookcars.key
       - ./bookcars.crt:/etc/ssl/bookcars.crt
 
@@ -421,7 +419,6 @@ services:
       - 443:443
     volumes:
       - cdn:/var/www/cdn/bookcars
-      - ./packages:/bookcars/packages
       - ./bookcars.key:/etc/ssl/bookcars.key
       - ./bookcars.crt:/etc/ssl/bookcars.crt
 
