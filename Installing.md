@@ -84,6 +84,7 @@ BC_DB_SSL_CERT=/etc/ssl/bookcars.com.crt
 BC_DB_SSL_CA=/etc/ssl/bookcars.com.ca.pem
 BC_DB_DEBUG=false
 BC_COOKIE_SECRET=COOKIE_SECRET
+BC_AUTH_COOKIE_DOMAIN=localhost
 BC_JWT_SECRET=JWT_SECRET
 BC_JWT_EXPIRE_AT=86400
 BC_TOKEN_EXPIRE_AT=86400
@@ -108,6 +109,7 @@ Set the following options:
 ```
 BC_DB_URI=mongodb://admin:PASSWORD@127.0.0.1:27017/bookcars?authSource=admin&appName=bookcars
 BC_COOKIE_SECRET=COOKIE_SECRET
+BC_AUTH_COOKIE_DOMAIN=localhost
 BC_JWT_SECRET=JWT_SECRET
 BC_SMTP_HOST=in-v3.mailjet.com
 BC_SMTP_PORT=587
