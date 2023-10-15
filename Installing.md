@@ -1,4 +1,4 @@
-BookCars is cross-platform and can run and be installed on Winows, Linux and macOS.
+BookCars is cross-platform and can run and be installed on Windows, Linux and macOS.
 
 Below are the installation instructions on Linux.
 
