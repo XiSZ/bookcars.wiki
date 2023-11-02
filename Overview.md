@@ -16,7 +16,7 @@ Below is the checkout page where the user can set rental options and checkout. I
 
 ![Frontend](https://bookcars.github.io/content/screenshots/frontend-3.png?raw=true)
 
-Below is the sign in page.
+Below is the sign in page. On production, authentication cookies are httpOnly, signed, secure and strict sameSite. These options prevent XSS, CSRF and MITM attacks. Authentication cookies are protected against XST attacks as well via a custom middleware.
 
 ![Frontend](https://bookcars.github.io/content/screenshots/frontend-4.png?raw=true)
 
