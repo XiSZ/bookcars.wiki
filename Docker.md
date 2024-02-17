@@ -30,7 +30,6 @@ BC_SMTP_PORT=587
 BC_SMTP_USER=USER
 BC_SMTP_PASS=PASSWORD
 BC_SMTP_FROM=admin@bookcars.ma
-BC_ADMIN_EMAIL=admin@bookcars.ma
 BC_CDN_USERS=/var/www/cdn/bookcars/users
 BC_CDN_TEMP_USERS=/var/www/cdn/bookcars/temp/users
 BC_CDN_CARS=/var/www/cdn/bookcars/cars
@@ -53,7 +52,6 @@ BC_SMTP_PORT=587
 BC_SMTP_USER=USER
 BC_SMTP_PASS=PASSWORD
 BC_SMTP_FROM=admin@bookcars.com
-BC_ADMIN_EMAIL=admin@bookcars.com
 BC_BACKEND_HOST=http://localhost:3001/
 BC_FRONTEND_HOST=http://localhost/
 ```
