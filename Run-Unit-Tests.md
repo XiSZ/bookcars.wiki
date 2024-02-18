@@ -1,4 +1,4 @@
-Below are the instructions to run BookCars API unit tests.
+Below are the instructions to run unit tests.
 
 # Prerequisites
 
