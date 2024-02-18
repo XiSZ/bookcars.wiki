@@ -26,7 +26,7 @@ BookCars API exposes all BookCars functions needed for the backend, the frontend
 * *./api/src/middlewares/* folder contains middlewares.
 * *./api/src/config/env.config.ts* contains the configuration and TypeScript type definitions.
 * *./api/src/app.ts* is the main server where routes are loaded.
-* *./api/src/index.ts* is the main entry point of BookCars API.*
+* *./api/src/index.ts* is the main entry point of BookCars API.
 * *./api/tests/* folder contains unit tests of BookCars API.
 
 ### Frontend
