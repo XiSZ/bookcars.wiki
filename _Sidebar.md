@@ -1,4 +1,4 @@
-1. [Overview](https://github.com/aelassas/bookcars/wiki/Overview)
+1. [Overview and Screenshots](https://github.com/aelassas/bookcars/wiki/Overview)
 2. [Architecture](https://github.com/aelassas/bookcars/wiki/Architecture)
 3. [Installing](https://github.com/aelassas/bookcars/wiki/Installing)
 4. [Docker](https://github.com/aelassas/bookcars/wiki/Docker)
