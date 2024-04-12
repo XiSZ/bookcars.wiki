@@ -153,8 +153,8 @@ REACT_APP_BC_CDN_USERS=http://localhost/cdn/bookcars/users
 REACT_APP_BC_CDN_TEMP_USERS=http://localhost/cdn/bookcars/temp/users
 REACT_APP_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
 REACT_APP_BC_CDN_TEMP_CARS=http://localhost/cdn/bookcars/temp/cars
-REACT_APP_BC_COMPANY_IMAGE_WIDTH=60
-REACT_APP_BC_COMPANY_IMAGE_HEIGHT=30
+REACT_APP_BC_SUPPLIER_IMAGE_WIDTH=60
+REACT_APP_BC_SUPPLIER_IMAGE_HEIGHT=30
 REACT_APP_BC_CAR_IMAGE_WIDTH=300
 REACT_APP_BC_CAR_IMAGE_HEIGHT=200
 REACT_APP_BC_MINIMUM_AGE=21
@@ -188,8 +188,8 @@ REACT_APP_BC_BOOKINGS_PAGE_SIZE=20
 REACT_APP_BC_BOOKINGS_MOBILE_PAGE_SIZE=10
 REACT_APP_BC_CDN_USERS=http://localhost/cdn/bookcars/users
 REACT_APP_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
-REACT_APP_BC_COMPANY_IMAGE_WIDTH=60
-REACT_APP_BC_COMPANY_IMAGE_HEIGHT=30
+REACT_APP_BC_SUPPLIER_IMAGE_WIDTH=60
+REACT_APP_BC_SUPPLIER_IMAGE_HEIGHT=30
 REACT_APP_BC_CAR_IMAGE_WIDTH=300
 REACT_APP_BC_CAR_IMAGE_HEIGHT=200
 REACT_APP_BC_MINIMUM_AGE=21
@@ -347,6 +347,16 @@ tail -f /var/log/bookcars.log
 Or this one:
 ```
 sudo journalctl -xfu bookcars.service
+```
+
+Or by opening this file:
+```
+tail -f /opt/bookcars/api/logs/all.log
+```
+
+Error logs are written in:
+```
+tail -f /opt/bookcars/api/logs/error.log
 ```
 
 12. Deploy BookCars:
