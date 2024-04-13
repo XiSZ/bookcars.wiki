@@ -2,7 +2,7 @@
   <img src="https://bookcars.github.io/content/bookcars.drawio.png" alt="" width="380" />
 </p>-->
 
-BookCars is an open source car rental platform, supplier oriented, with a backend for managing car fleet and booking, a frontend and a mobile app for renting cars.
+BookCars is an open-source and cross-platform car rental platform and aggregator, supplier-oriented, with a backend for managing car fleets and bookings, as well as a frontend and a mobile app for renting cars.
 
 BookCars is designed to work with multiple suppliers. Each supplier can manage his car fleet and bookings from the backend. BookCars can also work with only one supplier as well.
 
@@ -20,13 +20,15 @@ A key design decision was made to use TypeScript instead of JavaScript due to it
 * Ready for one or multiple suppliers
 * Car fleet management
 * Booking management
-* Client management
+* Customer management
 * Multiple payment methods (Credit Card, Pay Later)
 * Multiple language support (English, French)
 * Multiple pagination options (Classic pagination with next and previous buttons, infinite scroll)
 * Responsive backend and frontend
 * Native Mobile app for Android and iOS with single codebase
 * Push notifications
+* Secure against XSS, XST, CSRF and MITM
+* Supported Platforms: ![iOS](https://img.shields.io/badge/iOS-4630EB.svg?logo=APPLE&labelColor=999999&logoColor=fff) ![Android](https://img.shields.io/badge/Android-4630EB.svg?&logo=ANDROID&labelColor=A4C639&logoColor=fff) ![Web](https://img.shields.io/badge/web-4630EB.svg?logo=GOOGLE-CHROME&labelColor=FBC117&logoColor=fff) ![Docker](https://img.shields.io/badge/Docker-4630EB.svg?logo=DOCKER&labelColor=4285F4&logoColor=fff)
 
 # Supplier Oriented
 
