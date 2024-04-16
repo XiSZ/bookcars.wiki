@@ -10,6 +10,6 @@ Open `backend/src/lang/common.ts` and change `en.CURRENCY` and `fr.CURRENCY`.
 
 ### Mobile App
 
-Open  `mobile/lang/en.ts` and change `en.CURRENCY`, `en.CAR_CURRENCY`.
+Open  `mobile/lang/en.ts` and change `en.CURRENCY`.
 
-Open  `mobile/lang/fr.ts` and change `fr.CURRENCY`, `fr.CAR_CURRENCY`.
+Open  `mobile/lang/fr.ts` and change `fr.CURRENCY`.
