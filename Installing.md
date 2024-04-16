@@ -363,8 +363,29 @@ tail -f /opt/bookcars/api/logs/error.log
 ```
 bc-deploy all
 ```
-
 BookCars backend is accessible on port 3001 and the frontend is accessible on port 80.
+
+If you want to install BookCars on a VPS with small amount of RAM, you may encounter memory issues while running `bc-deploy all`. In that case, you need to proceed as follow:
+
+* Run `bc-deploy api` to install and run the API.
+* On your desktop PC, set up `frontend/.env` as described previously, then run the following commands from `frontend` folder:
+```shell
+npm install
+npm run build
+```
+* On your VPS, copy the content of `frontend/build` in `/var/www/bookcars/frontend`.
+* On your desktop PC, set up `backend/.env` as described previously, then run the following commands from `backend` folder:
+```shell
+npm install
+npm run build
+```
+* On your VPS, copy the content of `backend/build` in `/var/www/bookcars/backend`.
+* Restart NGINX:
+```shell
+sudo rm -rf /var/cache/nginx
+sudo systemctl restart nginx
+sudo systemctl status nginx
+```
 
 13. If you don't want to use the demo database, create an admin user by navigating to hostname:3001/sign-up
 
