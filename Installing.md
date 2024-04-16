@@ -373,13 +373,13 @@ If you want to install BookCars on a VPS with small amount of RAM, you may encou
 npm install
 npm run build
 ```
-* On your VPS, copy the content of `frontend/build` in `/var/www/bookcars/frontend`.
+* Copy the content of `frontend/build` from your desktop PC to `/var/www/bookcars/frontend` on your VPS.
 * On your desktop PC, set up `backend/.env` as described previously, then run the following commands from `backend` folder:
 ```shell
 npm install
 npm run build
 ```
-* On your VPS, copy the content of `backend/build` in `/var/www/bookcars/backend`.
+* Copy the content of `backend/build` from your desktop PC to `/var/www/bookcars/backend` on your VPS.
 * Restart NGINX:
 ```shell
 sudo rm -rf /var/cache/nginx
