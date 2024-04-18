@@ -93,6 +93,48 @@ You need to install Android Studio, openjdk-17, and set `ANDROID_HOME` and `JAVA
 ```
 npm run build:android:local
 ```
+On macOS, if you face some issues regrading local build, try to set `ANDROID_HOME` and `JAVA_HOME` environment variables in ./mobile/eas.json as follow:
+
+```js
+{
+  "cli": {
+    "version": ">= 0.53.0"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "android": {
+        "image": "latest",
+        "gradleCommand": ":app:assembleDebug"
+      },
+      "ios": {
+        "image": "latest",
+        "buildConfiguration": "Debug"
+      }
+    },
+    "preview": {
+      "distribution": "internal"
+    },
+    "production": {
+      "env": {
+        "ANDROID_HOME": "/path/to/android/sdk",
+        "JAVA_HOME": "/path/to/java/home"
+      },
+      "android": {
+        "image": "latest",
+        "buildType": "apk"
+      },
+      "ios": {
+        "image": "latest"
+      }
+    }
+  },
+  "submit": {
+    "production": {}
+  }
+}
+```
 
 ## iOS
 
