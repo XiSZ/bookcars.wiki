@@ -5,15 +5,19 @@ We are going to use Apache as a web server and MongoDB Atlas free tier. The free
 ## Prerequisites
 
 1. Install [git](https://github.com/git-guides/install-git):
-```shell
-sudo apt update
-sudo apt install git
-```
+    ```shell
+    sudo apt update
+    sudo apt install git
+    ```
 2. Install [Node.js](https://github.com/nodesource/distributions/blob/master/README.md#debinstall):
-```shell
-curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash - &&\
-sudo apt install -y nodejs
-```
+    ```shell
+    curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash - &&\
+    sudo apt install -y nodejs
+    ```
+    Update `npm` to its latest version:
+    ```shell
+    sudo npm i -g npm
+    ```
 3. Install Apache server:
     ```shell
     sudo apt update
@@ -38,4 +42,134 @@ sudo apt install -y nodejs
 
 ## Instructions
 
-TODO
+1. Clone BookCars repo:
+    ```shell
+    cd /opt
+    sudo git clone https://github.com/aelassas/bookcars.git
+    ```
+
+2. Add permissions:
+    ```shell
+    sudo chown -R $USER:$USER /opt/bookcars
+    ```
+
+3. Create BookCars service:
+    ```shell
+    sudo cp /opt/bookcars/__services/bookcars.service /etc/systemd/system
+    sudo systemctl enable bookcars.service
+    ```
+
+4. Create `/opt/bookcars/api/.env` file with the following content:
+    ```
+    NODE_ENV=production
+    BC_PORT=4002
+    BC_HTTPS=false
+    BC_PRIVATE_KEY=/etc/ssl/bookcars.ma.key
+    BC_CERTIFICATE=/etc/ssl/bookcars.ma.crt
+    BC_DB_URI=mongodb+srv://admin:PASSWORD@cluster0.xxxxxxx.mongodb.net/bookcars?retryWrites=true&w=majority&appName=Cluster0
+    BC_DB_SSL=false
+    BC_DB_SSL_CERT=/etc/ssl/bookcars.ma.crt
+    BC_DB_SSL_CA=/etc/ssl/bookcars.ma.ca.pem
+    BC_DB_DEBUG=false
+    BC_COOKIE_SECRET=COOKIE_SECRET
+    BC_AUTH_COOKIE_DOMAIN=localhost
+    BC_JWT_SECRET=JWT_SECRET
+    BC_JWT_EXPIRE_AT=86400
+    BC_TOKEN_EXPIRE_AT=86400
+    BC_SMTP_HOST=smtp.sendgrid.net
+    BC_SMTP_PORT=587
+    BC_SMTP_USER=apikey
+    BC_SMTP_PASS=PASSWORD
+    BC_SMTP_FROM=admin@bookcars.ma
+    BC_CDN_USERS=/var/www/cdn/bookcars/users
+    BC_CDN_TEMP_USERS=/var/www/cdn/bookcars/temp/users
+    BC_CDN_CARS=/var/www/cdn/bookcars/cars
+    BC_CDN_TEMP_CARS=/var/www/cdn/bookcars/temp/cars
+    BC_DEFAULT_LANGUAGE=en
+    BC_BACKEND_HOST=http://localhost:3001/
+    BC_FRONTEND_HOST=http://localhost/
+    BC_MINIMUM_AGE=21
+    BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
+    ```
+
+    Set the following options:
+    ```
+    BC_DB_URI=mongodb+srv://admin:PASSWORD@cluster0.xxxxxxx.mongodb.net/bookcars?retryWrites=true&w=majority&appName=Cluster0
+    BC_COOKIE_SECRET=COOKIE_SECRET
+    BC_AUTH_COOKIE_DOMAIN=localhost
+    BC_JWT_SECRET=JWT_SECRET
+    BC_SMTP_HOST=smtp.sendgrid.net
+    BC_SMTP_PORT=587
+    BC_SMTP_USER=apikey
+    BC_SMTP_PASS=PASSWORD
+    BC_SMTP_FROM=admin@bookcars.ma
+    BC_BACKEND_HOST=http://localhost:3001/
+    BC_FRONTEND_HOST=http://localhost/
+    ```
+
+    Put you MongoDB Atlas URI in `BC_DB_URI` and don't forget `mongodb.net/bookcars`. Replace `JWT_SECRET` with a secret token of your choice. 
+    `COOKIE_SECRET` and `JWT_SECRET` should at least be 32 characters long, but the longer the better. You can use an online password generator and set 
+    the password length to 32 or longer.
+
+    Finally, set the SMTP options. SMTP options are necessary for sign up. You can use [sendgrid](https://sendgrid.com/) or any other transactional email 
+    provider. 
+
+    If you choose sendgrid, create an account on [sendgrid.com](https://sendgrid.com/), login and go to the dashboard. On the left panel, click on 
+    **Email API**, then on **Integration Guide**. Then, choose **SMTP Relay** and follow the steps. You will be prompted to create an API Key. Once you 
+    create the API Key and verify the smtp relay, copy the API key in `BC_SMTP_PASS` in *./api/.env*. Sendgrid's free plan allows to send up to 100 
+    emails/day. If you need to send more than 100 emails/day, switch to a paid plan or choose another transactional email provider.
+
+    Replace `localhost` with the VPS IP or FQDN.
+
+    If you want to enable push notifications in the mobile app, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Build-Mobile- 
+    App#configuration) and set the following option:
+    ```
+    BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
+    ```
+
+    If you want to enable HTTPS, you have to set the following options:
+    ```
+    BC_HTTPS=true
+    BC_PRIVATE_KEY=/etc/ssl/bookcars.ma.key
+    BC_CERTIFICATE=/etc/ssl/bookcars.ma.crt
+    ```
+
+5. Create `cdn` folder:
+    ```shell
+    sudo mkdir -p /var/www/cdn/bookcars
+    sudo chown -R $USER:$USER /var/www/cdn/bookcars
+    ```
+
+6. Start bookcars service:
+    ```shell
+    cd /opt/bookcars/api
+    npm install --omit=dev
+    sudo systemctl start bookcars.service
+    ```
+
+    Make sure that bookcars service is running with the following command:
+    ```
+    sudo systemctl status bookcars.service
+    ```
+
+    Make sure that the database connection is established by checking the logs with the following command:
+    ```shell
+    tail -f /var/log/bookcars.log
+    ```
+
+    Or this one:
+    ```shell
+    sudo journalctl -xfu bookcars.service
+    ```
+
+    Or by opening this file:
+    ```shell
+    tail -f /opt/bookcars/api/logs/all.log
+    ```
+
+    Error logs are written in:
+    ```shell
+    tail -f /opt/bookcars/api/logs/error.log
+    ```
+
+7. 
