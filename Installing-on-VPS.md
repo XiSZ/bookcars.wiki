@@ -1,4 +1,4 @@
-Below are the installation instructions on a VPS running under Ubuntu 22.04 with at least 1GB of RAM and one CPU.
+Below are the installation instructions on a VPS running under Ubuntu 22.04 with at least 512MB of RAM and one CPU.
 
 We are going to use Apache as a web server and MongoDB Atlas free tier. The free tier provides 512MB of storage which is largely enough for our use case. If you need more storage, you can choose another plan or use your own MongoDB server.
 
