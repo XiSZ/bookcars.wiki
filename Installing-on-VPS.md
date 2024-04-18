@@ -186,5 +186,10 @@ We are going to use Apache as a web server and MongoDB Atlas free tier. The free
       * `users`: This folder contains users’ avatars and suppliers’ images.
       * `cars`: This folder contains cars’ images.
       * `temp`: This folder contains temporay files.
+        
+      Make sure permissions are set for these folders, otherwise run the following command:
+      ```shell
+      sudo chown -R $USER:$USER /var/www/cdn/bookcars/
+      ```
 
 8. 
