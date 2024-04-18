@@ -172,4 +172,19 @@ We are going to use Apache as a web server and MongoDB Atlas free tier. The free
     tail -f /opt/bookcars/api/logs/error.log
     ```
 
-7. 
+7. If you want to use the demo database, follow this step otherwise you can skip it.
+    1. On your desktop PC, Download and install [MongoDB Command Line Database Tools](https://www.mongodb.com/try/download/database-tools).
+    2. On Windows, add MongoDB Command Line Database Tools folder to `Path` environment variable.
+    3. Download [bookcars-db.zip](https://github.com/aelassas/bookcars/releases/latest) down to your machine, unzip it and go to the unzipped folder from a terminal.
+    4. Restore BookCars demo db by using the following command:
+    ```shell
+    mongorestore --verbose --drop --gzip --uri="$URI" --nsInclude="bookcars.*" --nsFrom="bookcars.*" --nsTo="bookcars.*" --archive=bookcars.gz
+    ```
+    Replace `$URI` with your MongoDB Atlas URI.
+    5. Copy the content of `cdn` folder in `/var/www/cdn/bookcars/` on your VPS. You can use FileZilla and connect to your VPS through SFTP. `cdn` folder 
+    contains the following folders:
+      * `users`: This folder contains users’ avatars and suppliers’ images.
+      * `cars`: This folder contains cars’ images.
+      * `temp`: This folder contains temporay files.
+
+8. 
