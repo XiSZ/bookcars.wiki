@@ -192,4 +192,52 @@ We are going to use Apache as a web server and MongoDB Atlas free tier. The free
       sudo chown -R $USER:$USER /var/www/cdn/bookcars/
       ```
 
-8. 
+8. Now, we are going to build the backend on a desktop PC and install it on Apache server in the VPS:
+    1. On your desktop PC, download the [latest version](https://github.com/aelassas/bookcars) of the source code down to your machine.
+    2. download and install the latest LTS version of [Node.js](https://nodejs.org/en).
+    3. Open the source code with [Visual Studio Code](https://code.visualstudio.com/).
+    4. Create `backend/.env` file with the following content:
+    ```
+    PORT=3001
+    REACT_APP_NODE_ENV=production
+    REACT_APP_BC_API_HOST=http://localhost:4002
+    REACT_APP_BC_DEFAULT_LANGUAGE=en
+    REACT_APP_BC_PAGE_SIZE=30
+    REACT_APP_BC_CARS_PAGE_SIZE=15
+    REACT_APP_BC_BOOKINGS_PAGE_SIZE=20
+    REACT_APP_BC_BOOKINGS_MOBILE_PAGE_SIZE=10
+    REACT_APP_BC_CDN_USERS=http://localhost/cdn/bookcars/users
+    REACT_APP_BC_CDN_TEMP_USERS=http://localhost/cdn/bookcars/temp/users
+    REACT_APP_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
+    REACT_APP_BC_CDN_TEMP_CARS=http://localhost/cdn/bookcars/temp/cars
+    REACT_APP_BC_SUPPLIER_IMAGE_WIDTH=60
+    REACT_APP_BC_SUPPLIER_IMAGE_HEIGHT=30
+    REACT_APP_BC_CAR_IMAGE_WIDTH=300
+    REACT_APP_BC_CAR_IMAGE_HEIGHT=200
+    REACT_APP_BC_MINIMUM_AGE=21
+    REACT_APP_BC_PAGINATION_MODE=classic
+    ```
+    Set the following options:
+    ```
+    REACT_APP_BC_API_HOST=http://localhost:4002
+    REACT_APP_BC_CDN_USERS=http://localhost/cdn/bookcars/users
+    REACT_APP_BC_CDN_TEMP_USERS=http://localhost/cdn/bookcars/temp/users
+    REACT_APP_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
+    REACT_APP_BC_CDN_TEMP_CARS=http://localhost/cdn/bookcars/temp/cars
+    ```
+
+    Replace `localhost` with the VPS IP or FQDN.
+
+    `REACT_APP_BC_PAGINATION_MODE`: You can choose between `classic` or `infinite_scroll`. This option defaults to `classic`. If you choose `classic`, 
+    you will get a classic pagination with next and previous buttons on desktop and infinite scroll on mobile. If you choose `infinite_scroll`, you will 
+    get infinite scroll on desktop and mobile.
+    5. Go to `backend` folder from a terminal and build the backend with the following command:
+    ```shell
+    npm run build
+    ```
+    6. Copy the folder `backend/build` in `/opt/bookcars/backend/` on your VPS. You can use FileZilla and connect to your VPS through SFTP.
+    7. Copy the content of `/opt/bookcars/backend/build/` in `/var/www/bookcars/backend/`:
+    ```shell
+    sudo cp -p /var/www/bookcars/backend/
+    sudo cp -rf /opt/bookcars/backend/build/* /var/www/bookcars/backend/
+    ```
