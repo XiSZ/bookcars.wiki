@@ -3,8 +3,8 @@
 2. [Prerequisites](#prerequisites)
 3. [Installation Instructions](#installation-instructions)
    1. [API](#api)
-   2. [Backend](#backend)
-   3. [Frontend](#frontend)
+   2. [Frontend](#frontend)
+   3. [Backend](#backend)
 
 ## Introduction
 Below are the installation instructions on a VPS running under Ubuntu 22.04 with at least 512MB of RAM and one CPU.
