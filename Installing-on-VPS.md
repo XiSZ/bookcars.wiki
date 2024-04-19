@@ -1,16 +1,17 @@
 # Table of Contents
-1. [Prerequisites](#Prerequisites)
-2. [Installation Instructions](Installation-Instructions)
+1. [Introduction](#Introduction)
+2. [Prerequisites](#Prerequisites)
+3. [Installation Instructions](Installation-Instructions)
    1. [API](#API)
    2. [Backend](#Backend)
    3. [Frontend](#Frontend)
 
+## Introduction
 Below are the installation instructions on a VPS running under Ubuntu 22.04 with at least 512MB of RAM and one CPU.
 
 We are going to use Apache as a web server and MongoDB Atlas free tier as database server. The free tier provides 512MB of storage which is largely enough for our use case. If you need more storage, you can choose another plan or use your own MongoDB server.
 
 ## Prerequisites
-
 1. Install [git](https://github.com/git-guides/install-git):
     ```shell
     sudo apt update
