@@ -243,91 +243,91 @@ Now, we are going to build the frontend on a desktop PC and install it on Apache
      ```
   6. Copy the folder `frontend/build` in `/opt/bookcars/frontend/` on your VPS. You can use FileZilla and connect to your VPS through SFTP.
   7. Copy the content of `/opt/bookcars/frontend/build/` in `/var/www/bookcars/frontend/`:
-    ```shell
-    sudo mkdir -p /var/www/bookcars/frontend/
-    sudo cp -rf /opt/bookcars/frontend/build/* /var/www/bookcars/frontend/
-    ```
+     ```shell
+     sudo mkdir -p /var/www/bookcars/frontend/
+     sudo cp -rf /opt/bookcars/frontend/build/* /var/www/bookcars/frontend/
+     ```
   8. Set up the frontend VirtualHost on Apache:
-    1. We start this step by going into the configuration files directory:
-      ```shell
-      cd /etc/apache2/sites-available/
-      ```
-    2. Since Apache came with a default VirtualHost file, let’s use that as a base.
-      ```shell
-      sudo cp 000-default.conf bookcars-frontend.conf
-      sudo mv 000-default.conf 000-default.conf.original
-      ```
-    3. Now edit the configuration file:
-      ```shell
-      sudo nano bookcars-frontend.conf
-      ```
-      The file should have the following content:
-      ```
-      <VirtualHost *:80>
-      	# The ServerName directive sets the request scheme, hostname and port that
-      	# the server uses to identify itself. This is used when creating
-      	# redirection URLs. In the context of virtual hosts, the ServerName
-      	# specifies what hostname must appear in the request's Host: header to
-      	# match this virtual host. For the default virtual host (this file) this
-      	# value is not decisive as it is used as a last resort host regardless.
-      	# However, you must set it for any further virtual host explicitly.
-      	#ServerName www.example.com
+     1. We start this step by going into the configuration files directory:
+        ```shell
+        cd /etc/apache2/sites-available/
+        ```
+     2. Since Apache came with a default VirtualHost file, let’s use that as a base.
+        ```shell
+        sudo cp 000-default.conf bookcars-frontend.conf
+        sudo mv 000-default.conf 000-default.conf.original
+        ```
+     3. Now edit the configuration file:
+        ```shell
+        sudo nano bookcars-frontend.conf
+        ```
+        The file should have the following content:
+        ```
+        <VirtualHost *:80>
+         # The ServerName directive sets the request scheme, hostname and port that
+      	 # the server uses to identify itself. This is used when creating
+      	 # redirection URLs. In the context of virtual hosts, the ServerName
+      	 # specifies what hostname must appear in the request's Host: header to
+      	 # match this virtual host. For the default virtual host (this file) this
+      	 # value is not decisive as it is used as a last resort host regardless.
+      	 # However, you must set it for any further virtual host explicitly.
+      	 #ServerName www.example.com
       
-      	ServerAdmin webmaster@localhost
-      	DocumentRoot /var/www/bookcars/frontend
+      	 ServerAdmin webmaster@localhost
+      	 DocumentRoot /var/www/bookcars/frontend
       
-        Alias /cdn /var/www/cdn
+         Alias /cdn /var/www/cdn
       
-        <Directory "/var/www/cdn">    
-          allow from all
-          order allow,deny
-          AllowOverride All
-        </Directory>
+         <Directory "/var/www/cdn">    
+           allow from all
+           order allow,deny
+           AllowOverride All
+         </Directory>
       
-        <Directory "/var/www/bookcars/frontend">
-          RewriteEngine On
-          # Don't rewrite files or directories
-          RewriteCond %{REQUEST_FILENAME} -f [OR]
-          RewriteCond %{REQUEST_FILENAME} -d
-          RewriteRule ^ - [L]
-          # Rewrite everything else to index.html to allow html5 state links
-          RewriteRule ^ index.html [L]
-        </Directory>
+         <Directory "/var/www/bookcars/frontend">
+           RewriteEngine On
+           # Don't rewrite files or directories
+           RewriteCond %{REQUEST_FILENAME} -f [OR]
+           RewriteCond %{REQUEST_FILENAME} -d
+           RewriteRule ^ - [L]
+           # Rewrite everything else to index.html to allow html5 state links
+           RewriteRule ^ index.html [L]
+         </Directory>
       
-      	# Available loglevels: trace8, ..., trace1, debug, info, notice, warn,
-      	# error, crit, alert, emerg.
-      	# It is also possible to configure the loglevel for particular
-      	# modules, e.g.
-      	#LogLevel info ssl:warn
+      	 # Available loglevels: trace8, ..., trace1, debug, info, notice, warn,
+      	 # error, crit, alert, emerg.
+      	 # It is also possible to configure the loglevel for particular
+      	 # modules, e.g.
+      	 #LogLevel info ssl:warn
       
-      	ErrorLog ${APACHE_LOG_DIR}/error.log
-      	CustomLog ${APACHE_LOG_DIR}/access.log combined
+      	 ErrorLog ${APACHE_LOG_DIR}/error.log
+      	 CustomLog ${APACHE_LOG_DIR}/access.log combined
       
-      	# For most configuration files from conf-available/, which are
-      	# enabled or disabled at a global level, it is possible to
-      	# include a line for only one particular virtual host. For example the
-      	# following line enables the CGI configuration for this host only
-      	# after it has been globally disabled with "a2disconf".
-      	#Include conf-available/serve-cgi-bin.conf
-      </VirtualHost>
+      	 # For most configuration files from conf-available/, which are
+      	 # enabled or disabled at a global level, it is possible to
+      	 # include a line for only one particular virtual host. For example the
+      	 # following line enables the CGI configuration for this host only
+      	 # after it has been globally disabled with "a2disconf".
+      	 #Include conf-available/serve-cgi-bin.conf
+        </VirtualHost>
       
-      # vim: syntax=apache ts=4 sw=4 sts=4 sr noet
-      ```
-    5. Activate Apache RewriteEngine:
-      ```shell
-      sudo a2enmod rewrite
-      ```
-    5. Activate frontend VirtualHost file:
-      ```shell
-      sudo a2ensite bookcars-frontend.conf
-      ```
-    6. Load the frontend:
-      ```shell
-      sudo systemctl reload apache2
-      sudo systemctl restart apache2
-      sudo systemctl status apache2
-      ```
-    7. The frontend is accessible on: http://<VPS-IP>
+        # vim: syntax=apache ts=4 sw=4 sts=4 sr noet
+        ```
+     5. Activate Apache RewriteEngine:
+        ```shell
+        sudo a2enmod rewrite
+        ```
+     6. Activate frontend VirtualHost file:
+        ```shell
+        sudo a2ensite bookcars-frontend.conf
+        ```
+     7. Load the frontend:
+        ```shell
+        sudo systemctl reload apache2
+        sudo systemctl restart apache2
+        sudo systemctl status apache2
+        ```
+     8. The frontend is accessible on: http://\<VPS-IP\>
 
 ### Backend
 Now, we are going to build the backend on a desktop PC and install it on Apache server in the VPS:
@@ -375,75 +375,76 @@ Now, we are going to build the backend on a desktop PC and install it on Apache 
      ```
   6. Copy the folder `backend/build` in `/opt/bookcars/backend/` on your VPS. You can use FileZilla and connect to your VPS through SFTP.
   7. Copy the content of `/opt/bookcars/backend/build/` in `/var/www/bookcars/backend/`:
-    ```shell
-    sudo mkdir -p /var/www/bookcars/backend/
-    sudo cp -rf /opt/bookcars/backend/build/* /var/www/bookcars/backend/
-    ```
+     ```shell
+     sudo mkdir -p /var/www/bookcars/backend/
+     sudo cp -rf /opt/bookcars/backend/build/* /var/www/bookcars/backend/
+     ```
   8. Set up the backend VirtualHost on Apache:
-    1. We start this step by going into the configuration files directory:
-      ```shell
-      cd /etc/apache2/sites-available/
-      ```
-    2. Let’s use the frontend configuration file as a base.
-      ```shell
-      sudo cp bookcars-frontend.conf bookcars-backend.conf
-      ```
-    3. Now edit the configuration file:
-      ```shell
-      sudo nano bookcars-backend.conf
-      ```
-      The file should have the following content:
-      ```
-      <VirtualHost *:3001>
-      	# The ServerName directive sets the request scheme, hostname and port that
-      	# the server uses to identify itself. This is used when creating
-      	# redirection URLs. In the context of virtual hosts, the ServerName
-      	# specifies what hostname must appear in the request's Host: header to
-      	# match this virtual host. For the default virtual host (this file) this
-      	# value is not decisive as it is used as a last resort host regardless.
-      	# However, you must set it for any further virtual host explicitly.
-      	#ServerName www.example.com
-      
-      	ServerAdmin webmaster@localhost
-      	DocumentRoot /var/www/bookcars/backend
-      
-      <Directory "/var/www/bookcars/backend">
-        RewriteEngine On
-        # Don't rewrite files or directories
-        RewriteCond %{REQUEST_FILENAME} -f [OR]
-        RewriteCond %{REQUEST_FILENAME} -d
-        RewriteRule ^ - [L]
-        # Rewrite everything else to index.html to allow html5 state links
-        RewriteRule ^ index.html [L]
-      </Directory>
-      
-      	# Available loglevels: trace8, ..., trace1, debug, info, notice, warn,
-      	# error, crit, alert, emerg.
-      	# It is also possible to configure the loglevel for particular
-      	# modules, e.g.
-      	#LogLevel info ssl:warn
-      
-      	ErrorLog ${APACHE_LOG_DIR}/error.log
-      	CustomLog ${APACHE_LOG_DIR}/access.log combined
-      
-      	# For most configuration files from conf-available/, which are
-      	# enabled or disabled at a global level, it is possible to
-      	# include a line for only one particular virtual host. For example the
-      	# following line enables the CGI configuration for this host only
-      	# after it has been globally disabled with "a2disconf".
-      	#Include conf-available/serve-cgi-bin.conf
-      </VirtualHost>
-      
-      # vim: syntax=apache ts=4 sw=4 sts=4 sr noet
-      ```
-    4. Activate backend VirtualHost file:
-      ```shell
-      sudo a2ensite bookcars-backend.conf
-      ```
-    5. Load the backend:
-      ```shell
-      sudo systemctl reload apache2
-      sudo systemctl restart apache2
-      sudo systemctl status apache2
-      ```
-    6. The backend is accessible on: http://<VPS-IP>:3001
+     1. We start this step by going into the configuration files directory:
+        ```shell
+        cd /etc/apache2/sites-available/
+        ```
+     2. Let’s use the frontend configuration file as a base.
+        ```shell
+        sudo cp bookcars-frontend.conf bookcars-backend.conf
+        ```
+     3. Now edit the configuration file:
+        ```shell
+        sudo nano bookcars-backend.conf
+        ```
+        The file should have the following content:
+        ```
+        <VirtualHost *:3001>
+         # The ServerName directive sets the request scheme, hostname and port that
+       	# the server uses to identify itself. This is used when creating
+       	# redirection URLs. In the context of virtual hosts, the ServerName
+       	# specifies what hostname must appear in the request's Host: header to
+       	# match this virtual host. For the default virtual host (this file) this
+       	# value is not decisive as it is used as a last resort host regardless.
+       	# However, you must set it for any further virtual host explicitly.
+       	#ServerName www.example.com
+       
+       	ServerAdmin webmaster@localhost
+       	DocumentRoot /var/www/bookcars/backend
+       
+         <Directory "/var/www/bookcars/backend">
+          RewriteEngine On
+          # Don't rewrite files or directories
+          RewriteCond %{REQUEST_FILENAME} -f [OR]
+          RewriteCond %{REQUEST_FILENAME} -d
+          RewriteRule ^ - [L]
+          # Rewrite everything else to index.html to allow html5 state links
+          RewriteRule ^ index.html [L]
+         </Directory>
+        
+       	# Available loglevels: trace8, ..., trace1, debug, info, notice, warn,
+       	# error, crit, alert, emerg.
+       	# It is also possible to configure the loglevel for particular
+       	# modules, e.g.
+       	#LogLevel info ssl:warn
+       
+       	ErrorLog ${APACHE_LOG_DIR}/error.log
+       	CustomLog ${APACHE_LOG_DIR}/access.log combined
+       
+       	# For most configuration files from conf-available/, which are
+       	# enabled or disabled at a global level, it is possible to
+       	# include a line for only one particular virtual host. For example the
+       	# following line enables the CGI configuration for this host only
+       	# after it has been globally disabled with "a2disconf".
+       	#Include conf-available/serve-cgi-bin.conf
+        </VirtualHost>
+       
+        # vim: syntax=apache ts=4 sw=4 sts=4 sr noet
+        ```
+     4. Activate backend VirtualHost file:
+        ```shell
+        sudo a2ensite bookcars-backend.conf
+        ```
+     5. Load the backend:
+        ```shell
+        sudo systemctl reload apache2
+        sudo systemctl restart apache2
+        sudo systemctl status apache2
+        ```
+     6. The backend is accessible on: http://\<VPS-IP\>:3001
+ 
