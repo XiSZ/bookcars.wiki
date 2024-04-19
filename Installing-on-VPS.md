@@ -450,7 +450,16 @@ Now, we are going to build the backend on a desktop PC and install it on Apache 
         sudo systemctl status apache2
         ```
      6. The backend is accessible on: http://\<VPS-IP\>:3001
+
+If you decided to not use the demo database, you need to create an admin user by navigation to  http://\<VPS-IP\>:3001/sign-up and filling the form. Once the admin user is created, you need to secure the backend by commenting the following line in backend/src/App.tsx:
+```
+<Route exact path='/sign-up' element={<Signup />} />
+```
+Then you need to build the backend and run the installation process again.
+
+
 ### Apply Updates
+
 #### Update API
 If you want to update the API to the latest version, run the following commands:
 ```shell
