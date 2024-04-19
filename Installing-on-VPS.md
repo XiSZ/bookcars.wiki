@@ -458,6 +458,8 @@ cd /opt/bookcars/api
 git pull
 npm install --omit=dev
 sudo systemctl restart bookcars.service
+sudo systemctl status bookcars.service
+tail -f /opt/bookcars/api/logs/all.log
 ```
 #### Update Frontend and Backend
 If you want to update the frontend and the backend to the latest version, fetch the latest version of the source code from GitHub then run the installation steps of the frontend and the backend again.
