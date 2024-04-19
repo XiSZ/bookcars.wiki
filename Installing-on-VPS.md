@@ -1,10 +1,10 @@
 # Table of Contents
-1. [Introduction](#Introduction)
-2. [Prerequisites](#Prerequisites)
+1. [Introduction](#introduction)
+2. [Prerequisites](#prerequisites)
 3. [Installation Instructions](installation-instructions)
-   1. [API](#API)
-   2. [Backend](#Backend)
-   3. [Frontend](#Frontend)
+   1. [API](#api)
+   2. [Backend](#backend)
+   3. [Frontend](#frontend)
 
 ## Introduction
 Below are the installation instructions on a VPS running under Ubuntu 22.04 with at least 512MB of RAM and one CPU.
