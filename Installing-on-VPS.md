@@ -5,6 +5,9 @@
    1. [API](#api)
    2. [Frontend](#frontend)
    3. [Backend](#backend)
+4. [Apply Updates](#apply-updates)
+   1. [Update API](#update-api)
+   2. [Update Frontend and Backend](#update-frontend-and-backend)
 
 ## Introduction
 Below are the installation instructions on a VPS running under Ubuntu 22.04 with at least 512MB of RAM and one CPU.
@@ -447,4 +450,14 @@ Now, we are going to build the backend on a desktop PC and install it on Apache 
         sudo systemctl status apache2
         ```
      6. The backend is accessible on: http://\<VPS-IP\>:3001
- 
+### Apply Updates
+#### Update API
+If you want to update the API to the latest version, run the following commands:
+```shell
+cd /opt/bookcars/api
+git pull
+npm install --omit=dev
+sudo systemctl restart bookcars.service
+```
+#### Update Frontend and Backend
+If you want to update the frontend and the backend to the latest version, fetch the latest version of the source code from GitHub then run the installation steps of the frontend and the backend again.
