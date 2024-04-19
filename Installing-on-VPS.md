@@ -316,6 +316,7 @@ Now, we are going to build the frontend on a desktop PC and install it on Apache
      5. Activate Apache RewriteEngine:
         ```shell
         sudo a2enmod rewrite
+        sudo systemctl restart apache2
         ```
      6. Activate frontend VirtualHost file:
         ```shell
@@ -324,7 +325,6 @@ Now, we are going to build the frontend on a desktop PC and install it on Apache
      7. Load the frontend:
         ```shell
         sudo systemctl reload apache2
-        sudo systemctl restart apache2
         sudo systemctl status apache2
         ```
      8. The frontend is accessible on: http://\<VPS-IP\>
@@ -443,7 +443,6 @@ Now, we are going to build the backend on a desktop PC and install it on Apache 
      5. Load the backend:
         ```shell
         sudo systemctl reload apache2
-        sudo systemctl restart apache2
         sudo systemctl status apache2
         ```
      6. The backend is accessible on: http://\<VPS-IP\>:3001
