@@ -1,7 +1,7 @@
 # Table of Contents
 1. [Introduction](#Introduction)
 2. [Prerequisites](#Prerequisites)
-3. [Installation Instructions](Installation-Instructions)
+3. [Installation Instructions](installation-instructions)
    1. [API](#API)
    2. [Backend](#Backend)
    3. [Frontend](#Frontend)
