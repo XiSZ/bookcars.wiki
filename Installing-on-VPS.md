@@ -317,7 +317,15 @@ Now, we are going to build the frontend on a desktop PC and install it on Apache
       
         # vim: syntax=apache ts=4 sw=4 sts=4 sr noet
         ```
-     5. Activate Apache RewriteEngine:
+        If you want to enable HTTPS, add the following configuration at the end before ``</VirtualHost>``:
+        ```
+        SSLEngine on
+        SSLCertificateFile /path/to/ssl.cert
+        SSLCertificateKeyFile /path/to/ssl.key
+        SSLCACertificateFile /path/to/ssl.ca
+        SSLProtocol all -SSLv2 -SSLv3 -TLSv1 -TLSv1.1
+        ```
+     5. Activate Apache `RewriteEngine`:
         ```shell
         sudo a2enmod rewrite
         sudo systemctl restart apache2
@@ -326,12 +334,20 @@ Now, we are going to build the frontend on a desktop PC and install it on Apache
         ```shell
         sudo a2ensite bookcars-frontend.conf
         ```
-     7. Load the frontend:
+     7. Check that you have the following configuration in `/etc/apache2/apache2.conf`:
+        ```
+        <Directory /var/www/>
+         Options Indexes FollowSymLinks
+         AllowOverride None
+         Require all granted
+        </Directory>
+        ```
+     8. Load the frontend:
         ```shell
-        sudo systemctl reload apache2
+        sudo systemctl restart apache2
         sudo systemctl status apache2
         ```
-     8. The frontend is accessible on: http://\<VPS-IP\>
+     9. The frontend is accessible on: http://\<VPS-IP\>
 
 ### Backend
 Now, we are going to build the backend on a desktop PC and install it on Apache server in the VPS:
@@ -440,6 +456,14 @@ Now, we are going to build the backend on a desktop PC and install it on Apache 
         </VirtualHost>
        
         # vim: syntax=apache ts=4 sw=4 sts=4 sr noet
+        ```
+        If you want to enable HTTPS, add the following configuration at the end before ``</VirtualHost>``:
+        ```
+        SSLEngine on
+        SSLCertificateFile /path/to/ssl.cert
+        SSLCertificateKeyFile /path/to/ssl.key
+        SSLCACertificateFile /path/to/ssl.ca
+        SSLProtocol all -SSLv2 -SSLv3 -TLSv1 -TLSv1.1
         ```
      4. Activate backend VirtualHost file:
         ```shell
