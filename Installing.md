@@ -102,6 +102,7 @@ BC_BACKEND_HOST=http://localhost:3001/
 BC_FRONTEND_HOST=http://localhost/
 BC_MINIMUM_AGE=21
 BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
+BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
 ```
 
 Set the following options:
@@ -131,6 +132,22 @@ If you want to enable push notifications in the mobile app, follow these [instru
 ```
 BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 ```
+
+If you want to enable stripe payment gateway, sign up for a [stripe](https://stripe.com/) account, fill the forms and save the publishable key and the secret key from stripe dashboard. Then, set the secret key in the following option in *api/.env*:
+```
+BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
+```
+
+Don't expose stripe secret key on a website or embed it in a mobile application. It must be secret and stored securely in the server-side.
+
+In stripe, all accounts have a total of four API keys by default-two for test mode and two for live mode:
+
+* **Test mode secret key**: Use this key to authenticate requests on your server when in test mode. By default, you can use this key to perform any API request without restriction.
+* **Test mode publishable key**: Use this key for testing purposes in your web or mobile app’s client-side code.
+* **Live mode secret key**: Use this key to authenticate requests on your server when in live mode. By default, you can use this key to perform any API request without restriction.
+* **Live mode publishable key**: Use this key, when you’re ready to launch your app, in your web or mobile app’s client-side code.
+
+Use only your test API keys for testing. This ensures that you don't accidentally modify your live customers or charges.
 
 If you want to enable HTTPS, you have to set the following options:
 ```
@@ -194,6 +211,7 @@ REACT_APP_BC_CAR_IMAGE_WIDTH=300
 REACT_APP_BC_CAR_IMAGE_HEIGHT=200
 REACT_APP_BC_MINIMUM_AGE=21
 REACT_APP_BC_PAGINATION_MODE=classic
+REACT_APP_MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 ```
 
 Set the following options:
@@ -201,36 +219,43 @@ Set the following options:
 REACT_APP_BC_API_HOST=http://localhost:4002
 REACT_APP_BC_CDN_USERS=http://localhost/cdn/bookcars/users
 REACT_APP_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
+REACT_APP_MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 ```
 
 Replace `localhost` with an IP, hostname or FQDN.
+
+If you want to enable stripe payment gateway, set stripe publishable key in `REACT_APP_BC_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe dashboard.
 
 reCAPTCHA is by default disabled. If you want to enable it, you have to set `REACT_APP_BC_RECAPTCHA_ENABLED` to `true` and `REACT_APP_BC_RECAPTCHA_SITE_KEY` to Google reCAPTCHA site key.
 
 8. If you want to use the mobile app, create `mobile/.env` file with the following content:
 ```
-BC_API_HOST=https://bookcars.com:4002
+BC_API_HOST=https://bookcars.ma:4002
 BC_DEFAULT_LANGUAGE=en
 BC_PAGE_SIZE=20
 BC_CARS_PAGE_SIZE=8
 BC_BOOKINGS_PAGE_SIZE=8
-BC_CDN_USERS=https://bookcars.com/cdn/bookcars/users
-BC_CDN_CARS=https://bookcars.com/cdn/bookcars/cars
+BC_CDN_USERS=https://bookcars.ma/cdn/bookcars/users
+BC_CDN_CARS=https://bookcars.ma/cdn/bookcars/cars
 BC_COMAPNY_IMAGE_WIDTH=60
 BC_COMAPNY_IMAGE_HEIGHT=30
 BC_CAR_IMAGE_WIDTH=300
 BC_CAR_IMAGE_HEIGHT=200
 BC_MINIMUM_AGE=21
+BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 ```
 
 Set the following options:
 ```
-BC_API_HOST=https://bookcars.com:4002
-BC_CDN_USERS=https://bookcars.com/cdn/bookcars/users
-BC_CDN_CARS=https://bookcars.com/cdn/bookcars/cars
+BC_API_HOST=https://bookcars.ma:4002
+BC_CDN_USERS=https://bookcars.ma/cdn/bookcars/users
+BC_CDN_CARS=https://bookcars.ma/cdn/bookcars/cars
+BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 ```
 
 Replace `https://bookcars.com` with an IP, hostname or FQDN.
+
+If you want to enable stripe payment gateway, set stripe publishable key in `BC_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe dashboard.
 
 9. Configure NGINX:
 ```
