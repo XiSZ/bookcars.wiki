@@ -33,28 +33,32 @@ BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 
 * Create `mobile/.env` file with the following content:
 ```
-BC_API_HOST=https://bookcars.com:4002
+BC_API_HOST=https://bookcars.ma:4002
 BC_DEFAULT_LANGUAGE=en
 BC_PAGE_SIZE=20
 BC_CARS_PAGE_SIZE=8
 BC_BOOKINGS_PAGE_SIZE=8
-BC_CDN_USERS=https://bookcars.com/cdn/bookcars/users
-BC_CDN_CARS=https://bookcars.com/cdn/bookcars/cars
+BC_CDN_USERS=https://bookcars.ma/cdn/bookcars/users
+BC_CDN_CARS=https://bookcars.ma/cdn/bookcars/cars
 BC_COMPANY_IMAGE_WIDTH=60
 BC_COMPANY_IMAGE_HEIGHT=30
 BC_CAR_IMAGE_WIDTH=300
 BC_CAR_IMAGE_HEIGHT=200
 BC_MINIMUM_AGE=21
+BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 ```
 
 Set the following options:
 ```
-BC_API_HOST=https://bookcars.com:4002
-BC_CDN_USERS=https://bookcars.com/cdn/bookcars/users
-BC_CDN_CARS=https://bookcars.com/cdn/bookcars/cars
+BC_API_HOST=https://bookcars.ma:4002
+BC_CDN_USERS=https://bookcars.ma/cdn/bookcars/users
+BC_CDN_CARS=https://bookcars.ma/cdn/bookcars/cars
+BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 ```
 
-Replace `https://bookcars.com` with an IP, hostname or FQDN.
+Replace `https://bookcars.ma` with an IP, hostname or FQDN.
+
+If you want to enable stripe payment gateway, set stripe publishable key in `BC_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe dashboard.
 
 # Production Build
 
