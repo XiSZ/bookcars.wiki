@@ -67,6 +67,7 @@ BC_BACKEND_HOST=http://localhost:3001/
 BC_FRONTEND_HOST=http://localhost:3002/
 BC_MINIMUM_AGE=21
 BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
+BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
 ```
 
 On Windows, install IIS and update the following settings with these values:
@@ -89,9 +90,12 @@ BC_SMTP_PORT=587
 BC_SMTP_USER=USER
 BC_SMTP_PASS=PASSWORD
 BC_SMTP_FROM=admin@bookcars.com
+BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
 ```
 
 Replace `PASSWORD` in `BC_DB_URI` with MongoDB password and `JWT_SECRET` with a secret token. Finally, set the SMTP options. SMTP options are necessary for sign up. You can use mailjet, brevo, sendgrid or any other transactional email provider.
+
+Replace `STRIPE_SECRET_KEY` with your Stripe secret key in test mode. You can find it in Stripe Developers Dashboard.
 
 `COOKIE_SECRET` and `JWT_SECRET` should at least be 32 characters long, but the longer the better. You can use an online password generator and set the password length to 32 or longer.
 
