@@ -41,12 +41,12 @@ git clone https://github.com/aelassas/bookcars.git
 NODE_ENV=development
 BC_PORT=4002
 BC_HTTPS=false
-BC_PRIVATE_KEY=/etc/ssl/bookcars.com.key
-BC_CERTIFICATE=/etc/ssl/bookcars.com.crt
+BC_PRIVATE_KEY=/etc/ssl/bookcars.ma.key
+BC_CERTIFICATE=/etc/ssl/bookcars.ma.crt
 BC_DB_URI=mongodb://admin:PASSWORD@127.0.0.1:27017/bookcars?authSource=admin&appName=bookcars
 BC_DB_SSL=false
-BC_DB_SSL_CERT=/etc/ssl/bookcars.com.crt
-BC_DB_SSL_CA=/etc/ssl/bookcars.com.ca.pem
+BC_DB_SSL_CERT=/etc/ssl/bookcars.ma.crt
+BC_DB_SSL_CA=/etc/ssl/bookcars.ma.ca.pem
 BC_DB_DEBUG=false
 BC_COOKIE_SECRET=COOKIE_SECRET
 BC_AUTH_COOKIE_DOMAIN=localhost
@@ -57,7 +57,7 @@ BC_SMTP_HOST=smtp.sendgrid.net
 BC_SMTP_PORT=587
 BC_SMTP_USER=apikey
 BC_SMTP_PASS=PASSWORD
-BC_SMTP_FROM=admin@bookcars.com
+BC_SMTP_FROM=admin@bookcars.ma
 BC_CDN_USERS=/var/www/cdn/bookcars/users
 BC_CDN_TEMP_USERS=/var/www/cdn/bookcars/temp/users
 BC_CDN_CARS=/var/www/cdn/bookcars/cars
@@ -67,6 +67,7 @@ BC_BACKEND_HOST=http://localhost:3001/
 BC_FRONTEND_HOST=http://localhost:3002/
 BC_MINIMUM_AGE=21
 BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
+BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
 ```
 
 On Windows, install IIS and update the following settings with these values:
@@ -88,7 +89,7 @@ BC_SMTP_HOST=smtp.sendgrid.net
 BC_SMTP_PORT=587
 BC_SMTP_USER=apikey
 BC_SMTP_PASS=PASSWORD
-BC_SMTP_FROM=admin@bookcars.com
+BC_SMTP_FROM=admin@bookcars.ma
 ```
 
 If you want to use MongoDB Atlas, put you MongoDB Atlas URI in `BC_DB_URI` otherwise replace `PASSWORD` in `BC_DB_URI` with your MongoDB password. Replace `JWT_SECRET` with a secret token. Finally, set the SMTP options. SMTP options are necessary for sign up. You can use [sendgrid](https://sendgrid.com/) or any other transactional email provider. 
@@ -101,6 +102,15 @@ If you want to enable push notifications in the mobile app, follow these [instru
 ```
 BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 ```
+
+If you want to enable stripe payment gateway, sign up for a [stripe](https://stripe.com/) account, fill the forms and save the publishable key and the secret key from stripe dashboard. Then, set the secret key in the following option in *api/.env*:
+```
+BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
+```
+
+Don't expose stripe secret key on a website or embed it in a mobile application. It must be secret and stored securely in the server-side. Use stripe in test mode.
+
+Use only your test API keys for testing. This ensures that you don&#39;t accidentally modify your live customers or charges.
 
 Run the api:
 ```
@@ -160,7 +170,10 @@ REACT_APP_BC_CAR_IMAGE_WIDTH=300
 REACT_APP_BC_CAR_IMAGE_HEIGHT=200
 REACT_APP_BC_MINIMUM_AGE=21
 REACT_APP_BC_PAGINATION_MODE=classic
+REACT_APP_BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 ```
+
+If you want to enable stripe payment gateway, set stripe publishable key in `REACT_APP_BC_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe dashboard.
 
 reCAPTCHA is by default disabled. If you want to enable it, you have to set `REACT_APP_BC_RECAPTCHA_ENABLED` to `true` and `REACT_APP_BC_RECAPTCHA_SITE_KEY` to Google reCAPTCHA site key.
 
@@ -173,28 +186,31 @@ npm start
 
 5. If you want to run the mobile app, create `mobile/.env` file with the following content:
 ```
-BC_API_HOST=https://bookcars.com:4002
+BC_API_HOST=https://bookcars.ma:4002
 BC_DEFAULT_LANGUAGE=en
 BC_PAGE_SIZE=20
 BC_CARS_PAGE_SIZE=8
 BC_BOOKINGS_PAGE_SIZE=8
-BC_CDN_USERS=https://bookcars.com/cdn/bookcars/users
-BC_CDN_CARS=https://bookcars.com/cdn/bookcars/cars
+BC_CDN_USERS=https://bookcars.ma/cdn/bookcars/users
+BC_CDN_CARS=https://bookcars.ma/cdn/bookcars/cars
 BC_SUPPLIER_IMAGE_WIDTH=60
 BC_SUPPLIER_IMAGE_HEIGHT=30
 BC_CAR_IMAGE_WIDTH=300
 BC_CAR_IMAGE_HEIGHT=200
 BC_MINIMUM_AGE=21
+BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 ```
 
 Set the following options:
 ```
-BC_API_HOST=https://bookcars.com:4002
-BC_CDN_USERS=https://bookcars.com/cdn/bookcars/users
-BC_CDN_CARS=https://bookcars.com/cdn/bookcars/cars
+BC_API_HOST=https://bookcars.ma:4002
+BC_CDN_USERS=https://bookcars.ma/cdn/bookcars/users
+BC_CDN_CARS=https://bookcars.ma/cdn/bookcars/cars
 ```
 
-You need to replace `https://bookcars.com` with an IP or hostname.
+You need to replace `https://bookcars.ma` with an IP or hostname.
+
+If you want to enable stripe payment gateway, set stripe publishable key in `BC_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe dashboard. Use stripe in test mode.
 
 6. Configure http://localhost/cdn
 
