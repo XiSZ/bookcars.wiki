@@ -132,7 +132,15 @@ We will to use Apache as a web server and MongoDB Atlas free tier as database se
     create the API Key and verify the smtp relay, copy the API key in `BC_SMTP_PASS` in *./api/.env*. Sendgrid's free plan allows to send up to 100 
     emails/day. If you need to send more than 100 emails/day, switch to a paid plan or choose another transactional email provider.
 
-    Replace `localhost` with the VPS IP or FQDN.
+    The following settings are very important and if they are not set properly, authentication won't work:
+    ```
+    BC_AUTH_COOKIE_DOMAIN=localhost
+    BC_BACKEND_HOST=http://localhost:3001/
+    BC_FRONTEND_HOST=http://localhost/
+    ```
+
+   Replace `localhost` with an IP or FQDN. That is if you access the backend from http://<FQDN>:3001/. `BC_BACKEND_HOST` should be http://<FQDN>:3001/. 
+The same goes for `BC_FRONTEND_HOST`. And `BC_AUTH_COOKIE_DOMAIN` should be FQDN.
 
     If you want to enable push notifications in the mobile app, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Build-Mobile-App#configuration) and set the following option:
     ```
