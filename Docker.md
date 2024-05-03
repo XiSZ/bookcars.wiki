@@ -116,7 +116,16 @@ REACT_APP_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
 REACT_APP_BC_CDN_TEMP_CARS=http://localhost/cdn/bookcars/temp/cars
 ```
 
-Leave `localhost` if you want to test locally or Replace it with an IP, hostname or FQDN.
+The following settings are very important and if they are not set properly, authentication won't work:
+```
+BC_AUTH_COOKIE_DOMAIN=localhost
+BC_BACKEND_HOST=http://localhost:3001/
+BC_FRONTEND_HOST=http://localhost/
+```
+
+Replace `localhost` with an IP or FQDN. That is if you access the backend from http://<FQDN>:3001/. `BC_BACKEND_HOST` should be http://<FQDN>:3001/. The same goes for `BC_FRONTEND_HOST`. And `BC_AUTH_COOKIE_DOMAIN` should be FQDN.
+
+Leave `localhost` if you want to test locally.
 
 If you want to change pagination mode, change `REACT_APP_BC_PAGINATION_MODE` option. You can choose between `classic` or `infinite_scroll`. This option defaults to `classic`. If you choose `classic`, you will get a classic pagination with next and previous buttons on desktop and infinite scroll on mobile. If you choose `infinite_scroll`, you will get infinite scroll on desktop and mobile.
 
