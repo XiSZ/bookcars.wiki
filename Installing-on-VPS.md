@@ -139,7 +139,7 @@ We will to use Apache as a web server and MongoDB Atlas free tier as database se
     BC_FRONTEND_HOST=http://localhost/
     ```
 
-   Replace `localhost` with an IP or FQDN. That is if you access the backend from http://<FQDN>:3001/. `BC_BACKEND_HOST` should be http://<FQDN>:3001/. 
+   Replace `localhost` with an IP or FQDN. That is if you access the backend from http://\<FQDN\>:3001/. `BC_BACKEND_HOST` should be http://\<FQDN\>:3001/. 
 The same goes for `BC_FRONTEND_HOST`. And `BC_AUTH_COOKIE_DOMAIN` should be FQDN.
 
     If you want to enable push notifications in the mobile app, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Build-Mobile-App#configuration) and set the following option:
