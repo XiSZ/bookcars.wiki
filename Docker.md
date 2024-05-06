@@ -157,6 +157,7 @@ REACT_APP_BC_CAR_IMAGE_HEIGHT=200
 REACT_APP_BC_MINIMUM_AGE=21
 REACT_APP_BC_PAGINATION_MODE=classic
 REACT_APP_BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
+REACT_APP_BC_STRIPE_CURRENCY_CODE=USD
 ```
 
 Set the following options:
@@ -165,11 +166,14 @@ REACT_APP_BC_API_HOST=http://localhost:4002
 REACT_APP_BC_CDN_USERS=http://localhost/cdn/bookcars/users
 REACT_APP_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
 REACT_APP_BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
+REACT_APP_BC_STRIPE_CURRENCY_CODE=USD
 ```
 
 Leave `localhost` if you want to test locally or Replace it with an IP, hostname or FQDN.
 
 If you want to enable stripe payment gateway, set stripe publishable key in `REACT_APP_BC_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe dashboard.
+
+`REACT_APP_BC_STRIPE_CURRENCY_CODE` is the three-letter ISO 4217 alphabetic currency code, e.g. "USD" or "EUR". Required for Stripe payments. Must be a supported currency: https://docs.stripe.com/currencies
 
 If you want to change pagination mode, change `REACT_APP_BC_PAGINATION_MODE` option.
 
