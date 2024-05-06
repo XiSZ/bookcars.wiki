@@ -250,6 +250,9 @@ BC_CAR_IMAGE_WIDTH=300
 BC_CAR_IMAGE_HEIGHT=200
 BC_MINIMUM_AGE=21
 BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
+BC_STRIPE_MERCHANT_IDENTIFIER=MERCHANT_IDENTIFIER
+BC_STRIPE_COUNTRY_CODE=US
+BC_STRIPE_CURRENCY_CODE=USD
 ```
 
 Set the following options:
@@ -258,11 +261,20 @@ BC_API_HOST=https://bookcars.ma:4002
 BC_CDN_USERS=https://bookcars.ma/cdn/bookcars/users
 BC_CDN_CARS=https://bookcars.ma/cdn/bookcars/cars
 BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
+BC_STRIPE_MERCHANT_IDENTIFIER=MERCHANT_IDENTIFIER
+BC_STRIPE_COUNTRY_CODE=US
+BC_STRIPE_CURRENCY_CODE=USD
 ```
 
 Replace `https://bookcars.com` with an IP, hostname or FQDN.
 
 If you want to enable stripe payment gateway, set stripe publishable key in `BC_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe dashboard.
+
+`BC_STRIPE_MERCHANT_IDENTIFIER` is the merchant identifier you registered with Apple for use with Apple Pay.
+
+`BC_STRIPE_COUNTRY_CODE` is the two-letter ISO 3166 code of the country of your business, e.g. "US". Required for Stripe payments.
+
+`BC_STRIPE_CURRENCY_CODE` is the three-letter ISO 4217 alphabetic currency code, e.g. "USD" or "EUR". Required for Stripe payments. Must be a supported currency: https://docs.stripe.com/currencies
 
 9. Configure NGINX:
 ```
