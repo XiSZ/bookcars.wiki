@@ -103,6 +103,7 @@ We will to use Apache as a web server and MongoDB Atlas free tier as database se
     BC_MINIMUM_AGE=21
     BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
     BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
+    BC_ADMIN_EMAIL=admin@bookcars.ma
     ```
 
     Set the following options:
