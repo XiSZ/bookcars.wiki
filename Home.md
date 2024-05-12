@@ -4,7 +4,7 @@
 
 BookCars is an open-source and cross-platform car rental platform and aggregator, supplier-oriented, with a backend for managing car fleets and bookings, as well as a frontend and a mobile app for renting cars.
 
-BookCars is designed to work with multiple suppliers. Each supplier can manage his car fleet and bookings from the backend. BookCars can also work with only one supplier as well.
+BookCars is designed to work with multiple suppliers. Each supplier can manage his car fleet and bookings from the backend. BookCars can also work with only one supplier and can be used as a car rental aggregator as well.
 
 From the backend, admin users can create and manage suppliers, cars, locations, users and bookings.
 
