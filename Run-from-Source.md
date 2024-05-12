@@ -68,6 +68,7 @@ BC_FRONTEND_HOST=http://localhost:3002/
 BC_MINIMUM_AGE=21
 BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
+BC_ADMIN_EMAIL=admin@bookcars.ma
 ```
 
 On Windows, install IIS and update the following settings with these values:
