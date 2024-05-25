@@ -2,14 +2,41 @@ To change the currency, follow these instructions:
 
 ### Frontend
 
-Open `frontend/src/lang/common.ts` and change `en.CURRENCY` and `fr.CURRENCY`.
+Open `frontend/.env` and change `REACT_APP_BC_CURRENCY` and `REACT_APP_BC_STRIPE_CURRENCY_CODE` settings.
+
+By default, it is set to:
+```
+REACT_APP_BC_CURRENCY=$
+REACT_APP_BC_STRIPE_CURRENCY_CODE=USD
+```
+
+For example, if you want to change to euro:
+```
+REACT_APP_BC_CURRENCY=€
+REACT_APP_BC_STRIPE_CURRENCY_CODE=EUR
+```
 
 ### Backend
 
-Open `backend/src/lang/common.ts` and change `en.CURRENCY` and `fr.CURRENCY`.
+Open `backend/.env` and change `REACT_APP_BC_CURRENCY` setting.
+
+By default, it is set to:
+```
+REACT_APP_BC_CURRENCY=$
+```
 
 ### Mobile App
 
-Open  `mobile/lang/en.ts` and change `en.CURRENCY`.
+Open `mobile/.env` and change `BC_CURRENCY` and `BC_STRIPE_CURRENCY_CODE` settings.
 
-Open  `mobile/lang/fr.ts` and change `fr.CURRENCY`.
+By default, it is set to:
+```
+BC_CURRENCY=$
+BC_STRIPE_CURRENCY_CODE=USD
+```
+
+For example, if you want to change to euro:
+```
+BC_CURRENCY=€
+BC_STRIPE_CURRENCY_CODE=EUR
+```
