@@ -45,4 +45,4 @@ BC_CURRENCY=€
 BC_STRIPE_CURRENCY_CODE=EUR
 ```
 
-On production, you need to rebuild the mobile app to take apply changes.
+On production, you need to rebuild the mobile app to apply changes.
