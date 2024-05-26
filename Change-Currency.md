@@ -16,7 +16,7 @@ VITE_BC_CURRENCY=€
 VITE_BC_STRIPE_CURRENCY_CODE=EUR
 ```
 
-On production, you need to rebuild the frontend to take apply changes.
+On production, you need to rebuild the frontend to apply changes.
 
 ### Backend
 
@@ -27,7 +27,7 @@ By default, it is set to:
 VITE_BC_CURRENCY=$
 ```
 
-On production, you need to rebuild the backend to take apply changes.
+On production, you need to rebuild the backend to apply changes.
 
 ### Mobile App
 
