@@ -238,43 +238,43 @@ Now, we are going to build the frontend on a desktop PC and install it on Apache
   3. Open the source code with [Visual Studio Code](https://code.visualstudio.com/).
   4. Create `frontend/.env` file with the following content:
      ```
-     REACT_APP_NODE_ENV=production
-     REACT_APP_BC_API_HOST=http://localhost:4002
-     REACT_APP_BC_RECAPTCHA_ENABLED=false
-     REACT_APP_BC_RECAPTCHA_SITE_KEY=GOOGLE_RECAPTCHA_SITE_KEY
-     REACT_APP_BC_DEFAULT_LANGUAGE=en
-     REACT_APP_BC_PAGE_SIZE=30
-     REACT_APP_BC_CARS_PAGE_SIZE=15
-     REACT_APP_BC_BOOKINGS_PAGE_SIZE=20
-     REACT_APP_BC_BOOKINGS_MOBILE_PAGE_SIZE=10
-     REACT_APP_BC_CDN_USERS=http://localhost/cdn/bookcars/users
-     REACT_APP_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
-     REACT_APP_BC_SUPPLIER_IMAGE_WIDTH=60
-     REACT_APP_BC_SUPPLIER_IMAGE_HEIGHT=30
-     REACT_APP_BC_CAR_IMAGE_WIDTH=300
-     REACT_APP_BC_CAR_IMAGE_HEIGHT=200
-     REACT_APP_BC_MINIMUM_AGE=21
-     REACT_APP_BC_PAGINATION_MODE=classic
-     REACT_APP_BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
-     REACT_APP_BC_STRIPE_CURRENCY_CODE=USD
+     VITE_NODE_ENV=production
+     VITE_BC_API_HOST=http://localhost:4002
+     VITE_BC_RECAPTCHA_ENABLED=false
+     VITE_BC_RECAPTCHA_SITE_KEY=GOOGLE_RECAPTCHA_SITE_KEY
+     VITE_BC_DEFAULT_LANGUAGE=en
+     VITE_BC_PAGE_SIZE=30
+     VITE_BC_CARS_PAGE_SIZE=15
+     VITE_BC_BOOKINGS_PAGE_SIZE=20
+     VITE_BC_BOOKINGS_MOBILE_PAGE_SIZE=10
+     VITE_BC_CDN_USERS=http://localhost/cdn/bookcars/users
+     VITE_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
+     VITE_BC_SUPPLIER_IMAGE_WIDTH=60
+     VITE_BC_SUPPLIER_IMAGE_HEIGHT=30
+     VITE_BC_CAR_IMAGE_WIDTH=300
+     VITE_BC_CAR_IMAGE_HEIGHT=200
+     VITE_BC_MINIMUM_AGE=21
+     VITE_BC_PAGINATION_MODE=classic
+     VITE_BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
+     VITE_BC_STRIPE_CURRENCY_CODE=USD
      ```
      Set the following options:
      ```
-     REACT_APP_BC_API_HOST=http://localhost:4002
-     REACT_APP_BC_CDN_USERS=http://localhost/cdn/bookcars/users
-     REACT_APP_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
-     REACT_APP_BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
-     REACT_APP_BC_STRIPE_CURRENCY_CODE=USD
+     VITE_BC_API_HOST=http://localhost:4002
+     VITE_BC_CDN_USERS=http://localhost/cdn/bookcars/users
+     VITE_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
+     VITE_BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
+     VITE_BC_STRIPE_CURRENCY_CODE=USD
      ```
 
      Replace `localhost` with the VPS IP or FQDN.
 
-     If you want to enable stripe payment gateway, set stripe publishable key in `REACT_APP_BC_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe 
+     If you want to enable stripe payment gateway, set stripe publishable key in `VITE_BC_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe 
      dashboard.
 
-     `REACT_APP_BC_STRIPE_CURRENCY_CODE` is the three-letter ISO 4217 alphabetic currency code, e.g. "USD" or "EUR". Required for Stripe payments. Must be a supported currency: https://docs.stripe.com/currencies
+     `VITE_BC_STRIPE_CURRENCY_CODE` is the three-letter ISO 4217 alphabetic currency code, e.g. "USD" or "EUR". Required for Stripe payments. Must be a supported currency: https://docs.stripe.com/currencies
 
-     `REACT_APP_BC_PAGINATION_MODE`: You can choose between `classic` or `infinite_scroll`. This option defaults to `classic`. If you choose `classic`, 
+     `VITE_BC_PAGINATION_MODE`: You can choose between `classic` or `infinite_scroll`. This option defaults to `classic`. If you choose `classic`, 
      you will get a classic pagination with next and previous buttons on desktop and infinite scroll on mobile. If you choose `infinite_scroll`, you will 
      get infinite scroll on desktop and mobile.
   5. Go to `frontend` folder from a terminal and build the frontend with the following command:
@@ -394,36 +394,36 @@ Now, we are going to build the backend on a desktop PC and install it on Apache 
   3. Open the source code with [Visual Studio Code](https://code.visualstudio.com/).
   4. Create `backend/.env` file with the following content:
      ```
-     REACT_APP_NODE_ENV=production
-     REACT_APP_BC_API_HOST=http://localhost:4002
-     REACT_APP_BC_DEFAULT_LANGUAGE=en
-     REACT_APP_BC_PAGE_SIZE=30
-     REACT_APP_BC_CARS_PAGE_SIZE=15
-     REACT_APP_BC_BOOKINGS_PAGE_SIZE=20
-     REACT_APP_BC_BOOKINGS_MOBILE_PAGE_SIZE=10
-     REACT_APP_BC_CDN_USERS=http://localhost/cdn/bookcars/users
-     REACT_APP_BC_CDN_TEMP_USERS=http://localhost/cdn/bookcars/temp/users
-     REACT_APP_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
-     REACT_APP_BC_CDN_TEMP_CARS=http://localhost/cdn/bookcars/temp/cars
-     REACT_APP_BC_SUPPLIER_IMAGE_WIDTH=60
-     REACT_APP_BC_SUPPLIER_IMAGE_HEIGHT=30
-     REACT_APP_BC_CAR_IMAGE_WIDTH=300
-     REACT_APP_BC_CAR_IMAGE_HEIGHT=200
-     REACT_APP_BC_MINIMUM_AGE=21
-     REACT_APP_BC_PAGINATION_MODE=classic
+     VITE_NODE_ENV=production
+     VITE_BC_API_HOST=http://localhost:4002
+     VITE_BC_DEFAULT_LANGUAGE=en
+     VITE_BC_PAGE_SIZE=30
+     VITE_BC_CARS_PAGE_SIZE=15
+     VITE_BC_BOOKINGS_PAGE_SIZE=20
+     VITE_BC_BOOKINGS_MOBILE_PAGE_SIZE=10
+     VITE_BC_CDN_USERS=http://localhost/cdn/bookcars/users
+     VITE_BC_CDN_TEMP_USERS=http://localhost/cdn/bookcars/temp/users
+     VITE_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
+     VITE_BC_CDN_TEMP_CARS=http://localhost/cdn/bookcars/temp/cars
+     VITE_BC_SUPPLIER_IMAGE_WIDTH=60
+     VITE_BC_SUPPLIER_IMAGE_HEIGHT=30
+     VITE_BC_CAR_IMAGE_WIDTH=300
+     VITE_BC_CAR_IMAGE_HEIGHT=200
+     VITE_BC_MINIMUM_AGE=21
+     VITE_BC_PAGINATION_MODE=classic
      ```
      Set the following options:
      ```
-     REACT_APP_BC_API_HOST=http://localhost:4002
-     REACT_APP_BC_CDN_USERS=http://localhost/cdn/bookcars/users
-     REACT_APP_BC_CDN_TEMP_USERS=http://localhost/cdn/bookcars/temp/users
-     REACT_APP_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
-     REACT_APP_BC_CDN_TEMP_CARS=http://localhost/cdn/bookcars/temp/cars
+     VITE_BC_API_HOST=http://localhost:4002
+     VITE_BC_CDN_USERS=http://localhost/cdn/bookcars/users
+     VITE_BC_CDN_TEMP_USERS=http://localhost/cdn/bookcars/temp/users
+     VITE_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
+     VITE_BC_CDN_TEMP_CARS=http://localhost/cdn/bookcars/temp/cars
      ```
 
      Replace `localhost` with the VPS IP or FQDN.
 
-     `REACT_APP_BC_PAGINATION_MODE`: You can choose between `classic` or `infinite_scroll`. This option defaults to `classic`. If you choose `classic`, 
+     `VITE_BC_PAGINATION_MODE`: You can choose between `classic` or `infinite_scroll`. This option defaults to `classic`. If you choose `classic`, 
      you will get a classic pagination with next and previous buttons on desktop and infinite scroll on mobile. If you choose `infinite_scroll`, you will 
      get infinite scroll on desktop and mobile.
   5. Go to `backend` folder from a terminal and build the backend with the following command:
