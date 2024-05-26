@@ -74,7 +74,7 @@ sudo systemctl enable bookcars.service
 
 ```
 NODE_ENV=production
-BC_PORT=4002
+BC_VITE_PORT=4002
 BC_HTTPS=false
 BC_PRIVATE_KEY=/etc/ssl/bookcars.com.key
 BC_CERTIFICATE=/etc/ssl/bookcars.com.crt
@@ -89,7 +89,7 @@ BC_JWT_SECRET=JWT_SECRET
 BC_JWT_EXPIRE_AT=86400
 BC_TOKEN_EXPIRE_AT=86400
 BC_SMTP_HOST=smtp.sendgrid.net
-BC_SMTP_PORT=587
+BC_SMTP_VITE_PORT=587
 BC_SMTP_USER=apikey
 BC_SMTP_PASS=PASSWORD
 BC_SMTP_FROM=admin@bookcars.com
@@ -113,7 +113,7 @@ BC_COOKIE_SECRET=COOKIE_SECRET
 BC_AUTH_COOKIE_DOMAIN=localhost
 BC_JWT_SECRET=JWT_SECRET
 BC_SMTP_HOST=smtp.sendgrid.net
-BC_SMTP_PORT=587
+BC_SMTP_VITE_PORT=587
 BC_SMTP_USER=apikey
 BC_SMTP_PASS=PASSWORD
 BC_SMTP_FROM=admin@bookcars.com
@@ -166,79 +166,79 @@ BC_CERTIFICATE=/etc/ssl/bookcars.com.crt
 
 6. Create `/opt/bookcars/backend/.env` file with the following content:
 ```
-PORT=3001
-REACT_APP_NODE_ENV=production
-REACT_APP_BC_API_HOST=http://localhost:4002
-REACT_APP_BC_DEFAULT_LANGUAGE=en
-REACT_APP_BC_PAGE_SIZE=30
-REACT_APP_BC_CARS_PAGE_SIZE=15
-REACT_APP_BC_BOOKINGS_PAGE_SIZE=20
-REACT_APP_BC_BOOKINGS_MOBILE_PAGE_SIZE=10
-REACT_APP_BC_CDN_USERS=http://localhost/cdn/bookcars/users
-REACT_APP_BC_CDN_TEMP_USERS=http://localhost/cdn/bookcars/temp/users
-REACT_APP_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
-REACT_APP_BC_CDN_TEMP_CARS=http://localhost/cdn/bookcars/temp/cars
-REACT_APP_BC_SUPPLIER_IMAGE_WIDTH=60
-REACT_APP_BC_SUPPLIER_IMAGE_HEIGHT=30
-REACT_APP_BC_CAR_IMAGE_WIDTH=300
-REACT_APP_BC_CAR_IMAGE_HEIGHT=200
-REACT_APP_BC_MINIMUM_AGE=21
-REACT_APP_BC_PAGINATION_MODE=classic
+VITE_PORT=3001
+VITE_NODE_ENV=production
+VITE_BC_API_HOST=http://localhost:4002
+VITE_BC_DEFAULT_LANGUAGE=en
+VITE_BC_PAGE_SIZE=30
+VITE_BC_CARS_PAGE_SIZE=15
+VITE_BC_BOOKINGS_PAGE_SIZE=20
+VITE_BC_BOOKINGS_MOBILE_PAGE_SIZE=10
+VITE_BC_CDN_USERS=http://localhost/cdn/bookcars/users
+VITE_BC_CDN_TEMP_USERS=http://localhost/cdn/bookcars/temp/users
+VITE_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
+VITE_BC_CDN_TEMP_CARS=http://localhost/cdn/bookcars/temp/cars
+VITE_BC_SUPPLIER_IMAGE_WIDTH=60
+VITE_BC_SUPPLIER_IMAGE_HEIGHT=30
+VITE_BC_CAR_IMAGE_WIDTH=300
+VITE_BC_CAR_IMAGE_HEIGHT=200
+VITE_BC_MINIMUM_AGE=21
+VITE_BC_PAGINATION_MODE=classic
 ```
 
 Set the following options:
 ```
-REACT_APP_BC_API_HOST=http://localhost:4002
-REACT_APP_BC_CDN_USERS=http://localhost/cdn/bookcars/users
-REACT_APP_BC_CDN_TEMP_USERS=http://localhost/cdn/bookcars/temp/users
-REACT_APP_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
-REACT_APP_BC_CDN_TEMP_CARS=http://localhost/cdn/bookcars/temp/cars
+VITE_BC_API_HOST=http://localhost:4002
+VITE_BC_CDN_USERS=http://localhost/cdn/bookcars/users
+VITE_BC_CDN_TEMP_USERS=http://localhost/cdn/bookcars/temp/users
+VITE_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
+VITE_BC_CDN_TEMP_CARS=http://localhost/cdn/bookcars/temp/cars
 ```
 
 Replace `localhost` with an IP, hostname or FQDN.
 
-`REACT_APP_BC_PAGINATION_MODE`: You can choose between `classic` or `infinite_scroll`. This option defaults to `classic`. If you choose `classic`, you will get a classic pagination with next and previous buttons on desktop and infinite scroll on mobile. If you choose `infinite_scroll`, you will get infinite scroll on desktop and mobile.
+`VITE_BC_PAGINATION_MODE`: You can choose between `classic` or `infinite_scroll`. This option defaults to `classic`. If you choose `classic`, you will get a classic pagination with next and previous buttons on desktop and infinite scroll on mobile. If you choose `infinite_scroll`, you will get infinite scroll on desktop and mobile.
 
 7. Create `/opt/bookcars/frontend/.env` file with the following content:
 ```
-PORT=3002
-REACT_APP_NODE_ENV=production
-REACT_APP_BC_API_HOST=http://localhost:4002
-REACT_APP_BC_RECAPTCHA_ENABLED=false
-REACT_APP_BC_RECAPTCHA_SITE_KEY=GOOGLE_RECAPTCHA_SITE_KEY
-REACT_APP_BC_DEFAULT_LANGUAGE=en
-REACT_APP_BC_PAGE_SIZE=30
-REACT_APP_BC_CARS_PAGE_SIZE=15
-REACT_APP_BC_BOOKINGS_PAGE_SIZE=20
-REACT_APP_BC_BOOKINGS_MOBILE_PAGE_SIZE=10
-REACT_APP_BC_CDN_USERS=http://localhost/cdn/bookcars/users
-REACT_APP_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
-REACT_APP_BC_SUPPLIER_IMAGE_WIDTH=60
-REACT_APP_BC_SUPPLIER_IMAGE_HEIGHT=30
-REACT_APP_BC_CAR_IMAGE_WIDTH=300
-REACT_APP_BC_CAR_IMAGE_HEIGHT=200
-REACT_APP_BC_MINIMUM_AGE=21
-REACT_APP_BC_PAGINATION_MODE=classic
-REACT_APP_BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
-REACT_APP_BC_STRIPE_CURRENCY_CODE=USD
+VITE_PORT=3002
+VITE_NODE_ENV=production
+VITE_BC_API_HOST=http://localhost:4002
+VITE_BC_RECAPTCHA_ENABLED=false
+VITE_BC_RECAPTCHA_SITE_KEY=GOOGLE_RECAPTCHA_SITE_KEY
+VITE_BC_DEFAULT_LANGUAGE=en
+VITE_BC_PAGE_SIZE=30
+VITE_BC_CARS_PAGE_SIZE=15
+VITE_BC_BOOKINGS_PAGE_SIZE=20
+VITE_BC_BOOKINGS_MOBILE_PAGE_SIZE=10
+VITE_BC_CDN_USERS=http://localhost/cdn/bookcars/users
+VITE_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
+VITE_BC_SUPPLIER_IMAGE_WIDTH=60
+VITE_BC_SUPPLIER_IMAGE_HEIGHT=30
+VITE_BC_CAR_IMAGE_WIDTH=300
+VITE_BC_CAR_IMAGE_HEIGHT=200
+VITE_BC_MINIMUM_AGE=21
+VITE_BC_PAGINATION_MODE=classic
+VITE_BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
+VITE_BC_STRIPE_CURRENCY_CODE=USD
 ```
 
 Set the following options:
 ```
-REACT_APP_BC_API_HOST=http://localhost:4002
-REACT_APP_BC_CDN_USERS=http://localhost/cdn/bookcars/users
-REACT_APP_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
-REACT_APP_BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
-REACT_APP_BC_STRIPE_CURRENCY_CODE=USD
+VITE_BC_API_HOST=http://localhost:4002
+VITE_BC_CDN_USERS=http://localhost/cdn/bookcars/users
+VITE_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
+VITE_BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
+VITE_BC_STRIPE_CURRENCY_CODE=USD
 ```
 
 Replace `localhost` with an IP, hostname or FQDN.
 
-If you want to enable stripe payment gateway, set stripe publishable key in `REACT_APP_BC_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe dashboard.
+If you want to enable stripe payment gateway, set stripe publishable key in `VITE_BC_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe dashboard.
 
-`REACT_APP_BC_STRIPE_CURRENCY_CODE` is the three-letter ISO 4217 alphabetic currency code, e.g. "USD" or "EUR". Required for Stripe payments. Must be a supported currency: https://docs.stripe.com/currencies
+`VITE_BC_STRIPE_CURRENCY_CODE` is the three-letter ISO 4217 alphabetic currency code, e.g. "USD" or "EUR". Required for Stripe payments. Must be a supported currency: https://docs.stripe.com/currencies
 
-reCAPTCHA is by default disabled. If you want to enable it, you have to set `REACT_APP_BC_RECAPTCHA_ENABLED` to `true` and `REACT_APP_BC_RECAPTCHA_SITE_KEY` to Google reCAPTCHA site key.
+reCAPTCHA is by default disabled. If you want to enable it, you have to set `VITE_BC_RECAPTCHA_ENABLED` to `true` and `VITE_BC_RECAPTCHA_SITE_KEY` to Google reCAPTCHA site key.
 
 8. If you want to use the mobile app, create `mobile/.env` file with the following content:
 ```
