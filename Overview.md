@@ -44,7 +44,7 @@ Below is the page where the customer can see and manage his notifications.
 
 ![Frontend](https://bookcars.github.io/content/screenshots/v4.2/frontend-4.2-10.png?raw=true)
 
-Below is the page where the customer can change his password.
+There are other pages but these are the main pages of the frontend.
 
 ### Mobile App
 
