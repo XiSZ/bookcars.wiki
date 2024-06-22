@@ -104,6 +104,7 @@ We will to use Apache as a web server and MongoDB Atlas free tier as database se
     BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
     BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
     BC_ADMIN_EMAIL=admin@bookcars.ma
+    BC_RECAPTCHA_SECRET=RECAPTCHA_SECRET
     ```
 
     Set the following options:
@@ -119,6 +120,8 @@ We will to use Apache as a web server and MongoDB Atlas free tier as database se
     BC_SMTP_FROM=admin@bookcars.ma
     BC_BACKEND_HOST=http://localhost:3001/
     BC_FRONTEND_HOST=http://localhost/
+    BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
+    BC_RECAPTCHA_SECRET=RECAPTCHA_SECRET
     ```
 
     Put you MongoDB Atlas URI in `BC_DB_URI` and don't forget `mongodb.net/bookcars`. Replace `JWT_SECRET` with a secret token of your choice. 
@@ -173,7 +176,10 @@ The same goes for `BC_FRONTEND_HOST`. And `BC_AUTH_COOKIE_DOMAIN` should be FQDN
     BC_PRIVATE_KEY=/etc/ssl/bookcars.ma.key
     BC_CERTIFICATE=/etc/ssl/bookcars.ma.crt
     ```
-
+    If you want to use Google reCAPTCHA on the frontend, you need to set:
+    ```
+    BC_RECAPTCHA_SECRET=RECAPTCHA_SECRET
+    ```
 5. Create `cdn` folder:
     ```shell
     sudo mkdir -p /var/www/cdn/bookcars
@@ -257,6 +263,14 @@ Now, we are going to build the frontend on a desktop PC and install it on Apache
      VITE_BC_PAGINATION_MODE=classic
      VITE_BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
      VITE_BC_STRIPE_CURRENCY_CODE=USD
+     VITE_BC_CURRENCY=$
+     VITE_BC_SET_LANGUAGE_FROM_IP=false
+     VITE_BC_GOOGLE_ANALYTICS_ENABLED=false
+     VITE_BC_GOOGLE_ANALYTICS_ID=G-XXXXXXXXXX
+     VITE_BC_CONTACT_EMAIL=info@bookcars.ma
+     VITE_BC_DEPOSIT_FILTER_VALUE_1=250
+     VITE_BC_DEPOSIT_FILTER_VALUE_2=500
+     VITE_BC_DEPOSIT_FILTER_VALUE_3=750
      ```
      Set the following options:
      ```
@@ -265,6 +279,11 @@ Now, we are going to build the frontend on a desktop PC and install it on Apache
      VITE_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
      VITE_BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
      VITE_BC_STRIPE_CURRENCY_CODE=USD
+     VITE_BC_CURRENCY=$
+     VITE_BC_SET_LANGUAGE_FROM_IP=false
+     VITE_BC_GOOGLE_ANALYTICS_ENABLED=false
+     VITE_BC_GOOGLE_ANALYTICS_ID=G-XXXXXXXXXX
+     VITE_BC_CONTACT_EMAIL=info@bookcars.ma
      ```
 
      Replace `localhost` with the VPS IP or FQDN.
@@ -277,6 +296,17 @@ Now, we are going to build the frontend on a desktop PC and install it on Apache
      `VITE_BC_PAGINATION_MODE`: You can choose between `classic` or `infinite_scroll`. This option defaults to `classic`. If you choose `classic`, 
      you will get a classic pagination with next and previous buttons on desktop and infinite scroll on mobile. If you choose `infinite_scroll`, you will 
      get infinite scroll on desktop and mobile.
+
+     Emails sent from the contact form are sent to:
+     ```
+     VITE_BC_CONTACT_EMAIL=info@bookcars.ma
+     ```
+
+     If you want to enable Google Analytics, set the following options:
+     ```
+     VITE_BC_GOOGLE_ANALYTICS_ENABLED=true
+     VITE_BC_GOOGLE_ANALYTICS_ID=G-XXXXXXXXXX
+     ```
   5. Go to `frontend` folder from a terminal and build the frontend with the following command:
      ```shell
      npm run build
@@ -411,6 +441,10 @@ Now, we are going to build the backend on a desktop PC and install it on Apache 
      VITE_BC_CAR_IMAGE_HEIGHT=200
      VITE_BC_MINIMUM_AGE=21
      VITE_BC_PAGINATION_MODE=classic
+     VITE_BC_CURRENCY=$
+     VITE_BC_DEPOSIT_FILTER_VALUE_1=250
+     VITE_BC_DEPOSIT_FILTER_VALUE_2=500
+     VITE_BC_DEPOSIT_FILTER_VALUE_3=750
      ```
      Set the following options:
      ```
@@ -419,6 +453,7 @@ Now, we are going to build the backend on a desktop PC and install it on Apache 
      VITE_BC_CDN_TEMP_USERS=http://localhost/cdn/bookcars/temp/users
      VITE_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
      VITE_BC_CDN_TEMP_CARS=http://localhost/cdn/bookcars/temp/cars
+     VITE_BC_CURRENCY=$
      ```
 
      Replace `localhost` with the VPS IP or FQDN.
