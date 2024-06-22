@@ -69,6 +69,7 @@ BC_MINIMUM_AGE=21
 BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
 BC_ADMIN_EMAIL=admin@bookcars.ma
+BC_RECAPTCHA_SECRET=RECAPTCHA_SECRET
 ```
 
 On Windows, install IIS and update the following settings with these values:
@@ -113,6 +114,11 @@ Don't expose stripe secret key on a website or embed it in a mobile application.
 
 Use only your test API keys for testing. This ensures that you don&#39;t accidentally modify your live customers or charges.
 
+If you want to use Google reCAPTCHA on the frontend, you need to set:
+```
+BC_RECAPTCHA_SECRET=RECAPTCHA_SECRET
+```
+
 Run the api:
 ```
 cd ./api
@@ -140,6 +146,10 @@ VITE_BC_CAR_IMAGE_WIDTH=300
 VITE_BC_CAR_IMAGE_HEIGHT=200
 VITE_BC_MINIMUM_AGE=21
 VITE_BC_PAGINATION_MODE=classic
+VITE_BC_CURRENCY=$
+VITE_BC_DEPOSIT_FILTER_VALUE_1=250
+VITE_BC_DEPOSIT_FILTER_VALUE_2=500
+VITE_BC_DEPOSIT_FILTER_VALUE_3=750
 ```
 
 `VITE_BC_PAGINATION_MODE`: You can choose between `classic` or `infinite_scroll`. This option defaults to `classic`. If you choose `classic`, you will get a classic pager with next and previous buttons on desktop and infinite scroll on mobile. If you choose `infinite_scroll`, you will get infinite scroll on desktop and mobile.
@@ -173,6 +183,13 @@ VITE_BC_MINIMUM_AGE=21
 VITE_BC_PAGINATION_MODE=classic
 VITE_BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 VITE_BC_STRIPE_CURRENCY_CODE=USD
+VITE_BC_SET_LANGUAGE_FROM_IP=false
+VITE_BC_GOOGLE_ANALYTICS_ENABLED=false
+VITE_BC_GOOGLE_ANALYTICS_ID=G-XXXXXXXXXX
+VITE_BC_CONTACT_EMAIL=info@bookcars.ma
+VITE_BC_DEPOSIT_FILTER_VALUE_1=250
+VITE_BC_DEPOSIT_FILTER_VALUE_2=500
+VITE_BC_DEPOSIT_FILTER_VALUE_3=750
 ```
 
 If you want to enable stripe payment gateway, set stripe publishable key in `VITE_BC_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe dashboard.
