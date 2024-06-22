@@ -6,45 +6,45 @@ From the frontend, the user can search for available cars, choose a car and chec
 
 Below is the main page of the frontend where the user can choose pickup and drop-off points and time, and search for available cars.
 
-![Frontend](https://bookcars.github.io/content/screenshots/frontend-1.png?raw=true)
+![Frontend](https://bookcars.github.io/content/screenshots/v4.2/frontend-4.2-1.png?raw=true)
 
 Below is the search result of the main page where the user can choose a car for rental.
 
-![Frontend](https://bookcars.github.io/content/screenshots/frontend-2.png?raw=true)
+![Frontend](https://bookcars.github.io/content/screenshots/v4.2/frontend-4.2-2.png?raw=true)
 
 Below is the checkout page where the user can set rental options and checkout. If the user is not registered, he can checkout and register at the same time. He will receive a confirmation and activation email to set his password if he is not registered yet.
 
-![Frontend](https://bookcars.github.io/content/screenshots/frontend-3.png?raw=true)
+![Frontend](https://bookcars.github.io/content/screenshots/v4.2/frontend-4.2-3.png?raw=true)
 
 Below is the sign in page. On production, authentication cookies are httpOnly, signed, secure and strict sameSite. These options prevent XSS, CSRF and MITM attacks. Authentication cookies are protected against XST attacks as well via a custom middleware.
 
-![Frontend](https://bookcars.github.io/content/screenshots/frontend-4.png?raw=true)
+![Frontend](https://bookcars.github.io/content/screenshots/v4.2/frontend-4.2-4.png?raw=true)
 
 Below is the sign up page.
 
-![Frontend](https://bookcars.github.io/content/screenshots/frontend-5.png?raw=true)
+![Frontend](https://bookcars.github.io/content/screenshots/v4.2/frontend-4.2-5.png?raw=true)
 
 Below is the page where the user can see and manage his bookings.
 
-![Frontend](https://bookcars.github.io/content/screenshots/frontend-6.png)
+![Frontend](https://bookcars.github.io/content/screenshots/v4.2/frontend-4.2-6.png)
 
 Below is the page where the user can see a booking in detail.
 
-![Frontend](https://bookcars.github.io/content/screenshots/frontend-7.png)
+![Frontend](https://bookcars.github.io/content/screenshots/v4.2/frontend-4.2-7.png)
+
+Below is the contact page.
+
+![Frontend](https://bookcars.github.io/content/screenshots/v4.2/frontend-4.2-8.png?raw=true)
+
+Below is the car rental locations page.
+
+![Frontend](https://bookcars.github.io/content/screenshots/v4.2/frontend-4.2-9.png?raw=true)
 
 Below is the page where the customer can see and manage his notifications.
 
-![Frontend](https://bookcars.github.io/content/screenshots/frontend-8.png?raw=true)
-
-Below is the page where the customer can manage his settings.
-
-![Frontend](https://bookcars.github.io/content/screenshots/frontend-9.png?raw=true)
+![Frontend](https://bookcars.github.io/content/screenshots/v4.2/frontend-4.2-10.png?raw=true)
 
 Below is the page where the customer can change his password.
-
-![Frontend](https://bookcars.github.io/content/screenshots/frontend-10.png?raw=true)
-
-There are other pages but these are the main pages of the frontend.
 
 ### Mobile App
 
