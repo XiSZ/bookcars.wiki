@@ -104,6 +104,7 @@ BC_MINIMUM_AGE=21
 BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
 BC_ADMIN_EMAIL=admin@bookcars.ma
+BC_RECAPTCHA_SECRET=RECAPTCHA_SECRET
 ```
 
 Set the following options:
@@ -119,6 +120,8 @@ BC_SMTP_PASS=PASSWORD
 BC_SMTP_FROM=admin@bookcars.com
 BC_BACKEND_HOST=http://localhost:3001/
 BC_FRONTEND_HOST=http://localhost/
+BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
+BC_RECAPTCHA_SECRET=RECAPTCHA_SECRET
 ```
 
 If you want to use MongoDB Atlas, put you MongoDB Atlas URI in `BC_DB_URI` otherwise replace `PASSWORD` in `BC_DB_URI` with your MongoDB password. Replace `JWT_SECRET` with a secret token. Finally, set the SMTP options. SMTP options are necessary for sign up. You can use [sendgrid](https://sendgrid.com/) or any other transactional email provider. 
@@ -164,6 +167,11 @@ BC_PRIVATE_KEY=/etc/ssl/bookcars.com.key
 BC_CERTIFICATE=/etc/ssl/bookcars.com.crt
 ```
 
+If you want to use Google reCAPTCHA on the frontend, you need to set:
+```
+BC_RECAPTCHA_SECRET=RECAPTCHA_SECRET
+```
+
 6. Create `/opt/bookcars/backend/.env` file with the following content:
 ```
 VITE_PORT=3001
@@ -184,6 +192,10 @@ VITE_BC_CAR_IMAGE_WIDTH=300
 VITE_BC_CAR_IMAGE_HEIGHT=200
 VITE_BC_MINIMUM_AGE=21
 VITE_BC_PAGINATION_MODE=classic
+VITE_BC_CURRENCY=$
+VITE_BC_DEPOSIT_FILTER_VALUE_1=250
+VITE_BC_DEPOSIT_FILTER_VALUE_2=500
+VITE_BC_DEPOSIT_FILTER_VALUE_3=750
 ```
 
 Set the following options:
@@ -221,6 +233,13 @@ VITE_BC_MINIMUM_AGE=21
 VITE_BC_PAGINATION_MODE=classic
 VITE_BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 VITE_BC_STRIPE_CURRENCY_CODE=USD
+VITE_BC_SET_LANGUAGE_FROM_IP=false
+VITE_BC_GOOGLE_ANALYTICS_ENABLED=false
+VITE_BC_GOOGLE_ANALYTICS_ID=G-XXXXXXXXXX
+VITE_BC_CONTACT_EMAIL=info@bookcars.ma
+VITE_BC_DEPOSIT_FILTER_VALUE_1=250
+VITE_BC_DEPOSIT_FILTER_VALUE_2=500
+VITE_BC_DEPOSIT_FILTER_VALUE_3=750
 ```
 
 Set the following options:
@@ -230,6 +249,7 @@ VITE_BC_CDN_USERS=http://localhost/cdn/bookcars/users
 VITE_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
 VITE_BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 VITE_BC_STRIPE_CURRENCY_CODE=USD
+VITE_BC_CONTACT_EMAIL=info@bookcars.ma
 ```
 
 Replace `localhost` with an IP, hostname or FQDN.
@@ -239,6 +259,17 @@ If you want to enable stripe payment gateway, set stripe publishable key in `VIT
 `VITE_BC_STRIPE_CURRENCY_CODE` is the three-letter ISO 4217 alphabetic currency code, e.g. "USD" or "EUR". Required for Stripe payments. Must be a supported currency: https://docs.stripe.com/currencies
 
 reCAPTCHA is by default disabled. If you want to enable it, you have to set `VITE_BC_RECAPTCHA_ENABLED` to `true` and `VITE_BC_RECAPTCHA_SITE_KEY` to Google reCAPTCHA site key.
+
+Emails sent from the contact form are sent to:
+```
+VITE_BC_CONTACT_EMAIL=info@bookcars.ma
+```
+
+If you want to enable Google Analytics, set the following options:
+```
+VITE_BC_GOOGLE_ANALYTICS_ENABLED=true
+VITE_BC_GOOGLE_ANALYTICS_ID=G-XXXXXXXXXX
+```
 
 8. If you want to use the mobile app, create `mobile/.env` file with the following content:
 ```
@@ -258,6 +289,7 @@ BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 BC_STRIPE_MERCHANT_IDENTIFIER=MERCHANT_IDENTIFIER
 BC_STRIPE_COUNTRY_CODE=US
 BC_STRIPE_CURRENCY_CODE=USD
+BC_CURRENCY=$
 ```
 
 Set the following options:
@@ -269,6 +301,7 @@ BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 BC_STRIPE_MERCHANT_IDENTIFIER=MERCHANT_IDENTIFIER
 BC_STRIPE_COUNTRY_CODE=US
 BC_STRIPE_CURRENCY_CODE=USD
+BC_CURRENCY=$
 ```
 
 Replace `https://bookcars.com` with an IP, hostname or FQDN.
