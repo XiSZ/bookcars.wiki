@@ -57,7 +57,7 @@ To restore BookCars demo database in Docker containers, proceed as follow:
 3. Add MongoDB Command Line Database Tools folder to <code>Path</code> environment variable in your local machine.
 4. Download <a href="https://github.com/aelassas/bookcars/releases/latest">bookcars-db.zip</a> down to your local machine and unzip it.
 5. Run the compose:<pre lang="Shell">docker compose up</pre>
-6. Go to <i>bookcars-db</i> folder and restore the demo database with the following command: <pre lang="Shell">mongorestore --verbose --drop --gzip --uri=mongodb://admin:$PASSWORD@127.0.0.1:27017/bookcars?authSource=admin&appName=bookcars --nsInclude="bookcars.*" --nsFrom="bookcars.*" --nsTo="bookcars.*" --archive=bookcars.gz</pre>
+6. Go to <i>bookcars-db</i> folder and restore the demo database with the following command: <pre lang="Shell">mongorestore --verbose --drop --gzip --uri="mongodb://admin:$PASSWORD@127.0.0.1:27017/bookcars?authSource=admin&appName=bookcars" --nsInclude="bookcars.*" --nsFrom="bookcars.*" --nsTo="bookcars.*" --archive=bookcars.gz</pre>
 Replace <code>$PASSWORD</code> with your MongoDB password set in your docker-compose.yml
 7. Get API Docker container name with the following command:<pre lang="Shell">docker container ls</pre>
 The name should be something like this: <code>src-api-1</code>
