@@ -6,7 +6,7 @@ From the frontend, the user can search for available cars, choose a car and chec
 
 Below is the main page of the frontend where the user can choose pickup and drop-off points and time, and search for available cars.
 
-![Frontend](https://bookcars.github.io/content/screenshots/v4.2/frontend-4.2-1.png?raw=true)
+![Frontend](https://bookcars.github.io/content/screenshots/v4.3/frontend-4.3-1.png?raw=true)
 
 Below is the search result of the main page where the user can choose a car for rental.
 
