@@ -362,6 +362,8 @@ VITE_BC_CDN_USERS=http://localhost/cdn/bookcars/users
 VITE_BC_CDN_TEMP_USERS=http://localhost/cdn/bookcars/temp/users
 VITE_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
 VITE_BC_CDN_TEMP_CARS=http://localhost/cdn/bookcars/temp/cars
+VITE_BC_CDN_LOCATIONS=http://localhost/cdn/bookcars/locations
+VITE_BC_CDN_TEMP_LOCATIONS=http://localhost/cdn/bookcars/temp/locations
 ```
 
 Replace `http://localhost` with `https://<fqdn>`.
@@ -395,6 +397,7 @@ For the frontend, update the following options in `./frontend/.env.docker`:
 VITE_BC_API_HOST=http://localhost:4002
 VITE_BC_CDN_USERS=http://localhost/cdn/bookcars/users
 VITE_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
+VITE_BC_CDN_LOCATIONS=http://localhost/cdn/bookcars/locations
 ```
 
 Replace `http://localhost` with `https://<fqdn>`.
