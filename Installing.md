@@ -209,6 +209,8 @@ VITE_BC_CDN_USERS=http://localhost/cdn/bookcars/users
 VITE_BC_CDN_TEMP_USERS=http://localhost/cdn/bookcars/temp/users
 VITE_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
 VITE_BC_CDN_TEMP_CARS=http://localhost/cdn/bookcars/temp/cars
+VITE_BC_CDN_LOCATIONS=http://localhost/cdn/bookcars/locations
+VITE_BC_CDN_TEMP_LOCATIONS=http://localhost/cdn/bookcars/temp/locations
 ```
 
 Replace `localhost` with an IP, hostname or FQDN.
@@ -252,6 +254,7 @@ Set the following options:
 VITE_BC_API_HOST=http://localhost:4002
 VITE_BC_CDN_USERS=http://localhost/cdn/bookcars/users
 VITE_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
+VITE_BC_CDN_LOCATIONS=http://localhost/cdn/bookcars/locations
 VITE_BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 VITE_BC_STRIPE_CURRENCY_CODE=USD
 VITE_BC_CONTACT_EMAIL=info@bookcars.ma
