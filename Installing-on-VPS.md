@@ -97,6 +97,8 @@ We will to use Apache as a web server and MongoDB Atlas free tier as database se
     BC_CDN_TEMP_USERS=/var/www/cdn/bookcars/temp/users
     BC_CDN_CARS=/var/www/cdn/bookcars/cars
     BC_CDN_TEMP_CARS=/var/www/cdn/bookcars/temp/cars
+    BC_CDN_LOCATIONS=/var/www/cdn/bookcars/locations
+    BC_CDN_TEMP_LOCATIONS=/var/www/cdn/bookcars/temp/locations
     BC_DEFAULT_LANGUAGE=en
     BC_BACKEND_HOST=http://localhost:3001/
     BC_FRONTEND_HOST=http://localhost/
@@ -255,6 +257,7 @@ Now, we are going to build the frontend on a desktop PC and install it on Apache
      VITE_BC_BOOKINGS_MOBILE_PAGE_SIZE=10
      VITE_BC_CDN_USERS=http://localhost/cdn/bookcars/users
      VITE_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
+     VITE_BC_CDN_LOCATIONS=http://localhost/cdn/bookcars/locations
      VITE_BC_SUPPLIER_IMAGE_WIDTH=60
      VITE_BC_SUPPLIER_IMAGE_HEIGHT=30
      VITE_BC_CAR_IMAGE_WIDTH=300
@@ -277,6 +280,7 @@ Now, we are going to build the frontend on a desktop PC and install it on Apache
      VITE_BC_API_HOST=http://localhost:4002
      VITE_BC_CDN_USERS=http://localhost/cdn/bookcars/users
      VITE_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
+     VITE_BC_CDN_LOCATIONS=http://localhost/cdn/bookcars/locations
      VITE_BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
      VITE_BC_STRIPE_CURRENCY_CODE=USD
      VITE_BC_CURRENCY=$
@@ -435,6 +439,8 @@ Now, we are going to build the backend on a desktop PC and install it on Apache 
      VITE_BC_CDN_TEMP_USERS=http://localhost/cdn/bookcars/temp/users
      VITE_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
      VITE_BC_CDN_TEMP_CARS=http://localhost/cdn/bookcars/temp/cars
+     VITE_BC_CDN_LOCATIONS=http://localhost/cdn/bookcars/locations
+     VITE_BC_CDN_TEMP_LOCATIONS=http://localhost/cdn/bookcars/temp/locations
      VITE_BC_SUPPLIER_IMAGE_WIDTH=60
      VITE_BC_SUPPLIER_IMAGE_HEIGHT=30
      VITE_BC_CAR_IMAGE_WIDTH=300
@@ -453,6 +459,8 @@ Now, we are going to build the backend on a desktop PC and install it on Apache 
      VITE_BC_CDN_TEMP_USERS=http://localhost/cdn/bookcars/temp/users
      VITE_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
      VITE_BC_CDN_TEMP_CARS=http://localhost/cdn/bookcars/temp/cars
+     VITE_BC_CDN_LOCATIONS=http://localhost/cdn/bookcars/locations
+     VITE_BC_CDN_TEMP_LOCATIONS=http://localhost/cdn/bookcars/temp/locations
      VITE_BC_CURRENCY=$
      ```
 
