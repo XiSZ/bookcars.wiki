@@ -80,6 +80,8 @@ BC_CDN_USERS=C:\inetpub\wwwroot\cdn\bookcars\users
 BC_CDN_TEMP_USERS=C:\inetpub\wwwroot\cdn\bookcars\temp\users
 BC_CDN_CARS=C:\inetpub\wwwroot\cdn\bookcars\cars
 BC_CDN_TEMP_CARS=C:\inetpub\wwwroot\cdn\bookcars\temp\cars
+BC_CDN_LOCATIONS=C:\inetpub\wwwroot\cdn\bookcars\locations
+BC_CDN_TEMP_LOCATIONS=C:\inetpub\wwwroot\cdn\bookcars\temp\locations
 ```
 
 Add full access permissions to the user who is running BookCars API on `C:\inetpub\wwwroot\cdn\bookcars`.
