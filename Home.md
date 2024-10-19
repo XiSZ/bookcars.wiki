@@ -27,7 +27,7 @@ A key design decision was made to use TypeScript instead of JavaScript due to it
 * Customer management
 * Multiple payment methods (Credit Card, PayPal, Google Pay, Apple Pay, Link, Pay Later)
 * Operational Stripe Payment Gateway
-* Multiple language support (English, French)
+* Multiple language support (English, French, Spanish)
 * Multiple pagination options (Classic pagination with next and previous buttons, infinite scroll)
 * Responsive backend and frontend
 * Native Mobile app for Android and iOS with single codebase
