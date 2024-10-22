@@ -247,6 +247,10 @@ VITE_BC_CONTACT_EMAIL=info@bookcars.ma
 VITE_BC_DEPOSIT_FILTER_VALUE_1=250
 VITE_BC_DEPOSIT_FILTER_VALUE_2=500
 VITE_BC_DEPOSIT_FILTER_VALUE_3=750
+VITE_BC_FB_APP_ID=XXXXXXXXXX
+VITE_BC_APPLE_ID=XXXXXXXXXX
+VITE_BC_GG_APP_ID=XXXXXXXXXX
+VITE_BC_MIN_LOCATIONS=4
 ```
 
 Set the following options:
@@ -258,9 +262,14 @@ VITE_BC_CDN_LOCATIONS=http://localhost/cdn/bookcars/locations
 VITE_BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 VITE_BC_STRIPE_CURRENCY_CODE=USD
 VITE_BC_CONTACT_EMAIL=info@bookcars.ma
+VITE_BC_FB_APP_ID=XXXXXXXXXX
+VITE_BC_APPLE_ID=XXXXXXXXXX
+VITE_BC_GG_APP_ID=XXXXXXXXXX
 ```
 
 Replace `localhost` with an IP, hostname or FQDN.
+
+For Google Auth, you need to create OAuth 2.0 client ID and add your domains [here](https://console.cloud.google.com/apis/credentials) and set `VITE_BC_GG_APP_ID`. Do the samething for `VITE_BC_APPLE_ID` and `VITE_BC_GG_APP_ID`.
 
 If you want to enable stripe payment gateway, set stripe publishable key in `VITE_BC_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe dashboard.
 
