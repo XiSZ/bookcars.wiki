@@ -21,6 +21,7 @@ A key design decision was made to use TypeScript instead of JavaScript due to it
 * Supplier management
 * Ready for one or multiple suppliers
 * Car fleet management
+* [Dynamic Price Calculation](https://github.com/aelassas/bookcars/wiki/Price-Calculation)
 * Location, country, parking spots and map features
 * Booking management
 * Payment management
