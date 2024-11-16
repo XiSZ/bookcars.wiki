@@ -19,3 +19,4 @@
 12. [Add New Language](https://github.com/aelassas/bookcars/wiki/Add-New-Language)
 13. [Unit Tests and Coverage](https://github.com/aelassas/bookcars/wiki/Unit-Tests-and-Coverage)
 14. [Logs](https://github.com/aelassas/bookcars/wiki/Logs)
+15. [Price Calculation](https://github.com/aelassas/bookcars/wiki/Price-Calculation)
