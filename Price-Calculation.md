@@ -7,6 +7,10 @@ Cars have the following pricing fields:
 
 Only Daily price is required. Other prices are optional.
 
+If all other pricing fields are not set, price for `N` days is: `price = N * DailyPrice`
+
+Otherwise, price is calculated with pricing fields set and daily price.
+
 Here is an example calculation for 10 days:
 1. If Weekly price is set and Bi-Weekly price is set, `price = 1 * WeeklyPrice + 1 * BiWeeklyPrice`
 2. If Weekly price is not set and Bi-Weekly price is set, `price = 3 * BiWeeklyPrice + 1 * DailyPrice`
