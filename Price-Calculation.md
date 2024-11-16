@@ -1,13 +1,19 @@
 Cars have the following pricing fields:
 
 * Daily price (1 day - required)
+* Discounted Daily price (1 day - optional)
 * Bi-Weekly price (3 days - optional)
+* Discounted Bi-Weekly price (3 days - optional)
 * Weekly price (7 days - optional)
+* Discounted Weekly price (7 days - optional)
 * Monthly price (30 days - optional)
+* Discounted Monthly price (30 days - optional)
 
 Only Daily price is required. Other prices are optional.
 
 If all other pricing fields are not set, price for `N` days is: `price = N * DailyPrice`
+
+For any price, if discounted price is set, discounted price will take over normal price.
 
 Otherwise, price is calculated with pricing fields set and daily price.
 
