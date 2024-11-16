@@ -1,3 +1,5 @@
+## Pricing Fields
+
 Cars have the following pricing fields:
 
 * Daily price (1 day - required)
@@ -11,9 +13,13 @@ Cars have the following pricing fields:
 
 Only Daily price is required. Other prices are optional.
 
-If all other pricing fields are not set, price for `N` days is: `price = N * DailyPrice`
+## Discounted Price
 
 For any price, if discounted price is set, discounted price will take over normal price.
+
+## Calculation
+
+If all other pricing fields are not set, price for `N` days is: `price = N * DailyPrice`
 
 Otherwise, price is calculated with pricing fields set and daily price.
 
