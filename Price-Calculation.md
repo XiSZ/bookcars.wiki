@@ -1,9 +1,9 @@
 Cars have the following pricing fields:
 
 * Daily price (1 day - required)
-* Bi-Weekly price (3 days -optional)
-* Weekly price (7 days -optional)
-* Monthly price (30 days -optional)
+* Bi-Weekly price (3 days - optional)
+* Weekly price (7 days - optional)
+* Monthly price (30 days - optional)
 
 Only Daily price is required. Other prices are optional.
 
