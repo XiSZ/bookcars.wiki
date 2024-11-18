@@ -18,5 +18,6 @@
 11. [Change Currency](https://github.com/aelassas/bookcars/wiki/Change-Currency)
 12. [Add New Language](https://github.com/aelassas/bookcars/wiki/Add-New-Language)
 13. [Unit Tests and Coverage](https://github.com/aelassas/bookcars/wiki/Unit-Tests-and-Coverage)
-14. [Logs](https://github.com/aelassas/bookcars/wiki/Logs)
-15. [Price Calculation](https://github.com/aelassas/bookcars/wiki/Price-Calculation)
+14. [Price Calculation](https://github.com/aelassas/bookcars/wiki/Price-Calculation)
+15. [Supplier Contracts](https://github.com/aelassas/bookcars/wiki/Supplier-Contracts)
+16. [Logs](https://github.com/aelassas/bookcars/wiki/Logs)
