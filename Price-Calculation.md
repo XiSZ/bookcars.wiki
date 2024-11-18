@@ -19,7 +19,7 @@ For any price, if discounted price is set, discounted price will take over norma
 
 ## Calculation
 
-If all other pricing fields are not set, price for `N` days is: `price = N * DailyPrice`
+If all other pricing fields are not set, price for `N` days is: `N * DailyPrice`
 
 Otherwise, price is calculated with pricing fields set and daily price.
 
