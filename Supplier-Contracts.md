@@ -1,0 +1,3 @@
+Each supplier can upload a contract (PDF document) per language supported by the platform. The contract will be sent when the end user performs a successful checkout in his defined language. If the contract in the user language is not found, the contract will be sent in English language by default. If no contract is found, no contract will be sent after successful checkout.
+
+Suppliers can add, update or delete their contracts from the backend at any time.
