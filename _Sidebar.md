@@ -1,4 +1,5 @@
 1. [Overview](https://github.com/aelassas/bookcars/wiki/Overview)
+2. [Why Use BookCars](https://github.com/aelassas/bookcars/wiki/Why-Use-BookCars)
 2. [Architecture](https://github.com/aelassas/bookcars/wiki/Architecture)
 3. [Installing (Self-hosted)](https://github.com/aelassas/bookcars/wiki/Installing-(Self%E2%80%90hosted))
 4. [Installing (VPS)](https://github.com/aelassas/bookcars/wiki/Installing-(VPS))
