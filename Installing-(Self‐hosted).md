@@ -73,15 +73,15 @@ sudo systemctl enable bookcars.service
 5. Create `/opt/bookcars/api/.env` file with the following content:
 
 ```
-NODE_ENV=production
+NODE_ENV=development
 BC_PORT=4002
 BC_HTTPS=false
-BC_PRIVATE_KEY=/etc/ssl/bookcars.com.key
-BC_CERTIFICATE=/etc/ssl/bookcars.com.crt
+BC_PRIVATE_KEY=/etc/ssl/bookcars.key
+BC_CERTIFICATE=/etc/ssl/bookcars.crt
 BC_DB_URI=mongodb://admin:PASSWORD@127.0.0.1:27017/bookcars?authSource=admin&appName=bookcars
 BC_DB_SSL=false
-BC_DB_SSL_CERT=/etc/ssl/bookcars.com.crt
-BC_DB_SSL_CA=/etc/ssl/bookcars.com.ca.pem
+BC_DB_SSL_CERT=/etc/ssl/bookcars.crt
+BC_DB_SSL_CA=/etc/ssl/bookcars.ca.pem
 BC_DB_DEBUG=false
 BC_COOKIE_SECRET=COOKIE_SECRET
 BC_AUTH_COOKIE_DOMAIN=localhost
@@ -92,19 +92,24 @@ BC_SMTP_HOST=smtp.sendgrid.net
 BC_SMTP_PORT=587
 BC_SMTP_USER=apikey
 BC_SMTP_PASS=PASSWORD
-BC_SMTP_FROM=admin@bookcars.com
+BC_SMTP_FROM=no-reply@bookcars.ma
 BC_CDN_USERS=/var/www/cdn/bookcars/users
 BC_CDN_TEMP_USERS=/var/www/cdn/bookcars/temp/users
 BC_CDN_CARS=/var/www/cdn/bookcars/cars
 BC_CDN_TEMP_CARS=/var/www/cdn/bookcars/temp/cars
 BC_CDN_LOCATIONS=/var/www/cdn/bookcars/locations
 BC_CDN_TEMP_LOCATIONS=/var/www/cdn/bookcars/temp/locations
+BC_CDN_CONTRACTS=/var/www/cdn/bookcars/contracts
+BC_CDN_TEMP_CONTRACTS=/var/www/cdn/bookcars/temp/contracts
+BC_CDN_LICENSES=/var/www/cdn/bookcars/licenses
+BC_CDN_TEMP_LICENSES=/var/www/cdn/bookcars/temp/licenses
 BC_DEFAULT_LANGUAGE=en
 BC_BACKEND_HOST=http://localhost:3001/
-BC_FRONTEND_HOST=http://localhost/
+BC_FRONTEND_HOST=http://localhost:3002/
 BC_MINIMUM_AGE=21
 BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
+BC_STRIPE_SESSION_EXPIRE_AT=82800
 BC_ADMIN_EMAIL=admin@bookcars.ma
 BC_RECAPTCHA_SECRET=RECAPTCHA_SECRET
 ```
@@ -190,6 +195,10 @@ VITE_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
 VITE_BC_CDN_TEMP_CARS=http://localhost/cdn/bookcars/temp/cars
 VITE_BC_CDN_LOCATIONS=http://localhost/cdn/bookcars/locations
 VITE_BC_CDN_TEMP_LOCATIONS=http://localhost/cdn/bookcars/temp/locations
+VITE_BC_CDN_CONTRACTS=http://localhost/cdn/bookcars/contracts
+VITE_BC_CDN_TEMP_CONTRACTS=http://localhost/cdn/bookcars/temp/contracts
+VITE_BC_CDN_LICENSES=http://localhost/cdn/bookcars/licenses
+VITE_BC_CDN_TEMP_LICENSES=http://localhost/cdn/bookcars/temp/licenses
 VITE_BC_SUPPLIER_IMAGE_WIDTH=60
 VITE_BC_SUPPLIER_IMAGE_HEIGHT=30
 VITE_BC_CAR_IMAGE_WIDTH=300
@@ -211,6 +220,10 @@ VITE_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
 VITE_BC_CDN_TEMP_CARS=http://localhost/cdn/bookcars/temp/cars
 VITE_BC_CDN_LOCATIONS=http://localhost/cdn/bookcars/locations
 VITE_BC_CDN_TEMP_LOCATIONS=http://localhost/cdn/bookcars/temp/locations
+VITE_BC_CDN_CONTRACTS=http://localhost/cdn/bookcars/contracts
+VITE_BC_CDN_TEMP_CONTRACTS=http://localhost/cdn/bookcars/temp/contracts
+VITE_BC_CDN_LICENSES=http://localhost/cdn/bookcars/licenses
+VITE_BC_CDN_TEMP_LICENSES=http://localhost/cdn/bookcars/temp/licenses
 ```
 
 Replace `localhost` with an IP, hostname or FQDN.
@@ -232,6 +245,8 @@ VITE_BC_BOOKINGS_MOBILE_PAGE_SIZE=10
 VITE_BC_CDN_USERS=http://localhost/cdn/bookcars/users
 VITE_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
 VITE_BC_CDN_LOCATIONS=http://localhost/cdn/bookcars/locations
+VITE_BC_CDN_LICENSES=http://localhost/cdn/bookcars/licenses
+VITE_BC_CDN_TEMP_LICENSES=http://localhost/cdn/bookcars/temp/licenses
 VITE_BC_SUPPLIER_IMAGE_WIDTH=60
 VITE_BC_SUPPLIER_IMAGE_HEIGHT=30
 VITE_BC_CAR_IMAGE_WIDTH=300
@@ -259,6 +274,8 @@ VITE_BC_API_HOST=http://localhost:4002
 VITE_BC_CDN_USERS=http://localhost/cdn/bookcars/users
 VITE_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
 VITE_BC_CDN_LOCATIONS=http://localhost/cdn/bookcars/locations
+VITE_BC_CDN_LICENSES=http://localhost/cdn/bookcars/licenses
+VITE_BC_CDN_TEMP_LICENSES=http://localhost/cdn/bookcars/temp/licenses
 VITE_BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 VITE_BC_STRIPE_CURRENCY_CODE=USD
 VITE_BC_CONTACT_EMAIL=info@bookcars.ma
