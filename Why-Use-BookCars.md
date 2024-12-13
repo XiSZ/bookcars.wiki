@@ -32,6 +32,7 @@ BookCars is a versatile, open-source platform tailored for car rental businesses
 ## 6. Global Usability
 
 - **Multi-Language Support**: Operates globally with built-in support for languages like English, French, and Spanish.
+- **Multi-Currency Support**: Operates globally with built-in support for [134 currencies](https://docs.stripe.com/currencies).
 - **Responsive Design**: Optimized for both web and mobile devices, ensuring accessibility across platforms.
 
 ## 7. Community and Open-Source Benefits
