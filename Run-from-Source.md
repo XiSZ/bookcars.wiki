@@ -163,7 +163,7 @@ VITE_BC_DEPOSIT_FILTER_VALUE_3=750
 Run the backend:
 ```
 cd ./backend
-npm install
+npm install --force
 npm run dev
 ```
 
@@ -208,7 +208,7 @@ reCAPTCHA is by default disabled. If you want to enable it, you have to set `VIT
 Run the frontend:
 ```
 cd ./frontend
-npm install
+npm install --force
 npm run dev
 ```
 
