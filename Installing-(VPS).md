@@ -195,7 +195,7 @@ The same goes for `BC_FRONTEND_HOST`. And `BC_AUTH_COOKIE_DOMAIN` should be FQDN
 6. Start bookcars service:
     ```shell
     cd /opt/bookcars/api
-    npm install --omit=dev
+    npm install
     sudo systemctl start bookcars.service
     ```
 
@@ -330,6 +330,7 @@ Now, we are going to build the frontend on a desktop PC and install it on Apache
      ```
   5. Go to `frontend` folder from a terminal and build the frontend with the following command:
      ```shell
+     npm install --force
      npm run build
      ```
   6. Copy the folder `frontend/build` in `/opt/bookcars/frontend/` on your VPS. You can use FileZilla and connect to your VPS through SFTP.
@@ -496,6 +497,7 @@ Now, we are going to build the backend on a desktop PC and install it on Apache 
      get infinite scroll on desktop and mobile.
   5. Go to `backend` folder from a terminal and build the backend with the following command:
      ```shell
+     npm install --force
      npm run build
      ```
   6. Copy the folder `backend/build` in `/opt/bookcars/backend/` on your VPS. You can use FileZilla and connect to your VPS through SFTP.
@@ -595,7 +597,7 @@ If you want to update the API to the latest version, run the following commands:
 ```shell
 cd /opt/bookcars/api
 git pull
-npm install --omit=dev
+npm install
 sudo systemctl restart bookcars.service
 sudo systemctl status bookcars.service
 tail -f /opt/bookcars/api/logs/all.log
