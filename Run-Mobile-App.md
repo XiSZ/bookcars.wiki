@@ -50,9 +50,9 @@ If you want to enable stripe payment gateway, set stripe publishable key in `BC_
 
 `BC_STRIPE_MERCHANT_IDENTIFIER` is the merchant identifier you registered with Apple for use with Apple Pay.
 
-`BC_STRIPE_COUNTRY_CODE` is the two-letter ISO 3166 code of the country of your business, e.g. "US". Required for Stripe payments.
+`BC_BASE_CURRENCY` is the two-letter ISO 3166 code of the country of your business, e.g. "US". Required for Stripe payments.
 
-`BC_STRIPE_CURRENCY_CODE` is the three-letter ISO 4217 alphabetic currency code, e.g. "USD" or "EUR". Required for Stripe payments. Must be a supported currency: https://docs.stripe.com/currencies
+`BC_BASE_CURRENCY` is the three-letter ISO 4217 alphabetic currency code, e.g. "USD" or "EUR". Required for Stripe payments. Must be a supported currency: https://docs.stripe.com/currencies
 
 Install the demo database by following these [instructions](https://github.com/aelassas/bookcars/wiki/Demo-Database).
 
