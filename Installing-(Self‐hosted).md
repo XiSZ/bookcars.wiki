@@ -255,7 +255,7 @@ VITE_BC_CAR_IMAGE_HEIGHT=200
 VITE_BC_MINIMUM_AGE=21
 VITE_BC_PAGINATION_MODE=classic
 VITE_BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
-VITE_BC_STRIPE_CURRENCY_CODE=USD
+VITE_BC_BASE_CURRENCY=USD
 VITE_BC_SET_LANGUAGE_FROM_IP=false
 VITE_BC_GOOGLE_ANALYTICS_ENABLED=false
 VITE_BC_GOOGLE_ANALYTICS_ID=G-XXXXXXXXXX
@@ -279,7 +279,7 @@ VITE_BC_CDN_LOCATIONS=http://localhost/cdn/bookcars/locations
 VITE_BC_CDN_LICENSES=http://localhost/cdn/bookcars/licenses
 VITE_BC_CDN_TEMP_LICENSES=http://localhost/cdn/bookcars/temp/licenses
 VITE_BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
-VITE_BC_STRIPE_CURRENCY_CODE=USD
+VITE_BC_BASE_CURRENCY=USD
 VITE_BC_CONTACT_EMAIL=info@bookcars.ma
 VITE_BC_FB_APP_ID=XXXXXXXXXX
 VITE_BC_APPLE_ID=XXXXXXXXXX
@@ -292,7 +292,7 @@ For Google Auth, you need to create OAuth 2.0 client ID and add your domains [he
 
 If you want to enable stripe payment gateway, set stripe publishable key in `VITE_BC_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe dashboard.
 
-`VITE_BC_STRIPE_CURRENCY_CODE` is the three-letter ISO 4217 alphabetic currency code, e.g. "USD" or "EUR". Required for Stripe payments. Must be a supported currency: https://docs.stripe.com/currencies
+`VITE_BC_BASE_CURRENCY` is the three-letter ISO 4217 alphabetic currency code, e.g. "USD" or "EUR". Required for Stripe payments. Must be a supported currency: https://docs.stripe.com/currencies
 
 reCAPTCHA is by default disabled. If you want to enable it, you have to set `VITE_BC_RECAPTCHA_ENABLED` to `true` and `VITE_BC_RECAPTCHA_SITE_KEY` to Google reCAPTCHA site key.
 
