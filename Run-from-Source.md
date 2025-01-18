@@ -72,6 +72,7 @@ BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
 BC_ADMIN_EMAIL=admin@bookcars.ma
 BC_RECAPTCHA_SECRET=RECAPTCHA_SECRET
+BC_WEBSITE_NAME=BookCars
 ```
 
 On Windows, install IIS and update the following settings with these values:
@@ -132,30 +133,34 @@ npm run dev
 
 3. Create `backend/.env` file with the following content:
 ```
-PORT=3001
 VITE_NODE_ENV=development
+VITE_PORT=3001
 VITE_BC_API_HOST=http://localhost:4002
 VITE_BC_DEFAULT_LANGUAGE=en
 VITE_BC_PAGE_SIZE=30
 VITE_BC_CARS_PAGE_SIZE=15
 VITE_BC_BOOKINGS_PAGE_SIZE=20
-VITE_BC_BOOKINGS_MOBILE_PAGE_SIZE=10
 VITE_BC_CDN_USERS=http://localhost/cdn/bookcars/users
 VITE_BC_CDN_TEMP_USERS=http://localhost/cdn/bookcars/temp/users
 VITE_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
 VITE_BC_CDN_TEMP_CARS=http://localhost/cdn/bookcars/temp/cars
 VITE_BC_CDN_LOCATIONS=http://localhost/cdn/bookcars/locations
 VITE_BC_CDN_TEMP_LOCATIONS=http://localhost/cdn/bookcars/temp/locations
-VITE_BC_COMAPANY_IMAGE_WIDTH=60
-VITE_BC_COMAPANY_IMAGE_HEIGHT=30
+VITE_BC_CDN_CONTRACTS=http://localhost/cdn/bookcars/contracts
+VITE_BC_CDN_TEMP_CONTRACTS=http://localhost/cdn/bookcars/temp/contracts
+VITE_BC_CDN_LICENSES=http://localhost/cdn/bookcars/licenses
+VITE_BC_CDN_TEMP_LICENSES=http://localhost/cdn/bookcars/temp/licenses
+VITE_BC_SUPPLIER_IMAGE_WIDTH=60
+VITE_BC_SUPPLIER_IMAGE_HEIGHT=30
 VITE_BC_CAR_IMAGE_WIDTH=300
 VITE_BC_CAR_IMAGE_HEIGHT=200
 VITE_BC_MINIMUM_AGE=21
 VITE_BC_PAGINATION_MODE=classic
-VITE_BC_CURRENCY=$
+VITE_BC_CURRENCY=\$
 VITE_BC_DEPOSIT_FILTER_VALUE_1=250
 VITE_BC_DEPOSIT_FILTER_VALUE_2=500
 VITE_BC_DEPOSIT_FILTER_VALUE_3=750
+VITE_BC_WEBSITE_NAME=BookCars
 ```
 
 `VITE_BC_PAGINATION_MODE`: You can choose between `classic` or `infinite_scroll`. This option defaults to `classic`. If you choose `classic`, you will get a classic pager with next and previous buttons on desktop and infinite scroll on mobile. If you choose `infinite_scroll`, you will get infinite scroll on desktop and mobile.
@@ -169,12 +174,13 @@ npm run dev
 
 4. Create `frontend/.env` file with the following content:
 ```
-PORT=3002
+VITE_PORT=3002
 VITE_NODE_ENV=development
 VITE_BC_API_HOST=http://localhost:4002
 VITE_BC_RECAPTCHA_ENABLED=false
 VITE_BC_RECAPTCHA_SITE_KEY=GOOGLE_RECAPTCHA_SITE_KEY
 VITE_BC_DEFAULT_LANGUAGE=en
+VITE_BC_BASE_CURRENCY=USD
 VITE_BC_PAGE_SIZE=30
 VITE_BC_CARS_PAGE_SIZE=15
 VITE_BC_BOOKINGS_PAGE_SIZE=20
@@ -182,14 +188,15 @@ VITE_BC_BOOKINGS_MOBILE_PAGE_SIZE=10
 VITE_BC_CDN_USERS=http://localhost/cdn/bookcars/users
 VITE_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
 VITE_BC_CDN_LOCATIONS=http://localhost/cdn/bookcars/locations
-VITE_BC_COMAPANY_IMAGE_WIDTH=60
-VITE_BC_COMAPANY_IMAGE_HEIGHT=30
+VITE_BC_CDN_LICENSES=http://localhost/cdn/bookcars/licenses
+VITE_BC_CDN_TEMP_LICENSES=http://localhost/cdn/bookcars/temp/licenses
+VITE_BC_SUPPLIER_IMAGE_WIDTH=60
+VITE_BC_SUPPLIER_IMAGE_HEIGHT=30
 VITE_BC_CAR_IMAGE_WIDTH=300
 VITE_BC_CAR_IMAGE_HEIGHT=200
 VITE_BC_MINIMUM_AGE=21
 VITE_BC_PAGINATION_MODE=classic
 VITE_BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
-VITE_BC_STRIPE_CURRENCY_CODE=USD
 VITE_BC_SET_LANGUAGE_FROM_IP=false
 VITE_BC_GOOGLE_ANALYTICS_ENABLED=false
 VITE_BC_GOOGLE_ANALYTICS_ID=G-XXXXXXXXXX
@@ -197,6 +204,11 @@ VITE_BC_CONTACT_EMAIL=info@bookcars.ma
 VITE_BC_DEPOSIT_FILTER_VALUE_1=250
 VITE_BC_DEPOSIT_FILTER_VALUE_2=500
 VITE_BC_DEPOSIT_FILTER_VALUE_3=750
+VITE_BC_FB_APP_ID=XXXXXXXXXX
+VITE_BC_APPLE_ID=XXXXXXXXXX
+VITE_BC_GG_APP_ID=XXXXXXXXXX
+VITE_BC_MIN_LOCATIONS=4
+VITE_BC_WEBSITE_NAME=BookCars
 ```
 
 If you want to enable stripe payment gateway, set stripe publishable key in `VITE_BC_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe dashboard.
@@ -221,6 +233,8 @@ BC_CARS_PAGE_SIZE=8
 BC_BOOKINGS_PAGE_SIZE=8
 BC_CDN_USERS=https://bookcars.ma/cdn/bookcars/users
 BC_CDN_CARS=https://bookcars.ma/cdn/bookcars/cars
+BC_CDN_LICENSES=http://bookcars.ma/cdn/bookcars/licenses
+BC_CDN_TEMP_LICENSES=http://bookcars.ma/cdn/bookcars/temp/licenses
 BC_SUPPLIER_IMAGE_WIDTH=60
 BC_SUPPLIER_IMAGE_HEIGHT=30
 BC_CAR_IMAGE_WIDTH=300
@@ -229,7 +243,10 @@ BC_MINIMUM_AGE=21
 BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 BC_STRIPE_MERCHANT_IDENTIFIER=MERCHANT_IDENTIFIER
 BC_STRIPE_COUNTRY_CODE=US
-BC_STRIPE_CURRENCY_CODE=USD
+BC_BASE_CURRENCY=USD
+BC_DEPOSIT_FILTER_VALUE_1=250
+BC_DEPOSIT_FILTER_VALUE_2=500
+BC_DEPOSIT_FILTER_VALUE_3=750
 ```
 
 Set the following options:
