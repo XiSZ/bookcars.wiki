@@ -111,6 +111,7 @@ We will to use Apache as a web server and MongoDB Atlas free tier as database se
     BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
     BC_ADMIN_EMAIL=admin@bookcars.ma
     BC_RECAPTCHA_SECRET=RECAPTCHA_SECRET
+    BC_WEBSITE_NAME=BookCars
     ```
 
     Set the following options:
@@ -271,8 +272,7 @@ Now, we are going to build the frontend on a desktop PC and install it on Apache
      VITE_BC_MINIMUM_AGE=21
      VITE_BC_PAGINATION_MODE=classic
      VITE_BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
-     VITE_BC_STRIPE_CURRENCY_CODE=USD
-     VITE_BC_CURRENCY=$
+     VITE_BC_BASE_CURRENCY=USD
      VITE_BC_SET_LANGUAGE_FROM_IP=false
      VITE_BC_GOOGLE_ANALYTICS_ENABLED=false
      VITE_BC_GOOGLE_ANALYTICS_ID=G-XXXXXXXXXX
@@ -284,6 +284,7 @@ Now, we are going to build the frontend on a desktop PC and install it on Apache
      VITE_BC_APPLE_ID=XXXXXXXXXX
      VITE_BC_GG_APP_ID=XXXXXXXXXX
      VITE_BC_MIN_LOCATIONS=4
+     VITE_BC_WEBSITE_NAME=BookCars
      ```
      Set the following options:
      ```
@@ -469,10 +470,11 @@ Now, we are going to build the backend on a desktop PC and install it on Apache 
      VITE_BC_CAR_IMAGE_HEIGHT=200
      VITE_BC_MINIMUM_AGE=21
      VITE_BC_PAGINATION_MODE=classic
-     VITE_BC_CURRENCY=$
+     VITE_BC_CURRENCY=\$
      VITE_BC_DEPOSIT_FILTER_VALUE_1=250
      VITE_BC_DEPOSIT_FILTER_VALUE_2=500
      VITE_BC_DEPOSIT_FILTER_VALUE_3=750
+     VITE_BC_WEBSITE_NAME=BookCars
      ```
      Set the following options:
      ```
@@ -487,7 +489,7 @@ Now, we are going to build the backend on a desktop PC and install it on Apache 
      VITE_BC_CDN_TEMP_CONTRACTS=http://localhost/cdn/bookcars/temp/contracts
      VITE_BC_CDN_LICENSES=http://localhost/cdn/bookcars/licenses
      VITE_BC_CDN_TEMP_LICENSES=http://localhost/cdn/bookcars/temp/licenses
-     VITE_BC_CURRENCY=$
+     VITE_BC_CURRENCY=\$
      ```
 
      Replace `localhost` with the VPS IP or FQDN.
