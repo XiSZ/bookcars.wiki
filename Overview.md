@@ -113,6 +113,10 @@ Below is the dashboard page of the backend where admins and suppliers can see an
 
 ![Backend](https://bookcars.github.io/content/screenshots/backend-2.png?raw=true)
 
+Below is the vehicle scheduler page.
+
+![Backend](https://bookcars.github.io/content/screenshots/v5.5/backend-scheduler.png?raw=true)
+
 Below is the page where car fleet is displayed and can be managed.
 
 ![Backend](https://bookcars.github.io/content/screenshots/backend-3.png?raw=true)
