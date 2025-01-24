@@ -112,6 +112,7 @@ We will to use Apache as a web server and MongoDB Atlas free tier as database se
     BC_ADMIN_EMAIL=admin@bookcars.ma
     BC_RECAPTCHA_SECRET=RECAPTCHA_SECRET
     BC_WEBSITE_NAME=BookCars
+    BC_TIMEZONE=UTC
     ```
 
     Set the following options:
@@ -129,6 +130,7 @@ We will to use Apache as a web server and MongoDB Atlas free tier as database se
     BC_FRONTEND_HOST=http://localhost/
     BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
     BC_RECAPTCHA_SECRET=RECAPTCHA_SECRET
+    BC_TIMEZONE=UTC
     ```
 
     Put you MongoDB Atlas URI in `BC_DB_URI` and don't forget `mongodb.net/bookcars`. Replace `JWT_SECRET` with a secret token of your choice. 
@@ -142,6 +144,8 @@ We will to use Apache as a web server and MongoDB Atlas free tier as database se
     **Email API**, then on **Integration Guide**. Then, choose **SMTP Relay** and follow the steps. You will be prompted to create an API Key. Once you 
     create the API Key and verify the smtp relay, copy the API key in `BC_SMTP_PASS` in *./api/.env*. Sendgrid's free plan allows to send up to 100 
     emails/day. If you need to send more than 100 emails/day, switch to a paid plan or choose another transactional email provider.
+
+    `BC_TIMEZONE` is used for cenverting dates from UTC to local time in emails. Must be a valid [TZ idenfidier (https://en.wikipedia.org/wiki/List_of_tz_database_time_zones). Default is UTC.
 
     The following settings are very important and if they are not set properly, authentication won't work:
     ```
