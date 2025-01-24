@@ -145,7 +145,7 @@ We will to use Apache as a web server and MongoDB Atlas free tier as database se
     create the API Key and verify the smtp relay, copy the API key in `BC_SMTP_PASS` in *./api/.env*. Sendgrid's free plan allows to send up to 100 
     emails/day. If you need to send more than 100 emails/day, switch to a paid plan or choose another transactional email provider.
 
-    `BC_TIMEZONE` is used for cenverting dates from UTC to local time in emails. Must be a valid [TZ idenfidier (https://en.wikipedia.org/wiki/List_of_tz_database_time_zones). Default is UTC.
+    `BC_TIMEZONE` is used for cenverting dates from UTC to local time in emails. Must be a valid [TZ idenfidier](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones). Default is UTC.
 
     The following settings are very important and if they are not set properly, authentication won't work:
     ```
