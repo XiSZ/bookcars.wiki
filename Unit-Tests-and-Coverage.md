@@ -17,4 +17,4 @@ Once you run unit tests, a coverage report is automatically built in:
 ./api/coverage
 ```
 
-You can also view the coverage report on [coveralls](https://coveralls.io/github/aelassas/bookcars) and [codecov](https://app.codecov.io/gh/aelassas/bookcars).
+You can also view the coverage report on [coveralls](https://coveralls.io/github/aelassas/bookcars) or [codecov](https://app.codecov.io/gh/aelassas/bookcars).
