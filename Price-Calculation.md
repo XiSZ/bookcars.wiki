@@ -13,9 +13,13 @@ Cars have the following pricing fields:
 
 Only Daily price is required. Other prices are optional.
 
-## Discounted Price
+## Discounted Prices
 
 For any price, if discounted price is set, discounted price will take over normal price.
+
+The discounted price should be equal to a total of (price - discount). For example, if the weekly price is $200, the discounted weekly price should be, for instance, $180. The same goes for discounted daily, discounted bi-weekly and discounted monthly prices.
+
+The discounted price is not discount only. It is the total of (price - discount). If the discounted price is wrong, price calculation will be wrong.
 
 ## Calculation
 
