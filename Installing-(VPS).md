@@ -114,7 +114,7 @@ We will to use Apache as a web server and MongoDB Atlas free tier as database se
     BC_ADMIN_EMAIL=admin@bookcars.ma
     BC_RECAPTCHA_SECRET=RECAPTCHA_SECRET
     BC_WEBSITE_NAME=BookCars
-    BC_TIMEZONE=UTC
+    BC_TIMEZONE=UTC # TZ identifier https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
     ```
 
     Set the following options:
