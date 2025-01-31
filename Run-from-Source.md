@@ -70,6 +70,8 @@ BC_FRONTEND_HOST=http://localhost:3002/
 BC_MINIMUM_AGE=21
 BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
+BC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
+BC_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
 BC_ADMIN_EMAIL=admin@bookcars.ma
 BC_RECAPTCHA_SECRET=RECAPTCHA_SECRET
 BC_WEBSITE_NAME=BookCars
@@ -122,6 +124,12 @@ BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
 Don't expose stripe secret key on a website or embed it in a mobile application. It must be secret and stored securely in the server-side. Use stripe in test mode.
 
 Use only your test API keys for testing. This ensures that you don&#39;t accidentally modify your live customers or charges.
+
+If you want to use PayPal payment gateway instead of Stripe, you need to set:
+```
+BC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
+BC_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
+```
 
 If you want to use Google reCAPTCHA on the frontend, you need to set:
 ```
@@ -199,8 +207,10 @@ VITE_BC_SUPPLIER_IMAGE_HEIGHT=30
 VITE_BC_CAR_IMAGE_WIDTH=300
 VITE_BC_CAR_IMAGE_HEIGHT=200
 VITE_BC_MINIMUM_AGE=21
-VITE_BC_PAGINATION_MODE=classic
+VITE_BC_PAGINATION_MODE=classic # classic or infinite_scroll
+VITE_BC_PAYMENT_GATEWAY=Stripe # Stripe or PayPal
 VITE_BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
+VITE_BC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 VITE_BC_SET_LANGUAGE_FROM_IP=false
 VITE_BC_GOOGLE_ANALYTICS_ENABLED=false
 VITE_BC_GOOGLE_ANALYTICS_ID=G-XXXXXXXXXX
@@ -220,6 +230,13 @@ If you want to enable stripe payment gateway, set stripe publishable key in `VIT
 `VITE_BC_STRIPE_CURRENCY_CODE` is the three-letter ISO 4217 alphabetic currency code, e.g. "USD" or "EUR". Required for Stripe payments. Must be a supported currency: https://docs.stripe.com/currencies
 
 reCAPTCHA is by default disabled. If you want to enable it, you have to set `VITE_BC_RECAPTCHA_ENABLED` to `true` and `VITE_BC_RECAPTCHA_SITE_KEY` to Google reCAPTCHA site key.
+
+If you want to use PayPal payment gateway instead of Stripe, you need to set this:
+```
+VITE_BC_PAYMENT_GATEWAY=PayPal # Stripe or PayPal
+VITE_BC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
+```
+You can find PayPal client id in [PayPal Developer Dashboard](https://developer.paypal.com/dashboard).
 
 Run the frontend:
 ```
