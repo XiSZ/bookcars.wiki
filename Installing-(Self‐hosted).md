@@ -110,6 +110,8 @@ BC_MINIMUM_AGE=21
 BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
 BC_STRIPE_SESSION_EXPIRE_AT=82800
+BC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
+BC_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
 BC_ADMIN_EMAIL=admin@bookcars.ma
 BC_RECAPTCHA_SECRET=RECAPTCHA_SECRET
 BC_WEBSITE_NAME=BookCars
@@ -156,7 +158,7 @@ If you want to enable push notifications in the mobile app, follow these [instru
 BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 ```
 
-If you want to enable stripe payment gateway, sign up for a [stripe](https://stripe.com/) account, fill the forms and save the publishable key and the secret key from stripe dashboard. Then, set the secret key in the following option in *api/.env*:
+If you want to use stripe payment gateway, sign up for a [stripe](https://stripe.com/) account, fill the forms and save the publishable key and the secret key from stripe dashboard. Then, set the secret key in the following option in *api/.env*:
 ```
 BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
 ```
@@ -171,6 +173,12 @@ In stripe, all accounts have a total of four API keys by default-two for test mo
 * **Live mode publishable key**: Use this key, when you’re ready to launch your app, in your web or mobile app’s client-side code.
 
 Use only your test API keys for testing. This ensures that you don't accidentally modify your live customers or charges.
+
+If you want to use PayPal payment gateway instead of Stripe, you need to set:
+```
+BC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
+BC_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
+```
 
 If you want to enable HTTPS, you have to set the following options:
 ```
@@ -258,8 +266,10 @@ VITE_BC_SUPPLIER_IMAGE_HEIGHT=30
 VITE_BC_CAR_IMAGE_WIDTH=300
 VITE_BC_CAR_IMAGE_HEIGHT=200
 VITE_BC_MINIMUM_AGE=21
-VITE_BC_PAGINATION_MODE=classic
+VITE_BC_PAGINATION_MODE=classic # classic or infinite_scroll
+VITE_BC_PAYMENT_GATEWAY=Stripe # Stripe or PayPal
 VITE_BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
+VITE_BC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 VITE_BC_BASE_CURRENCY=USD
 VITE_BC_SET_LANGUAGE_FROM_IP=false
 VITE_BC_GOOGLE_ANALYTICS_ENABLED=false
@@ -311,6 +321,13 @@ If you want to enable Google Analytics, set the following options:
 VITE_BC_GOOGLE_ANALYTICS_ENABLED=true
 VITE_BC_GOOGLE_ANALYTICS_ID=G-XXXXXXXXXX
 ```
+
+If you want to use PayPal payment gateway instead of Stripe, you need to set this:
+```
+VITE_BC_PAYMENT_GATEWAY=PayPal # Stripe or PayPal
+VITE_BC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
+```
+You can find PayPal client id in [PayPal Developer Dashboard](https://developer.paypal.com/dashboard).
 
 8. If you want to use the mobile app, create `mobile/.env` file with the following content:
 ```
