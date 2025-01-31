@@ -109,6 +109,8 @@ We will to use Apache as a web server and MongoDB Atlas free tier as database se
     BC_MINIMUM_AGE=21
     BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
     BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
+    BC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
+    BC_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
     BC_ADMIN_EMAIL=admin@bookcars.ma
     BC_RECAPTCHA_SECRET=RECAPTCHA_SECRET
     BC_WEBSITE_NAME=BookCars
@@ -180,6 +182,12 @@ The same goes for `BC_FRONTEND_HOST`. And `BC_AUTH_COOKIE_DOMAIN` should be FQDN
     * **Live mode publishable key**: Use this key, when you’re ready to launch your app, in your web or mobile app’s client-side code.
 
     Use only your test API keys for testing. This ensures that you don't accidentally modify your live customers or charges.
+
+    If you want to use PayPal payment gateway instead of Stripe, you need to set:
+    ```
+    BC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
+    BC_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
+    ```
 
     If you want to enable HTTPS, you have to set the following options:
     ```
@@ -274,8 +282,10 @@ Now, we are going to build the frontend on a desktop PC and install it on Apache
      VITE_BC_CAR_IMAGE_WIDTH=300
      VITE_BC_CAR_IMAGE_HEIGHT=200
      VITE_BC_MINIMUM_AGE=21
-     VITE_BC_PAGINATION_MODE=classic
+     VITE_BC_PAGINATION_MODE=classic # classic or infinite_scroll
+     VITE_BC_PAYMENT_GATEWAY=Stripe # Stripe or PayPal
      VITE_BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
+     VITE_BC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
      VITE_BC_BASE_CURRENCY=USD
      VITE_BC_SET_LANGUAGE_FROM_IP=false
      VITE_BC_GOOGLE_ANALYTICS_ENABLED=false
@@ -333,6 +343,13 @@ Now, we are going to build the frontend on a desktop PC and install it on Apache
      VITE_BC_GOOGLE_ANALYTICS_ENABLED=true
      VITE_BC_GOOGLE_ANALYTICS_ID=G-XXXXXXXXXX
      ```
+     If you want to use PayPal payment gateway instead of Stripe, you need to set this:
+     ```
+     VITE_BC_PAYMENT_GATEWAY=PayPal # Stripe or PayPal
+     VITE_BC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
+     ```
+     You can find PayPal client id in [PayPal Developer Dashboard](https://developer.paypal.com/dashboard).
+
   5. Go to `frontend` folder from a terminal and build the frontend with the following command:
      ```shell
      npm install --force
