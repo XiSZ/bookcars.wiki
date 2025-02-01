@@ -70,6 +70,7 @@ BC_FRONTEND_HOST=http://localhost:3002/
 BC_MINIMUM_AGE=21
 BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
+BC_PAYPAL_SANDBOX=true
 BC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 BC_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
 BC_ADMIN_EMAIL=admin@bookcars.ma
@@ -129,6 +130,16 @@ If you want to use PayPal payment gateway instead of Stripe, you need to set:
 ```
 BC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 BC_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
+```
+
+If you want to test PayPal in sandbox mode, leave:
+```
+BC_PAYPAL_SANDBOX=true
+```
+
+If you want to test PayPal in [production mode](https://developer.paypal.com/api/rest/production/), set:
+```
+BC_PAYPAL_SANDBOX=false
 ```
 
 If you want to use Google reCAPTCHA on the frontend, you need to set:
