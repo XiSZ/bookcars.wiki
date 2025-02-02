@@ -6,7 +6,9 @@ This section describes the software architecture of BookCars including the API, 
 
 BookCars API is built with Node.js, Express and MongoDB.
 
-BookCars backend and frontend are built with Node.js, React and MUI.
+BookCars backend is built with Node.js, React and MUI.
+
+BookCars frontend is built with Node.js, React, MUI, Stripe and PayPal.
 
 BookCars mobile app is built with React Native and Expo.
 
@@ -26,6 +28,8 @@ BookCars API exposes all BookCars functions needed for the backend, the frontend
 * *./api/src/middlewares/* folder contains middlewares.
 * *./api/src/config/env.config.ts* contains the configuration and TypeScript type definitions.
 * *./api/src/lang/* folder contains localization.
+* *./api/src/stripe.ts* is the main entry point of Stripe API.
+* *./api/src/paypal.ts* is the main entry point of PayPal API.
 * *./api/src/app.ts* is the main server where routes are loaded.
 * *./api/src/index.ts* is the main entry point of BookCars API.
 * *./api/tests/* folder contains unit tests of BookCars API.
