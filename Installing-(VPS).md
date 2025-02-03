@@ -312,6 +312,7 @@ Now, we are going to build the frontend on a desktop PC and install it on Apache
      VITE_BC_GG_APP_ID=XXXXXXXXXX
      VITE_BC_MIN_LOCATIONS=4
      VITE_BC_WEBSITE_NAME=BookCars
+     VITE_BC_HIDE_SUPPLIERS=false
      ```
      Set the following options:
      ```
