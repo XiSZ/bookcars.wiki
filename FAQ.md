@@ -25,7 +25,10 @@ For some suppliers, they have for example a car named SUV or Similar. So the sam
 Yes, of course. You can donate through [GitHub Sponsorship](https://github.com/sponsors/aelassas) (one-time or monthly), [PayPal](https://www.paypal.me/aelassaspp), or [Buy Me a Coffee](https://buymeacoffee.com/aelassas). Even a simple star on the [GitHub repository](https://github.com/aelassas/bookcars) helps spread the word and is greatly appreciated.
 
 ## How can I hide suppliers from the frontend?
-To hide suppliers from the frontend, simply set the following setting to `true` in *frontend/.env*:
+
+`VITE_BC_HIDE_SUPPLIERS` setting allows to toggle supplier visibility in the frontend.
+
+To hide suppliers from the frontend, simply set it to `true` in *frontend/.env*:
 ```
 VITE_BC_HIDE_SUPPLIERS=true
 ```
