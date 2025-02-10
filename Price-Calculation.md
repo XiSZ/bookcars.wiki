@@ -30,7 +30,7 @@ If you want to set a rate for only one day for example 02/16/2025, you need to s
 
 Date based price rates are used with daily price to calculate the total price.
 
-## Calculation
+## Calculation Algorithm
 
 If date based price rates option is toggeled, Date based price rates are used with daily price to calculate the total price. First, we set the current date to the booking start date. To get the price of the current day, we loop through all date based price rates and we check if current day is between startDate and endDate. If we find a match, we get the current price rate. If no match is found we take the default daily or discounted daily price of the car as price rate. We add the price rate to the total price. Then, we move on to the next day until the last day is reached.
 
