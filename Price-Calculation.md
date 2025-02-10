@@ -21,7 +21,17 @@ The discounted price should be equal to a total of (price - discount). For examp
 
 The discounted price is not discount only. It is the total of (price - discount). If the discounted price is wrong, price calculation will be wrong.
 
+## Date Based Prices
+
+You can add date based price rates (startDate, endDate, dailyPrice) from create car and update car pages from the admin dashboard. You need to toggle **Date Based Price** option first.
+
+If you want to set a rate for only one day for example 02/16/2025, you need to set startDate and endDate to 02/16/2025.
+
+Date based price rates are used with daily price to calculate the total price.
+
 ## Calculation
+
+If date price rates are not used, here is the price calculation logic.
 
 If all other pricing fields are not set, price for `N` days is: `N * DailyPrice`
 
