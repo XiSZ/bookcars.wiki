@@ -53,3 +53,4 @@ Here is an example calculation for 42 days:
 5. If Monthly price is not set and Weekly price is not set and  Bi-Weekly price is not set, `price = 42 * DailyPrice`
 
 
+The algorithm is implemented in the following [function](https://github.com/aelassas/bookcars/blob/ca25cd4a6b71850cb57566992a980cf0387f18bf/packages/bookcars-helper/index.ts#L254). This function is utilized by both the frontend and the mobile app to calculate the total price of each car. By being accessible across both platforms, it ensures consistency in how the price is computed, providing users with accurate and up-to-date pricing information regardless of the interface they use. Whether accessed through the web or mobile, the function retrieves relevant data and applies the necessary calculations to determine the total cost, factoring in various dynamic variables such as rental duration, custom rates, and any additional fees.
