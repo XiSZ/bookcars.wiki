@@ -31,7 +31,7 @@ Date based price rates are used with daily price to calculate the total price.
 
 ## Calculation
 
-If date price rates are not used, here is the price calculation logic.
+If date based price rates are not used, below is the price calculation logic.
 
 If all other pricing fields are not set, price for `N` days is: `N * DailyPrice`
 
