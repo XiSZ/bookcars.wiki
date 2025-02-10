@@ -10,6 +10,7 @@ Cars have the following pricing fields:
 * Discounted Weekly price (7 days - optional)
 * Monthly price (30 days - optional)
 * Discounted Monthly price (30 days - optional)
+* Date Based Price Rates (optional)
 
 Only Daily price is required. Other prices are optional.
 
