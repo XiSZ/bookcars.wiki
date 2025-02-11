@@ -313,6 +313,8 @@ Now, we are going to build the frontend on a desktop PC and install it on Apache
      VITE_BC_MIN_LOCATIONS=4
      VITE_BC_WEBSITE_NAME=BookCars
      VITE_BC_HIDE_SUPPLIERS=false
+     VITE_BC_MIN_PICK_UP_HOURS=1 # Minimum required time in hours before pick-up. Default is 1 hour.
+     VITE_BC_MIN_RENTAL_HOURS=1 # Minimum rental duration in hours between pick up and drop off. Default is 1 hour.
      ```
      Set the following options:
      ```
