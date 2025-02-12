@@ -77,6 +77,8 @@ BC_ADMIN_EMAIL=admin@bookcars.ma
 BC_RECAPTCHA_SECRET=RECAPTCHA_SECRET
 BC_WEBSITE_NAME=BookCars
 BC_TIMEZONE=UTC # TZ identifier https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+BC_IPINFO_API_KEY=IPINFO_API_KEY # required for more than 1000 requests/day
+BC_IPINFO_DEFAULT_COUNTRY=US # ISO 3166-1 alpha-2 (two-letter country code)
 ```
 
 On Windows, install IIS and update the following settings with these values:
