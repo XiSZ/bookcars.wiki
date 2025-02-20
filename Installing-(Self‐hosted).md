@@ -465,9 +465,9 @@ server {
     }
 }
 ```
-
+<!--
 Create `/var/www/cdn/bookcars` folder and add full access permissions to the user who is running BookCars API on `/var/www/cdn/bookcars`.
-
+-->
 If you want to enable SSL, uncomment and set these lines:
 ```
 #listen 3001 http2 ssl default_server;
