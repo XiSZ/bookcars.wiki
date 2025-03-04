@@ -55,8 +55,6 @@ Copy your STMP login email (ex: 8627f6003@smtp-brevo.com), and your master passw
 
 Paste your smtp login and master password in api/.env:
 
-
-
 ```
 BC_SMTP_HOST=smtp-relay.brevo.com
 BC_SMTP_PORT=587
