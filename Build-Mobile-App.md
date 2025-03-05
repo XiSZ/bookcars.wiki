@@ -19,7 +19,7 @@ npm i -g eas-cli
 
 * Go to [expo.dev](https://expo.dev), Click on *Pojects* then *Create a Project*. Set *BookCars* as project name and click on *Create*.
 
-* Go to *BookCars* project and copy the **project ID**. Open *./mobile/app.json* and paste the **project ID** in **extra.eas.projectId**.
+* Go to *BookCars* project and copy the **project ID**. Open *./mobile/app.json* and paste the **project ID** in **extra.eas.projectId**. Change **owner** field as well (use your expo.dev login).
 
 * Go to *./mobile* folder and run the following command to login to expo:
 ```
