@@ -35,6 +35,17 @@ VITE_BC_HIDE_SUPPLIERS=true
 
 Then re-run the frontend if you are in a development environment or redeploy the frontend if you are in a production environment.
 
+## How Do I Set Minimum Rental Days for a Supplier?
+
+You can set the **minimum rental days** for a supplier from the **Supplier** page in the admin dashboard. This setting ensures that customers can only book rentals that meet or exceed the specified minimum rental period. 
+
+If the **minimum rental days** for a supplier is set to **3**, only rental periods of **3 days or more** will be allowed. Rental searches with a duration **less than 3 days** will not display available vehicles from that supplier.  
+
+### Example:  
+- **Minimum Rental Days:** `3`  
+- **Customer searches for a 2-day rental:** ❌ No results will be shown.  
+- **Customer searches for a 3-day or longer rental:** ✅ Available vehicles will be displayed.  
+
 ## How do I set up brevo as email provider?
 
 First sign up on brevo: https://www.brevo.com/products/transactional-email/
