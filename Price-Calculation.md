@@ -30,6 +30,20 @@ If you want to set a rate for only one day for example 02/16/2025, you need to s
 
 Date based price rates are used with daily price to calculate the total price.
 
+## Price Change Rate
+
+You can set a **price change rate (+/- %)** from the **Create Supplier** and **Update Supplier** pages in the admin dashboard. This rate is applied to calculate the total rental price, and it can be either **positive** (markup) or **negative** (discount).
+
+If the **price change rate** is **positive**, the total price increases.
+
+If the **price change rate** is **negative**, the total price decreases.
+
+For example if the price change rate is equal to `10%` and the rental price is `$100`, the total price will be: `$100 + $100 * 10% = $110`
+
+And if the price change rate is equal to `-10%` and the rental price is `$100`, the total price will be: `$100 - $100 * 10% = $90`
+
+This feature allows flexible pricing adjustments based on supplier preferences.
+
 ## Calculation Algorithm
 
 If date based price rates option is toggeled, Date based price rates are used with daily price to calculate the total price. First, we set the current date to the booking start date. To get the price of the current day, we loop through all date based price rates and we check if current day is between startDate and endDate. If we find a match, we get the current price rate. If no match is found we take the default daily or discounted daily price of the car as price rate. We add the price rate to the total price. Then, we move on to the next day until the last day is reached.
