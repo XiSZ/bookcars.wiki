@@ -46,6 +46,21 @@ If the **minimum rental days** for a supplier is set to **3**, only rental perio
 - **Customer searches for a 2-day rental:** ❌ No results will be shown.  
 - **Customer searches for a 3-day or longer rental:** ✅ Available vehicles will be displayed.  
 
+## How Can I Enable *Pay at Counter* and *Pay Deposit* Checkout Options?
+
+To enable the **Pay at Counter** and **Pay Deposit** checkout options, follow these steps:  
+
+1. Go to the **Supplier** page in the **Admin Dashboard**.  
+2. Locate the option **"Authorize Payment Later"**.  
+3. Toggle this option **ON** to allow customers to:  
+   - **Pay at Counter** (pay the full amount in person).  
+   - **Pay Deposit** (pay a partial amount upfront and the rest later).  
+
+### Important Note:  
+- If **"Authorize Payment Later"** is **disabled**, only the **Pay in Full Online** option will be available at checkout.  
+
+This feature gives suppliers flexibility in how they handle payments, allowing customers to choose their preferred payment method. 💳✅  
+
 ## How do I set up brevo as email provider?
 
 First sign up on brevo: https://www.brevo.com/products/transactional-email/
