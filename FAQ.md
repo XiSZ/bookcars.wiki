@@ -61,6 +61,14 @@ To enable the **Pay at Counter** and **Pay Deposit** checkout options, follow th
 
 This feature gives suppliers flexibility in how they handle payments, allowing customers to choose their preferred payment method. 💳✅  
 
+## How do I limit the number of cars for a supplier in search results?
+
+You can limit the number of cars for a supplier in search results by setting the maximum number of cars allowed for a supplier from the **Create/Update Supplier** pages in the admin dashboard. Use the field **"Max Allowed Cars in Search"** to configure this.
+
+- To allow **unlimited cars**, leave the **"Max Allowed Cars in Search"** field **empty**.
+- To **hide all cars** for a supplier, set **"Max Allowed Cars in Search"** to **0**.
+- To allow for example **5 cars**, set **"Max Allowed Cars in Search"** to **5**.
+
 ## How do I set up brevo as email provider?
 
 First sign up on brevo: https://www.brevo.com/products/transactional-email/
