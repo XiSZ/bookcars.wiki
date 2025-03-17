@@ -69,6 +69,12 @@ You can limit the number of cars for a supplier in search results by setting the
 - To **hide all cars** for a supplier, set **"Max Allowed Cars in Search"** to **0**.
 - To allow for example **5 cars**, set **"Max Allowed Cars in Search"** to **5**.
 
+## How to notify the admin when a supplier creates a new car?
+
+To notify the admin when a supplier creates a new car, enable the **"Notify Admin on New Car"** option from the **Create/Update Supplier** page in the admin dashboard. When this option is enabled, the admin will be automatically notified whenever a supplier adds a new car.
+
+To receive email notifications, ensure that the **"Enable Email Notifications"** option is enabled for the admin user in the **Settings** page of the admin dashboard.
+
 ## How do I set up brevo as email provider?
 
 First sign up on brevo: https://www.brevo.com/products/transactional-email/
