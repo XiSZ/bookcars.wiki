@@ -75,6 +75,17 @@ To notify the admin when a supplier creates a new car, enable the **"Notify Admi
 
 To receive email notifications, ensure that the **"Enable Email Notifications"** option is enabled for the admin user in the **Settings** page of the admin dashboard.
 
+## How can I show bank details to suppliers?
+
+To show bank details to suppliers, follow these steps:
+
+1. **Login as admin** to the admin dashboard.  
+2. Click on your avatar in the top right corner, then select **Settings**.  
+3. Navigate to the **Bank Details** section.  
+4. Add your bank details and enable the **Show Bank Details Page** option.  
+
+Once enabled, a new menu item called **Bank Details** will appear in the navbar, allowing suppliers to view the bank details.
+
 ## How do I set up brevo as email provider?
 
 First sign up on brevo: https://www.brevo.com/products/transactional-email/
