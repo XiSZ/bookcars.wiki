@@ -186,7 +186,9 @@ VITE_BC_DEPOSIT_FILTER_VALUE_1=250
 VITE_BC_DEPOSIT_FILTER_VALUE_2=500
 VITE_BC_DEPOSIT_FILTER_VALUE_3=750
 VITE_BC_WEBSITE_NAME=BookCars
-VITE_BC_HIDE_SUPPLIERS=false
+VITE_BC_CONTACT_EMAIL=info@bookcars.ma
+VITE_BC_RECAPTCHA_ENABLED=false
+VITE_BC_RECAPTCHA_SITE_KEY=GOOGLE_RECAPTCHA_SITE_KEY
 ```
 
 `VITE_BC_PAGINATION_MODE`: You can choose between `classic` or `infinite_scroll`. This option defaults to `classic`. If you choose `classic`, you will get a classic pager with next and previous buttons on desktop and infinite scroll on mobile. If you choose `infinite_scroll`, you will get infinite scroll on desktop and mobile.
@@ -237,6 +239,7 @@ VITE_BC_APPLE_ID=XXXXXXXXXX
 VITE_BC_GG_APP_ID=XXXXXXXXXX
 VITE_BC_MIN_LOCATIONS=4
 VITE_BC_WEBSITE_NAME=BookCars
+VITE_BC_HIDE_SUPPLIERS=false
 VITE_BC_MIN_PICK_UP_HOURS=1 # Minimum required time in hours before pick-up. Default is 1 hour.
 VITE_BC_MIN_RENTAL_HOURS=1 # Minimum rental duration in hours between pick up and drop off. Default is 1 hour.
 VITE_BC_MAP_LATITUDE=34.0268755 # Default map latitude
