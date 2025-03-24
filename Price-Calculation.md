@@ -32,7 +32,7 @@ Date based price rates are used with daily price to calculate the total price.
 
 ## Price Change Rate
 
-You can set a **price change rate (+/- %)** from the **Create Supplier** and **Update Supplier** pages in the admin dashboard. This rate is applied to calculate the total rental price, and it can be either **positive** (markup) or **negative** (discount).
+You can set a **price change rate (+/- %)** from the **Create Supplier** and **Update Supplier** pages in the admin dashboard. This rate is applied to calculate the total rental price, and it can be either **positive** (markup) or **negative** (discount). Only admins can edit this field.
 
 If the **price change rate** is **positive**, the total price increases.
 
