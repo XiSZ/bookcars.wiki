@@ -63,7 +63,7 @@ This feature gives suppliers flexibility in how they handle payments, allowing c
 
 ## How do I limit the number of cars for a supplier in search results?
 
-You can limit the number of cars for a supplier in search results by setting the maximum number of cars allowed for a supplier from the **Create/Update Supplier** pages in the admin dashboard. Use the field **"Max Allowed Cars in Search"** to configure this.
+You can limit the number of cars for a supplier in search results by setting the maximum number of cars allowed for a supplier from the **Create/Update Supplier** pages in the admin dashboard. Use the field **"Max Allowed Cars in Search"** to configure this. Only admins can edit this field.
 
 - To allow **unlimited cars**, leave the **"Max Allowed Cars in Search"** field **empty**.
 - To **hide all cars** for a supplier, set **"Max Allowed Cars in Search"** to **0**.
@@ -71,7 +71,7 @@ You can limit the number of cars for a supplier in search results by setting the
 
 ## How to notify the admin when a supplier creates a new car?
 
-To notify the admin when a supplier creates a new car, enable the **"Notify Admin on New Car"** option from the **Create/Update Supplier** page in the admin dashboard. When this option is enabled, the admin will be automatically notified whenever a supplier adds a new car.
+To notify the admin when a supplier creates a new car, enable the **"Notify Admin on New Car"** option from the **Create/Update Supplier** page in the admin dashboard. When this option is enabled, the admin will be automatically notified whenever a supplier adds a new car. Only admins can edit this field.
 
 To receive email notifications, ensure that the **"Enable Email Notifications"** option is enabled for the admin user in the **Settings** page of the admin dashboard.
 
