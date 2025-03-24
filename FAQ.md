@@ -86,6 +86,12 @@ To show bank details to suppliers, follow these steps:
 
 Once enabled, a new menu item called **Bank Details** will appear in the navbar, allowing suppliers to view the bank details.
 
+Only admins can edit bank details.
+
+## How do I set a price change rate for a supplier?
+
+Check out this [doc](https://github.com/aelassas/bookcars/wiki/Price-Calculation#price-change-rate) to set a price change rate for a supplier.
+
 ## How do I set up brevo as email provider?
 
 First sign up on brevo: https://www.brevo.com/products/transactional-email/
