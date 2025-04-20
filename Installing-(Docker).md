@@ -15,7 +15,7 @@ BC_PORT=4002
 BC_HTTPS=false
 BC_PRIVATE_KEY=/etc/ssl/bookcars.key
 BC_CERTIFICATE=/etc/ssl/bookcars.crt
-BC_DB_URI=mongodb://admin:PASSWORD@mongo:27017/bookcars?authSource=admin&appName=bookcars
+BC_DB_URI=mongodb://admin:admin@mongo:27017/bookcars?authSource=admin&appName=bookcars
 BC_DB_SSL=false
 BC_DB_SSL_CERT=/etc/ssl/bookcars.crt
 BC_DB_SSL_CA=/etc/ssl/bookcars.ca.pem
@@ -61,7 +61,7 @@ BC_IPINFO_DEFAULT_COUNTRY=US # ISO 3166-1 alpha-2 (two-letter country code)
 
 Set the following options:
 ```
-BC_DB_URI=mongodb://admin:PASSWORD@mongo:27017/bookcars?authSource=admin&appName=bookcars
+BC_DB_URI=mongodb://admin:admin@mongo:27017/bookcars?authSource=admin&appName=bookcars
 BC_COOKIE_SECRET=COOKIE_SECRET
 BC_AUTH_COOKIE_DOMAIN=localhost
 BC_JWT_SECRET=JWT_SECRET
@@ -75,7 +75,7 @@ BC_FRONTEND_HOST=http://localhost/
 BC_RECAPTCHA_SECRET=RECAPTCHA_SECRET
 ```
 
-If you want to use MongoDB Atlas, put you MongoDB Atlas URI in `BC_DB_URI` otherwise replace `PASSWORD` in `BC_DB_URI` with your MongoDB password. Replace `JWT_SECRET` with a secret token. Finally, set the SMTP options. SMTP options are necessary for sign up. You can use [sendgrid](https://sendgrid.com/) or any other transactional email provider. 
+If you want to use MongoDB Atlas, put you MongoDB Atlas URI in `BC_DB_URI` otherwise replace the second `admin` in `BC_DB_URI` with your MongoDB password. Replace `JWT_SECRET` with a secret token. Finally, set the SMTP options. SMTP options are necessary for sign up. You can use [sendgrid](https://sendgrid.com/) or any other transactional email provider. 
 
 If you choose sendgrid, create an account on [sendgrid.com](https://sendgrid.com/), login and go to the dashboard. On the left panel, click on **Email API**, then on **Integration Guide**. Then, choose **SMTP Relay** and follow the steps. You will be prompted to create an API Key. Once you create the API Key and verify the smtp relay, copy the API key in `BC_SMTP_PASS` in *./api/.env*. Sendgrid's free plan allows to send up to 100 emails/day. If you need to send more than 100 emails/day, switch to a paid plan or choose another transactional email provider.
 
