@@ -1,8 +1,8 @@
-1. Create `api/.env.docker.development` (Check `api/.env.docker.example`)
+1. Create `api/.env.docker` (Check `api/.env.docker.example`)
 
-2. Create `backend/.env.docker.development` (Check `backend/.env.docker.development.example`)
+2. Create `backend/.env.docker` (Check `backend/.env.docker.example`)
 
-3. Create `fontend/.env.docker.development` (Check `frontend/.env.docker.development.example`)
+3. Create `fontend/.env.docker` (Check `frontend/.env.docker.example`)
 
 4. Start the development environment:
 
