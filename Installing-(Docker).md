@@ -43,7 +43,7 @@ BC_CDN_LICENSES=/var/www/cdn/bookcars/licenses
 BC_CDN_TEMP_LICENSES=/var/www/cdn/bookcars/temp/licenses
 BC_DEFAULT_LANGUAGE=en
 BC_BACKEND_HOST=http://localhost:3001/
-BC_FRONTEND_HOST=http://localhost/
+BC_FRONTEND_HOST=http://localhost:8080/
 BC_MINIMUM_AGE=21
 BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
@@ -145,16 +145,16 @@ VITE_BC_PAGE_SIZE=30
 VITE_BC_CARS_PAGE_SIZE=15
 VITE_BC_BOOKINGS_PAGE_SIZE=20
 VITE_BC_BOOKINGS_MOBILE_PAGE_SIZE=10
-VITE_BC_CDN_USERS=http://localhost/cdn/bookcars/users
-VITE_BC_CDN_TEMP_USERS=http://localhost/cdn/bookcars/temp/users
-VITE_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
-VITE_BC_CDN_TEMP_CARS=http://localhost/cdn/bookcars/temp/cars
-VITE_BC_CDN_LOCATIONS=http://localhost/cdn/bookcars/locations
-VITE_BC_CDN_TEMP_LOCATIONS=http://localhost/cdn/bookcars/temp/locations
-VITE_BC_CDN_CONTRACTS=http://localhost/cdn/bookcars/contracts
-VITE_BC_CDN_TEMP_CONTRACTS=http://localhost/cdn/bookcars/temp/contracts
-VITE_BC_CDN_LICENSES=http://localhost/cdn/bookcars/licenses
-VITE_BC_CDN_TEMP_LICENSES=http://localhost/cdn/bookcars/temp/licenses
+VITE_BC_CDN_USERS=http://localhost:4002/cdn/bookcars/users
+VITE_BC_CDN_TEMP_USERS=http://localhost:4002/cdn/bookcars/temp/users
+VITE_BC_CDN_CARS=http://localhost:4002/cdn/bookcars/cars
+VITE_BC_CDN_TEMP_CARS=http://localhost:4002/cdn/bookcars/temp/cars
+VITE_BC_CDN_LOCATIONS=http://localhost:4002/cdn/bookcars/locations
+VITE_BC_CDN_TEMP_LOCATIONS=http://localhost:4002/cdn/bookcars/temp/locations
+VITE_BC_CDN_CONTRACTS=http://localhost:4002/cdn/bookcars/contracts
+VITE_BC_CDN_TEMP_CONTRACTS=http://localhost:4002/cdn/bookcars/temp/contracts
+VITE_BC_CDN_LICENSES=http://localhost:4002/cdn/bookcars/licenses
+VITE_BC_CDN_TEMP_LICENSES=http://localhost:4002/cdn/bookcars/temp/licenses
 VITE_BC_SUPPLIER_IMAGE_WIDTH=60
 VITE_BC_SUPPLIER_IMAGE_HEIGHT=30
 VITE_BC_CAR_IMAGE_WIDTH=300
@@ -174,21 +174,23 @@ VITE_BC_RECAPTCHA_SITE_KEY=GOOGLE_RECAPTCHA_SITE_KEY
 Set the following options:
 ```
 VITE_BC_API_HOST=http://localhost:4002
-VITE_BC_CDN_USERS=http://localhost/cdn/bookcars/users
-VITE_BC_CDN_TEMP_USERS=http://localhost/cdn/bookcars/temp/users
-VITE_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
-VITE_BC_CDN_TEMP_CARS=http://localhost/cdn/bookcars/temp/cars
-VITE_BC_CDN_CONTRACTS=http://localhost/cdn/bookcars/contracts
-VITE_BC_CDN_TEMP_CONTRACTS=http://localhost/cdn/bookcars/temp/contracts
-VITE_BC_CDN_LICENSES=http://localhost/cdn/bookcars/licenses
-VITE_BC_CDN_TEMP_LICENSES=http://localhost/cdn/bookcars/temp/licenses
+VITE_BC_CDN_USERS=http://localhost:4002/cdn/bookcars/users
+VITE_BC_CDN_TEMP_USERS=http://localhost:4002/cdn/bookcars/temp/users
+VITE_BC_CDN_CARS=http://localhost:4002/cdn/bookcars/cars
+VITE_BC_CDN_TEMP_CARS=http://localhost:4002/cdn/bookcars/temp/cars
+VITE_BC_CDN_LOCATIONS=http://localhost:4002/cdn/bookcars/locations
+VITE_BC_CDN_TEMP_LOCATIONS=http://localhost:4002/cdn/bookcars/temp/locations
+VITE_BC_CDN_CONTRACTS=http://localhost:4002/cdn/bookcars/contracts
+VITE_BC_CDN_TEMP_CONTRACTS=http://localhost:4002/cdn/bookcars/temp/contracts
+VITE_BC_CDN_LICENSES=http://localhost:4002/cdn/bookcars/licenses
+VITE_BC_CDN_TEMP_LICENSES=http://localhost:4002/cdn/bookcars/temp/licenses
 ```
 
 The following settings are very important and if they are not set properly, authentication won't work:
 ```
 BC_AUTH_COOKIE_DOMAIN=localhost
 BC_BACKEND_HOST=http://localhost:3001/
-BC_FRONTEND_HOST=http://localhost/
+BC_FRONTEND_HOST=http://localhost:8080/
 ```
 
 Replace `localhost` with an IP or FQDN. That is if you access the backend from http://<FQDN>:3001/. `BC_BACKEND_HOST` should be http://<FQDN>:3001/. The same goes for `BC_FRONTEND_HOST`. And `BC_AUTH_COOKIE_DOMAIN` should be FQDN.
@@ -207,11 +209,11 @@ VITE_BC_PAGE_SIZE=30
 VITE_BC_CARS_PAGE_SIZE=15
 VITE_BC_BOOKINGS_PAGE_SIZE=20
 VITE_BC_BOOKINGS_MOBILE_PAGE_SIZE=10
-VITE_BC_CDN_USERS=http://localhost/cdn/bookcars/users
-VITE_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
-VITE_BC_CDN_LOCATIONS=http://localhost/cdn/bookcars/locations
-VITE_BC_CDN_LICENSES=http://localhost/cdn/bookcars/licenses
-VITE_BC_CDN_TEMP_LICENSES=http://localhost/cdn/bookcars/temp/licenses
+VITE_BC_CDN_USERS=http://localhost:4002/cdn/bookcars/users
+VITE_BC_CDN_CARS=http://localhost:4002/cdn/bookcars/cars
+VITE_BC_CDN_LOCATIONS=http://localhost:4002/cdn/bookcars/locations
+VITE_BC_CDN_LICENSES=http://localhost:4002/cdn/bookcars/licenses
+VITE_BC_CDN_TEMP_LICENSES=http://localhost:4002/cdn/bookcars/temp/licenses
 VITE_BC_SUPPLIER_IMAGE_WIDTH=60
 VITE_BC_SUPPLIER_IMAGE_HEIGHT=30
 VITE_BC_CAR_IMAGE_WIDTH=300
@@ -245,10 +247,11 @@ VITE_BC_MAP_ZOOM=5 # Default map zoom
 Set the following options:
 ```
 VITE_BC_API_HOST=http://localhost:4002
-VITE_BC_CDN_USERS=http://localhost/cdn/bookcars/users
-VITE_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
-VITE_BC_CDN_LICENSES=http://localhost/cdn/bookcars/licenses
-VITE_BC_CDN_TEMP_LICENSES=http://localhost/cdn/bookcars/temp/licenses
+VITE_BC_CDN_USERS=http://localhost:4002/cdn/bookcars/users
+VITE_BC_CDN_CARS=http://localhost:4002/cdn/bookcars/cars
+VITE_BC_CDN_LOCATIONS=http://localhost:4002/cdn/bookcars/locations
+VITE_BC_CDN_LICENSES=http://localhost:4002/cdn/bookcars/licenses
+VITE_BC_CDN_TEMP_LICENSES=http://localhost:4002/cdn/bookcars/temp/licenses
 VITE_BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 VITE_BC_BASE_CURRENCY=USD
 VITE_BC_SET_LANGUAGE_FROM_IP=false
@@ -292,8 +295,35 @@ You can find PayPal client id in [PayPal Developer Dashboard](https://developer.
 
 5. Open `./docker-compose.yml` and set MongoDB password:
 ```yaml
-version: "3.8"
 services:
+  mongo:
+    image: mongo:latest
+    command: mongod --quiet --logpath /dev/null
+    restart: always
+    environment:
+      # Provide your credentials here
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: admin
+    ports:
+      - 27018:27017
+    volumes:
+      - mongodb_data:/data/db
+      - mongodb_config:/data/configdb
+
+  mongo-express:
+    image: mongo-express:latest
+    restart: always
+    ports:
+      - 8084:8081
+    environment:
+      ME_CONFIG_MONGODB_ADMINUSERNAME: admin
+      ME_CONFIG_MONGODB_ADMINPASSWORD: admin
+      ME_CONFIG_MONGODB_SERVER: mongo
+      ME_CONFIG_BASICAUTH_USERNAME: admin
+      ME_CONFIG_BASICAUTH_PASSWORD: admin
+    depends_on:
+      - mongo
+
   api:
     build: 
       context: .
@@ -306,17 +336,6 @@ services:
       - mongo
     volumes:
       - cdn:/var/www/cdn/bookcars
-
-  mongo:
-    image: mongo:latest
-    command: mongod --quiet --logpath /dev/null
-    restart: always
-    environment:
-      # Provide your credentials here
-      MONGO_INITDB_ROOT_USERNAME: admin
-      MONGO_INITDB_ROOT_PASSWORD: PASSWORD
-    ports:
-      - 27017:27017
 
   backend:
     build: 
@@ -334,15 +353,18 @@ services:
     depends_on:
       - api
     ports:
-      - 80:80
+      - 8080:80
+      - 8443:443
     volumes:
       - cdn:/var/www/cdn/bookcars
 
 volumes:
   cdn:
+  mongodb_data:
+  mongodb_config:
 ```
 
-If you want to use MongoDB Atlas, remove `mongo` container. Otherwise, replace `PASSWORD` with the password that you have set in `BC_DB_URI` in `./api/.env.docker`.
+If you want to use MongoDB Atlas, remove `mongo` container. Otherwise, replace `admin` with the password that you have set in `BC_DB_URI` in `./api/.env.docker`.
 
 6. Build and run docker image:
 ```bash
@@ -370,7 +392,11 @@ If you want to check the logs of the containers for troubleshooting, use the fol
 docker compose logs
 ```
 
-That's it! BookCars backend is accessible from http://\<hostname\>:3001 and BookCars frontend is accessible from http://\<hostname\>.
+That's it! You can access the services:
+- Frontend: http://localhost:8080
+- Backend: http://localhost:3001
+- API: http://localhost:4002
+- MongoDB Express: http://localhost:8084
 
 If you run BookCars for the first time, you'll start from an empty database. So you have to create an admin user from the backend by filling the from http://\<hostname\>:3001/sign-up. SMTP settings must configured to process sign up. Then, secure the backend by opening `backend/src/App.tsx` and commenting the following lines:
 ```
@@ -380,7 +406,7 @@ const SignUp = lazy(() => import('./pages/SignUp'))
 
 You'll need to rebuild and run Docker image:
 ```bash
-docker compose build --no-cache
+docker compose build --no-cache backend
 docker compose up
 ```
 
@@ -417,7 +443,7 @@ BC_HTTPS=true
 BC_PRIVATE_KEY=/etc/ssl/bookcars.key
 BC_CERTIFICATE=/etc/ssl/bookcars.crt
 BC_BACKEND_HOST=http://localhost:3001/
-BC_FRONTEND_HOST=http://localhost/
+BC_FRONTEND_HOST=http://localhost:8080/
 ```
 
 Replace `http://localhost` with `https://<fqdn>`.
@@ -426,15 +452,19 @@ Replace `http://localhost` with `https://<fqdn>`.
 For the backend, update the following options in `./backend/.env.docker`:
 ```
 VITE_BC_API_HOST=http://localhost:4002
-VITE_BC_CDN_USERS=http://localhost/cdn/bookcars/users
-VITE_BC_CDN_TEMP_USERS=http://localhost/cdn/bookcars/temp/users
-VITE_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
-VITE_BC_CDN_TEMP_CARS=http://localhost/cdn/bookcars/temp/cars
-VITE_BC_CDN_LOCATIONS=http://localhost/cdn/bookcars/locations
-VITE_BC_CDN_TEMP_LOCATIONS=http://localhost/cdn/bookcars/temp/locations
+VITE_BC_CDN_USERS=http://localhost:4002/cdn/bookcars/users
+VITE_BC_CDN_TEMP_USERS=http://localhost:4002/cdn/bookcars/temp/users
+VITE_BC_CDN_CARS=http://localhost:4002/cdn/bookcars/cars
+VITE_BC_CDN_TEMP_CARS=http://localhost:4002/cdn/bookcars/temp/cars
+VITE_BC_CDN_LOCATIONS=http://localhost:4002/cdn/bookcars/locations
+VITE_BC_CDN_TEMP_LOCATIONS=http://localhost:4002/cdn/bookcars/temp/locations
+VITE_BC_CDN_CONTRACTS=http://localhost:4002/cdn/bookcars/contracts
+VITE_BC_CDN_TEMP_CONTRACTS=http://localhost:4002/cdn/bookcars/temp/contracts
+VITE_BC_CDN_LICENSES=http://localhost:4002/cdn/bookcars/licenses
+VITE_BC_CDN_TEMP_LICENSES=http://localhost:4002/cdn/bookcars/temp/licenses
 ```
 
-Replace `http://localhost` with `https://<fqdn>`.
+Replace `http://localhost` with `https://<fqdn>:4002`.
 
 Then, update `./backend/nginx.conf` as follows to enable SSL:
 ```
@@ -463,12 +493,14 @@ server {
 For the frontend, update the following options in `./frontend/.env.docker`:
 ```
 VITE_BC_API_HOST=http://localhost:4002
-VITE_BC_CDN_USERS=http://localhost/cdn/bookcars/users
-VITE_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
-VITE_BC_CDN_LOCATIONS=http://localhost/cdn/bookcars/locations
+VITE_BC_CDN_USERS=http://localhost:4002/cdn/bookcars/users
+VITE_BC_CDN_CARS=http://localhost:4002/cdn/bookcars/cars
+VITE_BC_CDN_LOCATIONS=http://localhost:4002/cdn/bookcars/locations
+VITE_BC_CDN_LICENSES=http://localhost:4002/cdn/bookcars/licenses
+VITE_BC_CDN_TEMP_LICENSES=http://localhost:4002/cdn/bookcars/temp/licenses
 ```
 
-Replace `http://localhost` with `https://<fqdn>`.
+Replace `http://localhost` with `https://<fqdn>:4002`.
 
 Add the port 443 to `./frontend/Dokerfile` as follows:
 ```
@@ -484,7 +516,7 @@ RUN npm run build
 
 FROM nginx:stable-alpine
 WORKDIR /usr/share/nginx/html
-RUN rm -rf *
+RUN rm -rf -- *
 COPY --from=build /bookcars/frontend/build .
 COPY ./frontend/nginx.conf /etc/nginx/conf.d/default.conf
 CMD ["nginx", "-g", "daemon off;"]
@@ -524,8 +556,35 @@ server {
 ### docker-compose.yml
 Update `./docker-compose.yml` to load your private key `bookcars.key` and your certificate `bookcars.crt`, and add the port 443 to the frontend as follows:
 ```yaml
-version: "3.8"
 services:
+  mongo:
+    image: mongo:latest
+    command: mongod --quiet --logpath /dev/null
+    restart: always
+    environment:
+      # Provide your credentials here
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: admin
+    ports:
+      - 27018:27017
+    volumes:
+      - mongodb_data:/data/db
+      - mongodb_config:/data/configdb
+
+  mongo-express:
+    image: mongo-express:latest
+    restart: always
+    ports:
+      - 8084:8081
+    environment:
+      ME_CONFIG_MONGODB_ADMINUSERNAME: admin
+      ME_CONFIG_MONGODB_ADMINPASSWORD: admin
+      ME_CONFIG_MONGODB_SERVER: mongo
+      ME_CONFIG_BASICAUTH_USERNAME: admin
+      ME_CONFIG_BASICAUTH_PASSWORD: admin
+    depends_on:
+      - mongo
+
   api:
     build: 
       context: .
@@ -540,16 +599,6 @@ services:
       - cdn:/var/www/cdn/bookcars
       - ./bookcars.key:/etc/ssl/bookcars.key
       - ./bookcars.crt:/etc/ssl/bookcars.crt
-
-  mongo:
-    image: mongo:latest
-    restart: always
-    environment:
-      # Provide your credentials here
-      MONGO_INITDB_ROOT_USERNAME: admin
-      MONGO_INITDB_ROOT_PASSWORD: PASSWORD
-    ports:
-      - 27017:27017
 
   backend:
     build: 
@@ -570,8 +619,8 @@ services:
     depends_on:
       - api
     ports:
-      - 80:80
-      - 443:443
+      - 8080:80
+      - 8443:443
     volumes:
       - cdn:/var/www/cdn/bookcars
       - ./bookcars.key:/etc/ssl/bookcars.key
@@ -579,10 +628,12 @@ services:
 
 volumes:
   cdn:
+  mongodb_data:
+  mongodb_config:
 ```
 
 Rebuild and run Docker image:
 ```bash
-docker compose build --no-cache
+docker compose build --no-cache api backend frontend
 docker compose up
 ```
