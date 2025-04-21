@@ -296,7 +296,7 @@ You can find PayPal client id in [PayPal Developer Dashboard](https://developer.
 5. Open `./docker-compose.yml` and set MongoDB password:
 ```yaml
 services:
-  mongo:
+  bc-mongo:
     image: mongo:latest
     command: mongod --quiet --logpath /dev/null
     restart: always
@@ -310,7 +310,7 @@ services:
       - mongodb_data:/data/db
       - mongodb_config:/data/configdb
 
-  mongo-express:
+  bc-mongo-express:
     image: mongo-express:latest
     restart: always
     ports:
@@ -318,13 +318,13 @@ services:
     environment:
       ME_CONFIG_MONGODB_ADMINUSERNAME: admin
       ME_CONFIG_MONGODB_ADMINPASSWORD: admin
-      ME_CONFIG_MONGODB_SERVER: mongo
+      ME_CONFIG_MONGODB_SERVER: bc-mongo
       ME_CONFIG_BASICAUTH_USERNAME: admin
       ME_CONFIG_BASICAUTH_PASSWORD: admin
     depends_on:
-      - mongo
+      - bc-mongo
 
-  api:
+  bc-api:
     build: 
       context: .
       dockerfile: ./api/Dockerfile
@@ -333,25 +333,25 @@ services:
     ports:
       - 4002:4002
     depends_on:
-      - mongo
+      - bc-mongo
     volumes:
       - cdn:/var/www/cdn/bookcars
 
-  backend:
+  bc-backend:
     build: 
       context: .
       dockerfile: ./backend/Dockerfile
     depends_on:
-      - api
+      - bc-api
     ports:
       - 3001:3001
 
-  frontend:
+  bc-frontend:
     build: 
       context: .
       dockerfile: ./frontend/Dockerfile
     depends_on:
-      - api
+      - bc-api
     ports:
       - 8080:80
       - 8443:443
@@ -557,7 +557,7 @@ server {
 Update `./docker-compose.yml` to load your private key `bookcars.key` and your certificate `bookcars.crt`, and add the port 443 to the frontend as follows:
 ```yaml
 services:
-  mongo:
+  bc-mongo:
     image: mongo:latest
     command: mongod --quiet --logpath /dev/null
     restart: always
@@ -571,7 +571,7 @@ services:
       - mongodb_data:/data/db
       - mongodb_config:/data/configdb
 
-  mongo-express:
+  bc-mongo-express:
     image: mongo-express:latest
     restart: always
     ports:
@@ -579,13 +579,13 @@ services:
     environment:
       ME_CONFIG_MONGODB_ADMINUSERNAME: admin
       ME_CONFIG_MONGODB_ADMINPASSWORD: admin
-      ME_CONFIG_MONGODB_SERVER: mongo
+      ME_CONFIG_MONGODB_SERVER: bc-mongo
       ME_CONFIG_BASICAUTH_USERNAME: admin
       ME_CONFIG_BASICAUTH_PASSWORD: admin
     depends_on:
-      - mongo
+      - bc-mongo
 
-  api:
+  bc-api:
     build: 
       context: .
       dockerfile: ./api/Dockerfile
@@ -594,30 +594,30 @@ services:
     ports:
       - 4002:4002
     depends_on:
-      - mongo
+      - bc-mongo
     volumes:
       - cdn:/var/www/cdn/bookcars
       - ./bookcars.key:/etc/ssl/bookcars.key
       - ./bookcars.crt:/etc/ssl/bookcars.crt
 
-  backend:
+  bc-backend:
     build: 
       context: .
       dockerfile: ./backend/Dockerfile
     depends_on:
-      - api
+      - bc-api
     ports:
       - 3001:3001
     volumes:
       - ./bookcars.key:/etc/ssl/bookcars.key
       - ./bookcars.crt:/etc/ssl/bookcars.crt
 
-  frontend:
+  bc-frontend:
     build: 
       context: .
       dockerfile: ./frontend/Dockerfile
     depends_on:
-      - api
+      - bc-api
     ports:
       - 8080:80
       - 8443:443
