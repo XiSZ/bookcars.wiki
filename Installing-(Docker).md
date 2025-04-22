@@ -296,7 +296,7 @@ You can find PayPal client id in [PayPal Developer Dashboard](https://developer.
 5. Open `./docker-compose.yml` and set MongoDB password:
 ```yaml
 services:
-  bc-mongo:
+  mongo:
     image: mongo:latest
     command: mongod --quiet --logpath /dev/null
     restart: always
@@ -310,7 +310,7 @@ services:
       - mongodb_data:/data/db
       - mongodb_config:/data/configdb
 
-  bc-mongo-express:
+  mongo-express:
     image: mongo-express:latest
     restart: always
     ports:
@@ -318,11 +318,11 @@ services:
     environment:
       ME_CONFIG_MONGODB_ADMINUSERNAME: admin
       ME_CONFIG_MONGODB_ADMINPASSWORD: admin
-      ME_CONFIG_MONGODB_SERVER: bc-mongo
+      ME_CONFIG_MONGODB_SERVER: mongo
       ME_CONFIG_BASICAUTH_USERNAME: admin
       ME_CONFIG_BASICAUTH_PASSWORD: admin
     depends_on:
-      - bc-mongo
+      - mongo
 
   bc-api:
     build: 
@@ -333,7 +333,7 @@ services:
     ports:
       - 4002:4002
     depends_on:
-      - bc-mongo
+      - mongo
     volumes:
       - cdn:/var/www/cdn/bookcars
 
@@ -557,7 +557,7 @@ server {
 Update `./docker-compose.yml` to load your private key `bookcars.key` and your certificate `bookcars.crt`, and add the port 443 to the frontend as follows:
 ```yaml
 services:
-  bc-mongo:
+  mongo:
     image: mongo:latest
     command: mongod --quiet --logpath /dev/null
     restart: always
@@ -571,7 +571,7 @@ services:
       - mongodb_data:/data/db
       - mongodb_config:/data/configdb
 
-  bc-mongo-express:
+  mongo-express:
     image: mongo-express:latest
     restart: always
     ports:
@@ -579,11 +579,11 @@ services:
     environment:
       ME_CONFIG_MONGODB_ADMINUSERNAME: admin
       ME_CONFIG_MONGODB_ADMINPASSWORD: admin
-      ME_CONFIG_MONGODB_SERVER: bc-mongo
+      ME_CONFIG_MONGODB_SERVER: mongo
       ME_CONFIG_BASICAUTH_USERNAME: admin
       ME_CONFIG_BASICAUTH_PASSWORD: admin
     depends_on:
-      - bc-mongo
+      - mongo
 
   bc-api:
     build: 
@@ -594,7 +594,7 @@ services:
     ports:
       - 4002:4002
     depends_on:
-      - bc-mongo
+      - mongo
     volumes:
       - cdn:/var/www/cdn/bookcars
       - ./bookcars.key:/etc/ssl/bookcars.key
