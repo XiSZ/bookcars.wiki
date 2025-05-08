@@ -1,6 +1,8 @@
+<!--
 <p align="center">
   <img src="https://bookcars.github.io/content/bookcars.drawio.png" alt="" width="380" />
 </p>
+-->
 
 This section describes the software architecture of BookCars including the API, the frontend, the mobile app and the admin dashboard.
 
