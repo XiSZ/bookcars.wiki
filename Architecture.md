@@ -34,7 +34,7 @@ BookCars API exposes all BookCars functions needed for the admin dashboard, the 
 * *./api/src/paypal.ts* is the main entry point of PayPal API.
 * *./api/src/app.ts* is the main server where routes are loaded.
 * *./api/src/index.ts* is the main entry point of BookCars API.
-* *./api/__tests__/* folder contains unit tests of BookCars API.
+* *./api/\_\_tests\_\_/* folder contains unit tests of BookCars API.
 
 ### Frontend
 
