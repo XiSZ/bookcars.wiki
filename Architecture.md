@@ -6,9 +6,9 @@ This section describes the software architecture of BookCars including the API, 
 
 BookCars API is built with Node.js, Express and MongoDB.
 
-BookCars admin dashboard is built with Node.js, React and MUI.
+BookCars admin dashboard is built with React and MUI.
 
-BookCars frontend is built with Node.js, React, MUI, Stripe and PayPal.
+BookCars frontend is built with React, MUI, Stripe and PayPal.
 
 BookCars mobile app is built with React Native and Expo.
 
