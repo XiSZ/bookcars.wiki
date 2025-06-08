@@ -14,7 +14,7 @@ db = db.getSiblingDB('admin')
 db.createUser({ user: "admin", pwd: "PASSWORD", roles:["root"]})
 ```
 
-Replace PASSWORD with a strong password.
+Replace `PASSWORD` with a strong password.
 
 Secure MongoDB by changing mongod.conf as follows:
 ```
