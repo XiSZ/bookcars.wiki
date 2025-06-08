@@ -230,16 +230,16 @@ VITE_BC_PAGE_SIZE=30
 VITE_BC_CARS_PAGE_SIZE=15
 VITE_BC_BOOKINGS_PAGE_SIZE=20
 VITE_BC_BOOKINGS_MOBILE_PAGE_SIZE=10
-VITE_BC_CDN_USERS=http://localhost/cdn/bookcars/users
-VITE_BC_CDN_TEMP_USERS=http://localhost/cdn/bookcars/temp/users
-VITE_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
-VITE_BC_CDN_TEMP_CARS=http://localhost/cdn/bookcars/temp/cars
-VITE_BC_CDN_LOCATIONS=http://localhost/cdn/bookcars/locations
-VITE_BC_CDN_TEMP_LOCATIONS=http://localhost/cdn/bookcars/temp/locations
-VITE_BC_CDN_CONTRACTS=http://localhost/cdn/bookcars/contracts
-VITE_BC_CDN_TEMP_CONTRACTS=http://localhost/cdn/bookcars/temp/contracts
-VITE_BC_CDN_LICENSES=http://localhost/cdn/bookcars/licenses
-VITE_BC_CDN_TEMP_LICENSES=http://localhost/cdn/bookcars/temp/licenses
+VITE_BC_CDN_USERS=http://localhost:4002/cdn/bookcars/users
+VITE_BC_CDN_TEMP_USERS=http://localhost:4002/cdn/bookcars/temp/users
+VITE_BC_CDN_CARS=http://localhost:4002/cdn/bookcars/cars
+VITE_BC_CDN_TEMP_CARS=http://localhost:4002/cdn/bookcars/temp/cars
+VITE_BC_CDN_LOCATIONS=http://localhost:4002/cdn/bookcars/locations
+VITE_BC_CDN_TEMP_LOCATIONS=http://localhost:4002/cdn/bookcars/temp/locations
+VITE_BC_CDN_CONTRACTS=http://localhost:4002/cdn/bookcars/contracts
+VITE_BC_CDN_TEMP_CONTRACTS=http://localhost:4002/cdn/bookcars/temp/contracts
+VITE_BC_CDN_LICENSES=http://localhost:4002/cdn/bookcars/licenses
+VITE_BC_CDN_TEMP_LICENSES=http://localhost:4002/cdn/bookcars/temp/licenses
 VITE_BC_SUPPLIER_IMAGE_WIDTH=60
 VITE_BC_SUPPLIER_IMAGE_HEIGHT=30
 VITE_BC_CAR_IMAGE_WIDTH=300
@@ -259,19 +259,19 @@ VITE_BC_RECAPTCHA_SITE_KEY=GOOGLE_RECAPTCHA_SITE_KEY
 Set the following options:
 ```
 VITE_BC_API_HOST=http://localhost:4002
-VITE_BC_CDN_USERS=http://localhost/cdn/bookcars/users
-VITE_BC_CDN_TEMP_USERS=http://localhost/cdn/bookcars/temp/users
-VITE_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
-VITE_BC_CDN_TEMP_CARS=http://localhost/cdn/bookcars/temp/cars
-VITE_BC_CDN_LOCATIONS=http://localhost/cdn/bookcars/locations
-VITE_BC_CDN_TEMP_LOCATIONS=http://localhost/cdn/bookcars/temp/locations
-VITE_BC_CDN_CONTRACTS=http://localhost/cdn/bookcars/contracts
-VITE_BC_CDN_TEMP_CONTRACTS=http://localhost/cdn/bookcars/temp/contracts
-VITE_BC_CDN_LICENSES=http://localhost/cdn/bookcars/licenses
-VITE_BC_CDN_TEMP_LICENSES=http://localhost/cdn/bookcars/temp/licenses
+VITE_BC_CDN_USERS=http://localhost:4002/cdn/bookcars/users
+VITE_BC_CDN_TEMP_USERS=http://localhost:4002/cdn/bookcars/temp/users
+VITE_BC_CDN_CARS=http://localhost:4002/cdn/bookcars/cars
+VITE_BC_CDN_TEMP_CARS=http://localhost:4002/cdn/bookcars/temp/cars
+VITE_BC_CDN_LOCATIONS=http://localhost:4002/cdn/bookcars/locations
+VITE_BC_CDN_TEMP_LOCATIONS=http://localhost:4002/cdn/bookcars/temp/locations
+VITE_BC_CDN_CONTRACTS=http://localhost:4002/cdn/bookcars/contracts
+VITE_BC_CDN_TEMP_CONTRACTS=http://localhost:4002/cdn/bookcars/temp/contracts
+VITE_BC_CDN_LICENSES=http://localhost:4002/cdn/bookcars/licenses
+VITE_BC_CDN_TEMP_LICENSES=http://localhost:4002/cdn/bookcars/temp/licenses
 ```
 
-Replace `localhost` with an IP, hostname or FQDN.
+Replace `localhost` with your FQDN.
 
 `VITE_BC_PAGINATION_MODE`: You can choose between `classic` or `infinite_scroll`. This option defaults to `classic`. If you choose `classic`, you will get a classic pagination with next and previous buttons on desktop and infinite scroll on mobile. If you choose `infinite_scroll`, you will get infinite scroll on desktop and mobile.
 
@@ -287,11 +287,11 @@ VITE_BC_PAGE_SIZE=30
 VITE_BC_CARS_PAGE_SIZE=15
 VITE_BC_BOOKINGS_PAGE_SIZE=20
 VITE_BC_BOOKINGS_MOBILE_PAGE_SIZE=10
-VITE_BC_CDN_USERS=http://localhost/cdn/bookcars/users
-VITE_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
-VITE_BC_CDN_LOCATIONS=http://localhost/cdn/bookcars/locations
-VITE_BC_CDN_LICENSES=http://localhost/cdn/bookcars/licenses
-VITE_BC_CDN_TEMP_LICENSES=http://localhost/cdn/bookcars/temp/licenses
+VITE_BC_CDN_USERS=http://localhost:4002/cdn/bookcars/users
+VITE_BC_CDN_CARS=http://localhost:4002/cdn/bookcars/cars
+VITE_BC_CDN_LOCATIONS=http://localhost:4002/cdn/bookcars/locations
+VITE_BC_CDN_LICENSES=http://localhost:4002/cdn/bookcars/licenses
+VITE_BC_CDN_TEMP_LICENSES=http://localhost:4002/cdn/bookcars/temp/licenses
 VITE_BC_SUPPLIER_IMAGE_WIDTH=60
 VITE_BC_SUPPLIER_IMAGE_HEIGHT=30
 VITE_BC_CAR_IMAGE_WIDTH=300
@@ -325,11 +325,11 @@ VITE_BC_MAP_ZOOM=5 # Default map zoom
 Set the following options:
 ```
 VITE_BC_API_HOST=http://localhost:4002
-VITE_BC_CDN_USERS=http://localhost/cdn/bookcars/users
-VITE_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
-VITE_BC_CDN_LOCATIONS=http://localhost/cdn/bookcars/locations
-VITE_BC_CDN_LICENSES=http://localhost/cdn/bookcars/licenses
-VITE_BC_CDN_TEMP_LICENSES=http://localhost/cdn/bookcars/temp/licenses
+VITE_BC_CDN_USERS=http://localhost:4002/cdn/bookcars/users
+VITE_BC_CDN_CARS=http://localhost:4002/cdn/bookcars/cars
+VITE_BC_CDN_LOCATIONS=http://localhost:4002/cdn/bookcars/locations
+VITE_BC_CDN_LICENSES=http://localhost:4002/cdn/bookcars/licenses
+VITE_BC_CDN_TEMP_LICENSES=http://localhost:4002/cdn/bookcars/temp/licenses
 VITE_BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 VITE_BC_BASE_CURRENCY=USD
 VITE_BC_CONTACT_EMAIL=info@bookcars.ma
@@ -338,7 +338,7 @@ VITE_BC_APPLE_ID=XXXXXXXXXX
 VITE_BC_GG_APP_ID=XXXXXXXXXX
 ```
 
-Replace `localhost` with an IP, hostname or FQDN.
+Replace `localhost` with your FQDN.
 
 For Google Auth, you need to create OAuth 2.0 client ID and add your domains [here](https://console.cloud.google.com/apis/credentials) and set `VITE_BC_GG_APP_ID`. Do the samething for `VITE_BC_APPLE_ID` [here](https://developer.apple.com/account/resources/) and `VITE_BC_FB_APP_ID` [here](https://developers.facebook.com/apps/).
 
@@ -397,8 +397,8 @@ BC_MIN_RENTAL_HOURS=1 # Minimum rental duration in hours between pick up and dro
 Set the following options:
 ```
 BC_API_HOST=https://bookcars.ma:4002
-BC_CDN_USERS=https://bookcars.ma/cdn/bookcars/users
-BC_CDN_CARS=https://bookcars.ma/cdn/bookcars/cars
+BC_CDN_USERS=https://bookcars.ma:4002/cdn/bookcars/users
+BC_CDN_CARS=https://bookcars.ma:4002/cdn/bookcars/cars
 BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 BC_STRIPE_MERCHANT_IDENTIFIER=MERCHANT_IDENTIFIER
 BC_STRIPE_COUNTRY_CODE=US
@@ -406,7 +406,7 @@ BC_BASE_CURRENCY=USD
 BC_CURRENCY=$
 ```
 
-Replace `https://bookcars.com` with an IP, hostname or FQDN.
+Replace `https://bookcars.com` with your FQDN.
 
 If you want to enable stripe payment gateway, set stripe publishable key in `BC_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe dashboard.
 
@@ -443,9 +443,9 @@ server {
         try_files $uri $uri/ /index.html =404;
     }
 
-    location /cdn {
-      alias /var/www/cdn;
-    }
+    #location /cdn {
+    #  alias /var/www/cdn;
+    #}
 }
 ```
 
