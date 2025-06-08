@@ -82,8 +82,9 @@ BC_IPINFO_API_KEY=IPINFO_API_KEY # required for more than 1000 requests/day
 BC_IPINFO_DEFAULT_COUNTRY=US # ISO 3166-1 alpha-2 (two-letter country code)
 ```
 
-On Windows, install IIS and update the following settings with these values:
+On Windows, create `C:\inetpub\wwwroot\cdn` folder and add full access right to current user then update the following settings with these values:
 ```
+BC_CDN_ROOT=C:\inetpub\wwwroot\cdn
 BC_CDN_USERS=C:\inetpub\wwwroot\cdn\bookcars\users
 BC_CDN_TEMP_USERS=C:\inetpub\wwwroot\cdn\bookcars\temp\users
 BC_CDN_CARS=C:\inetpub\wwwroot\cdn\bookcars\cars
@@ -166,16 +167,16 @@ VITE_BC_DEFAULT_LANGUAGE=en
 VITE_BC_PAGE_SIZE=30
 VITE_BC_CARS_PAGE_SIZE=15
 VITE_BC_BOOKINGS_PAGE_SIZE=20
-VITE_BC_CDN_USERS=http://localhost/cdn/bookcars/users
-VITE_BC_CDN_TEMP_USERS=http://localhost/cdn/bookcars/temp/users
-VITE_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
-VITE_BC_CDN_TEMP_CARS=http://localhost/cdn/bookcars/temp/cars
-VITE_BC_CDN_LOCATIONS=http://localhost/cdn/bookcars/locations
-VITE_BC_CDN_TEMP_LOCATIONS=http://localhost/cdn/bookcars/temp/locations
-VITE_BC_CDN_CONTRACTS=http://localhost/cdn/bookcars/contracts
-VITE_BC_CDN_TEMP_CONTRACTS=http://localhost/cdn/bookcars/temp/contracts
-VITE_BC_CDN_LICENSES=http://localhost/cdn/bookcars/licenses
-VITE_BC_CDN_TEMP_LICENSES=http://localhost/cdn/bookcars/temp/licenses
+VITE_BC_CDN_USERS=http://localhost:4002/cdn/bookcars/users
+VITE_BC_CDN_TEMP_USERS=http://localhost:4002/cdn/bookcars/temp/users
+VITE_BC_CDN_CARS=http://localhost:4002/cdn/bookcars/cars
+VITE_BC_CDN_TEMP_CARS=http://localhost:4002/cdn/bookcars/temp/cars
+VITE_BC_CDN_LOCATIONS=http://localhost:4002/cdn/bookcars/locations
+VITE_BC_CDN_TEMP_LOCATIONS=http://localhost:4002/cdn/bookcars/temp/locations
+VITE_BC_CDN_CONTRACTS=http://localhost:4002/cdn/bookcars/contracts
+VITE_BC_CDN_TEMP_CONTRACTS=http://localhost:4002/cdn/bookcars/temp/contracts
+VITE_BC_CDN_LICENSES=http://localhost:4002/cdn/bookcars/licenses
+VITE_BC_CDN_TEMP_LICENSES=http://localhost:4002/cdn/bookcars/temp/licenses
 VITE_BC_SUPPLIER_IMAGE_WIDTH=60
 VITE_BC_SUPPLIER_IMAGE_HEIGHT=30
 VITE_BC_CAR_IMAGE_WIDTH=300
@@ -214,11 +215,11 @@ VITE_BC_PAGE_SIZE=30
 VITE_BC_CARS_PAGE_SIZE=15
 VITE_BC_BOOKINGS_PAGE_SIZE=20
 VITE_BC_BOOKINGS_MOBILE_PAGE_SIZE=10
-VITE_BC_CDN_USERS=http://localhost/cdn/bookcars/users
-VITE_BC_CDN_CARS=http://localhost/cdn/bookcars/cars
-VITE_BC_CDN_LOCATIONS=http://localhost/cdn/bookcars/locations
-VITE_BC_CDN_LICENSES=http://localhost/cdn/bookcars/licenses
-VITE_BC_CDN_TEMP_LICENSES=http://localhost/cdn/bookcars/temp/licenses
+VITE_BC_CDN_USERS=http://localhost:4002/cdn/bookcars/users
+VITE_BC_CDN_CARS=http://localhost:4002/cdn/bookcars/cars
+VITE_BC_CDN_LOCATIONS=http://localhost:4002/cdn/bookcars/locations
+VITE_BC_CDN_LICENSES=http://localhost:4002/cdn/bookcars/licenses
+VITE_BC_CDN_TEMP_LICENSES=http://localhost:4002/cdn/bookcars/temp/licenses
 VITE_BC_SUPPLIER_IMAGE_WIDTH=60
 VITE_BC_SUPPLIER_IMAGE_HEIGHT=30
 VITE_BC_CAR_IMAGE_WIDTH=300
@@ -275,10 +276,10 @@ BC_DEFAULT_LANGUAGE=en
 BC_PAGE_SIZE=20
 BC_CARS_PAGE_SIZE=8
 BC_BOOKINGS_PAGE_SIZE=8
-BC_CDN_USERS=https://bookcars.ma/cdn/bookcars/users
-BC_CDN_CARS=https://bookcars.ma/cdn/bookcars/cars
-BC_CDN_LICENSES=http://bookcars.ma/cdn/bookcars/licenses
-BC_CDN_TEMP_LICENSES=http://bookcars.ma/cdn/bookcars/temp/licenses
+BC_CDN_USERS=https://bookcars.ma:4002/cdn/bookcars/users
+BC_CDN_CARS=https://bookcars.ma:4002/cdn/bookcars/cars
+BC_CDN_LICENSES=http://bookcars.ma:4002/cdn/bookcars/licenses
+BC_CDN_TEMP_LICENSES=http://bookcars.ma:4002/cdn/bookcars/temp/licenses
 BC_SUPPLIER_IMAGE_WIDTH=60
 BC_SUPPLIER_IMAGE_HEIGHT=30
 BC_CAR_IMAGE_WIDTH=300
@@ -296,31 +297,21 @@ BC_DEPOSIT_FILTER_VALUE_3=750
 Set the following options:
 ```
 BC_API_HOST=https://bookcars.ma:4002
-BC_CDN_USERS=https://bookcars.ma/cdn/bookcars/users
-BC_CDN_CARS=https://bookcars.ma/cdn/bookcars/cars
+BC_CDN_USERS=https://bookcars.ma:4002/cdn/bookcars/users
+BC_CDN_CARS=https://bookcars.ma:4002/cdn/bookcars/cars
+BC_CDN_LICENSES=http://bookcars.ma:4002/cdn/bookcars/licenses
+BC_CDN_TEMP_LICENSES=http://bookcars.ma:4002/cdn/bookcars/temp/licenses
 ```
 
 You need to replace `https://bookcars.ma` with an IP or hostname.
 
 If you want to enable stripe payment gateway, set stripe publishable key in `BC_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe dashboard. Use stripe in test mode.
 
-6. Configure http://localhost/cdn
 
-* On Windows, install IIS and create`C:\inetpub\wwwroot\cdn\bookcars`folder. Finally, add full access permissions to the user who is running BookCars API on `C:\inetpub\wwwroot\cdn\bookcars`.
-* On Linux, install NGINX and add cdn folder by changing /etc/nginx/sites-available/default as follows:
-```
-server {
-    listen 80 default_server;
-    server_name _;
-    
-    ...
+6. Configure http://localhost:4002/cdn
 
-    location /cdn {
-      alias /var/www/cdn;
-    }
-}
-```
-Create `/var/www/cdn/bookcars` folder and add full access permissions to the user who is running BookCars API on `/var/www/cdn/bookcars`.
+* On Windows, create`C:\inetpub\wwwroot\cdn\bookcars` folder and add full access permissions to the user who is running BookCars API on `C:\inetpub\wwwroot\cdn`.
+* On Linux, create `/var/www/cdn` folder and add full access permissions to the user who is running BookCars API on `/var/www/cdn`.
 
 7. Create an admin user from http://localhost:3001/sign-up
 
