@@ -15,7 +15,7 @@ If you are using MongoDB Atlas, put your MongoDB Atlas URI in `--uri=` command l
 mongorestore --verbose --drop --gzip --uri="mongodb://admin:$PASSWORD@127.0.0.1:27017/bookcars?authSource=admin&appName=bookcars" --nsInclude="bookcars.*" --nsFrom="bookcars.*" --nsTo="bookcars.*" --archive=bookcars.gz
 ```
 
-Copy the content of `cdn` folder on your web server so that the files will be accessible through http://localhost/cdn/bookcars/
+Copy the content of `cdn` in /var/www/cdn/bookcars on Linux or C:\inetpub\wwwroot\cdn\bookcars on Windows.
 
 `cdn` folder contains the following folders:
 
@@ -23,25 +23,7 @@ Copy the content of `cdn` folder on your web server so that the files will be ac
 * `cars`: This folder contains cars’ images.
 * `temp`: This folder contains temporay files.
 
-If you want to run BookCars from the source code or install it on Windows or Linux without using Docker, proceed as follow:
-
-* On Windows, install IIS and copy the content of `cdn` folder in `C:\inetpub\wwwroot\cdn\bookcars`. Finally, add full access permissions to the user who is running BookCars API on `C:\inetpub\wwwroot\cdn\bookcars`.
-
-* On Linux, install NGINX and copy content of `cdn` folder in `/var/www/cdn/bookcars`. Then, update `/etc/nginx/sites-enabled/default` as follows:
-```
-server {
-    listen 80 default_server;
-    server_name _;
-    
-    ...
-
-    location /cdn {
-      alias /var/www/cdn;
-    }
-}
-```
-
-Finally, add full access permissions to the user who is running BookCars API on `/var/www/cdn/bookcars`.
+Finally, add full access permissions to the user who is running BookCars API on /var/www/cdn/bookcars on Linux or C:\inetpub\wwwroot\cdn\bookcars on Windows.
 
 Backend credentials:
 * **Username:** admin@bookcars.ma<br>
