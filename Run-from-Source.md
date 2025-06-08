@@ -94,8 +94,6 @@ BC_CDN_TEMP_LOCATIONS=C:\inetpub\wwwroot\cdn\bookcars\temp\locations
 BC_TIMEZONE=UTC
 ```
 
-Add full access permissions to the user who is running BookCars API on `C:\inetpub\wwwroot\cdn\bookcars`.
-
 Then, set the following options:
 ```
 BC_DB_URI=mongodb://admin:PASSWORD@127.0.0.1:27017/bookcars?authSource=admin&appName=bookcars
