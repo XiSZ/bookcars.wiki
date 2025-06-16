@@ -15,8 +15,6 @@ This section provides a comprehensive overview of the **BookCars platform archit
 
 BookCars is built using modern technologies with a strong emphasis on **TypeScript**, scalability, modularity, and developer experience.
 
----
-
 ### 💡 Technologies Overview
 
 | Component      | Technologies Used                                              |
@@ -27,8 +25,6 @@ BookCars is built using modern technologies with a strong emphasis on **TypeScri
 | **Mobile App** | React Native, Expo, Expo Push Notifications, Firebase         |
 | **Shared**     | TypeScript, ESLint, Prettier, Husky                            |
 
----
-
 ### 🧠 TypeScript Across the Stack
 
 BookCars uses **TypeScript** for all backend and frontend codebases for the following reasons:
@@ -38,18 +34,13 @@ BookCars uses **TypeScript** for all backend and frontend codebases for the foll
 - Enables better developer tooling and autocomplete
 - Improves reliability and testability
 
-Shared types are stored in a dedicated package:  
-`./packages/bookcars-types`
-
----
+Shared types are stored in a dedicated package: `./packages/bookcars-types`
 
 ## 🛠️ API
 
-<!--
 <p align="center">
   <img src="https://bookcars.github.io/content/bookcars-architecture.drawio.png?raw=true" alt="BookCars API Architecture" width="500" />
 </p>
--->
 
 The **BookCars API** is built using **Node.js**, **Express**, and **MongoDB**. It follows the **MVC architecture** and serves as the backend for the admin panel, frontend, and mobile app.
 
@@ -81,8 +72,6 @@ Uses **JWT** for authentication with public and private routes. Middlewares are 
 ├── __tests__/            # Jest unit tests
 ```
 
----
-
 ## 🌐 Frontend
 
 The **frontend web app** is built with **React** and **MUI**. It allows users to search for available cars, view details, and complete bookings via Stripe or PayPal.
@@ -108,10 +97,7 @@ The **frontend web app** is built with **React** and **MUI**. It allows users to
 │   └── index.tsx         # Entry point
 ```
 
-Type definitions are shared from:  
-`./packages/bookcars-types`
-
----
+Type definitions are shared from: `./packages/bookcars-types`
 
 ## 🔧 Admin Panel
 
@@ -142,10 +128,7 @@ The **admin panel** is also built with **React** and **MUI**. It provides tools 
 │   └── index.tsx         # Entry point
 ```
 
-Type definitions are shared from:  
-`./packages/bookcars-types`
-
----
+Type definitions are shared from: `./packages/bookcars-types`
 
 ## 📱 Mobile App
 
@@ -179,9 +162,6 @@ The **mobile app** is a native-like application built with **React Native** and 
 │   └── bookcarsTypes.ts  # Extra mobile types
 ```
 
----
-
 ## 📚 Learn More
 
-Read the full technical article on CodeProject:  
-📖 [BookCars: Car Rental Platform with Mobile App](https://www.codeproject.com/Articles/5346604/BookCars-Car-Rental-Platform-with-Mobile-App)
+Read the full technical article on CodeProject: 📖 [BookCars: Car Rental Platform with Mobile App](https://www.codeproject.com/Articles/5346604/BookCars-Car-Rental-Platform-with-Mobile-App)
