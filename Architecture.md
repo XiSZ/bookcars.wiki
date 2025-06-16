@@ -1,84 +1,187 @@
 <!--
 <p align="center">
-  <img src="https://bookcars.github.io/content/bookcars.drawio.png" alt="" width="380" />
+  <img src="https://bookcars.github.io/content/bookcars.drawio.png" alt="BookCars Overview Diagram" width="380" />
 </p>
 -->
 
-This section describes the software architecture of BookCars including the API, the frontend, the mobile app and the admin dashboard.
+## 📐 BookCars Software Architecture
 
-BookCars API is built with Node.js, Express and MongoDB.
+This section provides a comprehensive overview of the **BookCars platform architecture**, covering:
 
-BookCars admin dashboard is built with React and MUI.
+- ✅ API (Backend)
+- 💻 Frontend (Customer Web App)
+- 🛠️ Admin Panel (Admin & Supplier Dashboard)
+- 📱 Mobile App (iOS & Android)
 
-BookCars frontend is built with React, MUI, Stripe and PayPal.
+BookCars is built using modern technologies with a strong emphasis on **TypeScript**, scalability, modularity, and developer experience.
 
-BookCars mobile app is built with React Native and Expo.
+---
 
-A key design decision was made to use TypeScript instead of JavaScript due to its numerous advantages. TypeScript offers strong typing, tooling, and integration, resulting in high-quality, scalable, more readable and maintainable code that is easy to debug and test.
+### 💡 Technologies Overview
 
-### API
+| Component      | Technologies Used                                              |
+|----------------|----------------------------------------------------------------|
+| **API**        | Node.js, Express.js, MongoDB, JWT, Stripe SDK, PayPal SDK     |
+| **Frontend**   | React, MUI, Stripe, PayPal, Zod, Vite                          |
+| **Admin Panel**| React, MUI, Zod, Vite                                          |
+| **Mobile App** | React Native, Expo, Expo Push Notifications, Firebase         |
+| **Shared**     | TypeScript, ESLint, Prettier, Husky                            |
 
+---
+
+### 🧠 TypeScript Across the Stack
+
+BookCars uses **TypeScript** for all backend and frontend codebases for the following reasons:
+
+- Provides strong static typing
+- Enhances code readability and maintainability
+- Enables better developer tooling and autocomplete
+- Improves reliability and testability
+
+Shared types are stored in a dedicated package:  
+`./packages/bookcars-types`
+
+---
+
+## 🛠️ API
+
+<!--
 <p align="center">
-  <img src="https://bookcars.github.io/content/bookcars-architecture.drawio.png?raw=true" alt="" width="500" />
+  <img src="https://bookcars.github.io/content/bookcars-architecture.drawio.png?raw=true" alt="BookCars API Architecture" width="500" />
 </p>
+-->
 
-BookCars API exposes all BookCars functions needed for the admin dashboard, the frontend and the mobile app. The API follows the MVC design pattern. JWT is used for authentication. There are some functions that need authentication and others that does not need authentication.
+The **BookCars API** is built using **Node.js**, **Express**, and **MongoDB**. It follows the **MVC architecture** and serves as the backend for the admin panel, frontend, and mobile app.
 
-* *./api/src/models/* folder contains MongoDB models.
-* *./api/src/routes/* folder contains Express routes.
-* *./api/src/controllers/* folder contains controllers.
-* *./api/src/middlewares/* folder contains middlewares.
-* *./api/src/config/env.config.ts* contains the configuration and TypeScript type definitions.
-* *./api/src/lang/* folder contains localization.
-* *./api/src/stripe.ts* is the main entry point of Stripe API.
-* *./api/src/paypal.ts* is the main entry point of PayPal API.
-* *./api/src/app.ts* is the main server where routes are loaded.
-* *./api/src/index.ts* is the main entry point of BookCars API.
-* *./api/\_\_tests\_\_/* folder contains unit tests of BookCars API.
+**Security:**  
+Uses **JWT** for authentication with public and private routes. Middlewares are used for validating requests and enforcing authentication.
 
-### Frontend
+**Main Entry Points:**
 
-The frontend is a web application built with Node.js, ReactJS and MUI. From the frontend the user can search for available cars depending on pickup and drop-off points and time. He can then select his booking options and finally checkout.
+- `./api/src/index.ts`: Main API entry point
+- `./api/src/app.ts`: Express app and middleware setup
+- `./api/src/stripe.ts`: Stripe payment integration
+- `./api/src/paypal.ts`: PayPal integration
 
-* *./frontend/src/assets/* folder contains CSS and images.
-* *./frontend/src/pages/* folder contains ReactJS pages.
-* *./frontend/src/components/* folder contains ReactJS components.
-* *./frontend/src/services/* contains BookCars API client services.
-* *./frontend/src/App.tsx* is the main ReactJS App that contains routes.
-* *./frontend/src/index.tsx* is the main entry point of the frontend.
+**Structure:**
 
-TypeScript type definitions are defined in the package *./packages/bookcars-types*.
+```
+/api
+├── src/
+│   ├── models/           # Mongoose models
+│   ├── routes/           # Express route handlers
+│   ├── controllers/      # Business logic
+│   ├── middlewares/      # Auth, error handling, etc.
+│   ├── config/           # Environment configs
+│   ├── lang/             # i18n translations
+│   ├── stripe.ts         # Stripe logic
+│   ├── paypal.ts         # PayPal logic
+│   ├── app.ts            # App instance
+│   └── index.ts          # API bootstrap
+├── __tests__/            # Jest unit tests
+```
 
-### Mobile App
+---
 
-BookCars provides a native mobile app for Android and iOS. The mobile app is built with React Native and Expo. Like for the frontend, the mobile app allows the user to search for available cars depending on pickup and drop-off points and time. He can then select his booking options and finally checkout.
+## 🌐 Frontend
 
-The user receives push notifications when his bookings are updated. Push notifications are built with Node.js, Expo Server SDK and Firebase.
+The **frontend web app** is built with **React** and **MUI**. It allows users to search for available cars, view details, and complete bookings via Stripe or PayPal.
 
-* *./mobile/assets/* folder contains images.
-* *./mobile/screens/* folder contains main pages.
-* *./mobile/components/* folder contains React Native components.
-* *./mobile/services/* contains BookCars API client services.
-* *./mobile/App.tsx* is the main React Native App.
+**Key Features:**
 
-TypeScript type definitions are defined in:
+- Live search with filters (location, date, time)
+- Real-time availability and pricing
+- Secure Stripe & PayPal checkout
+- User account management
 
-* *./mobile/types/index.d.ts*
-* *./mobile/types/env.d.ts*
-* *./mobile/miscellaneous/bookcarsTypes.ts*
+**Structure:**
 
-### Admin Dashboard
+```
+/frontend
+├── src/
+│   ├── assets/           # CSS and images
+│   ├── pages/            # Route-level pages
+│   ├── components/       # Reusable UI components
+│   ├── models/           # Zod schemas for forms
+│   ├── services/         # API clients (Axios)
+│   ├── App.tsx           # App and routes
+│   └── index.tsx         # Entry point
+```
 
-The admin dashboard is a web application built with Node.js, ReactJS and MUI. From the admin dashboard, admin users can create and manage suppliers, cars, locations, users and bookings. When an admin user creates a new supplier, the supplier will receive an automatic email for creating his account to access the admin dashboard so he can manage his car fleet and bookings.
+Type definitions are shared from:  
+`./packages/bookcars-types`
 
-* *./backend/src/assets/* folder contains CSS and images.
-* *./backend/src/pages/* folder contains ReactJS pages.
-* *./backend/src/components/* folder contains ReactJS components.
-* *./backend/src/services/* contains BookCars API client services.
-* *./backend/src/App.tsx* is the main ReactJS App that contains routes.
-* *./backend/src/index.tsx* is the main entry point of the admin dashboard.
+---
 
-TypeScript type definitions are defined in the package *./packages/bookcars-types*.
+## 🔧 Admin Panel
 
-# 
-You can find out more about this project on this [article](https://www.codeproject.com/Articles/5346604/BookCars-Car-Rental-Platform-with-Mobile-App).
+The **admin panel** is also built with **React** and **MUI**. It provides tools for both platform admins and suppliers.
+
+**Admin Capabilities:**
+
+- Manage suppliers, cars, users, locations, bookings
+- Invite suppliers with email-based registration
+- View platform-wide bookings and stats
+
+**Supplier Capabilities:**
+
+- Manage their own cars and bookings only
+- Limited access compared to platform admins
+
+**Structure:**
+
+```
+/backend
+├── src/
+│   ├── assets/           # CSS and images
+│   ├── pages/            # Admin and supplier dashboards
+│   ├── components/       # UI components
+│   ├── models/           # Zod schemas
+│   ├── services/         # API clients
+│   ├── App.tsx           # React app
+│   └── index.tsx         # Entry point
+```
+
+Type definitions are shared from:  
+`./packages/bookcars-types`
+
+---
+
+## 📱 Mobile App
+
+The **mobile app** is a native-like application built with **React Native** and **Expo**. Available on Android and iOS, it enables users to perform the same actions as the frontend.
+
+**Features:**
+
+- Browse, search, and book cars
+- View and manage bookings
+- Stripe & PayPal payments
+- Push notifications for updates
+
+**Notifications:**
+
+- Implemented using **Expo Push** and **Firebase Cloud Messaging**
+- Triggered by the backend for important events like booking updates
+
+**Structure:**
+
+```
+/mobile
+├── assets/               # App images
+├── screens/              # Pages like Home, Search, Bookings
+├── components/           # Reusable UI
+├── services/             # API clients
+├── App.tsx               # App and navigation
+├── types/
+│   ├── index.d.ts        # Global types
+│   ├── env.d.ts          # Environment types
+├── miscellaneous/
+│   └── bookcarsTypes.ts  # Extra mobile types
+```
+
+---
+
+## 📚 Learn More
+
+Read the full technical article on CodeProject:  
+📖 [BookCars: Car Rental Platform with Mobile App](https://www.codeproject.com/Articles/5346604/BookCars-Car-Rental-Platform-with-Mobile-App)
