@@ -100,8 +100,6 @@ Below is the booking edit page.
 
 There are other pages, but these are the main ones in the admin panel.
 
----
-
 ## Mobile App
 
 From the mobile app, users can search for available cars, select a car, and checkout.
