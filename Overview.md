@@ -12,14 +12,13 @@ Below is the search result of the main page where the user can choose a car for 
 
 ![Frontend Search Results](https://bookcars.github.io/content/screenshots/v7.5/frontend-7.5-2.png?raw=true)
 
-Below is the checkout page where the user can set rental options and checkout.  
-If the user is not registered, they can checkout and register at the same time.  
-They will receive a confirmation and activation email to set their password if not registered yet.
+Below is the checkout page where the user can set rental options and checkout.
 
-![Frontend Checkout](https://bookcars.github.io/content/screenshots/v7.5/frontend-7.5-3.png?raw=true)
+If the user is not registered, they can checkout and register at the same time. They will receive a confirmation and activation email to set their password if not registered yet.
 
-Below is the sign-in page. On production, authentication cookies are httpOnly, signed, secure, and strict sameSite to prevent XSS, CSRF, and MITM attacks.  
-Authentication cookies are also protected against XST attacks via a custom middleware.
+![Frontend Checkout](https://bookcars.github.io/content/screenshots/v7.5/frontend-7.5-3-3.png?raw=true)
+
+Below is the sign-in page. On production, authentication cookies are httpOnly, signed, secure, and strict sameSite to prevent XSS, CSRF, and MITM attacks. Authentication cookies are also protected against XST attacks via a custom middleware.
 
 ![Frontend Sign In](https://bookcars.github.io/content/screenshots/v4.2/frontend-4.2-4.png?raw=true)
 
