@@ -23,7 +23,7 @@ BookCars is built using modern technologies with a strong emphasis on **TypeScri
 | **Frontend**   | React, MUI, Stripe, PayPal, Zod, Vite                          |
 | **Admin Panel**| React, MUI, Zod, Vite                                          |
 | **Mobile App** | React Native, Expo, Expo Push Notifications, Firebase         |
-| **Shared**     | TypeScript, ESLint, Prettier, Husky                            |
+| **Shared**     | TypeScript, ESLint, Husky                            |
 
 ### TypeScript Across the Stack
 
