@@ -1,6 +1,6 @@
-1. Create `api/.env.docker` (Check `api/.env.docker.example`)
+1. Create `backend/.env.docker` (Check `backend/.env.docker.example`)
 
-2. Create `backend/.env.docker` (Check `backend/.env.docker.example`)
+2. Create `admin/.env.docker` (Check `admin/.env.docker.example`)
 
 3. Create `fontend/.env.docker` (Check `frontend/.env.docker.example`)
 
@@ -13,6 +13,6 @@
 5. Access the services:
 
    - Frontend: http://localhost:8080
-   - Backend: http://localhost:3001
-   - API: http://localhost:4002
+   - Admin Panel: http://localhost:3001
+   - Backend Server: http://localhost:4002
    - MongoDB Express: http://localhost:8084
