@@ -64,6 +64,7 @@ If you want to enable stripe payment gateway, set stripe publishable key in `BC_
 
 Install the demo database by following these [instructions](https://github.com/aelassas/bookcars/wiki/Demo-Database).
 
+<!--
 Configure http://localhost/cdn
 
 On Windows, install IIS and add full access permissions to the user who is running BookCars API on `C:\inetpub\wwwroot\cdn\bookcars`.
@@ -83,12 +84,13 @@ server {
 ```
 
 Create `/var/www/cdn/bookcars` folder add full access permissions to the user who is running BookCars API on `/var/www/cdn/bookcars`.
+-->
 
-Configure `./api` by following these [instructions](https://github.com/aelassas/bookcars/wiki/Run-from-Code).
+Configure `./backend` by following these [instructions](https://github.com/aelassas/bookcars/wiki/Run-from-Code).
 
-Run `./api` with the following command:
+Run `./backend` with the following command:
 ```
-cd ./api
+cd ./backend
 npm run dev
 ```
 
