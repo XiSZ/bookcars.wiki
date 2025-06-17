@@ -72,7 +72,7 @@ sudo cp /opt/bookcars/__services/bookcars.service /etc/systemd/system
 sudo systemctl enable bookcars.service
 ```
 
-5. Create `/opt/bookcars/backend/.env` file with the following content:
+5. Create `/opt/bookcars/admin/.env` file with the following content:
 
 ```
 NODE_ENV=development
@@ -169,7 +169,7 @@ BC_ADMIN_HOST=http://localhost:3001/
 BC_FRONTEND_HOST=http://localhost/
 ```
 
-Replace `localhost` with an IP or FQDN. That is if you access the backend from http://\<FQDN\>:3001/. `BC_ADMIN_HOST` should be http://\<FQDN\>:3001/. The same goes for `BC_FRONTEND_HOST`. And `BC_AUTH_COOKIE_DOMAIN` should be FQDN.
+Replace `localhost` with an IP or FQDN. That is if you access the admin panel from http://\<FQDN\>:3001/. `BC_ADMIN_HOST` should be http://\<FQDN\>:3001/. The same goes for `BC_FRONTEND_HOST`. And `BC_AUTH_COOKIE_DOMAIN` should be FQDN.
 
 If you want to enable push notifications in the mobile app, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Build-Mobile-App#configuration) and set the following option:
 ```
@@ -458,7 +458,7 @@ If you want to enable SSL, uncomment and set these lines:
 #ssl_certificate /etc/ssl/bookcars.com.pem;
 ```
 
-Add the following configuration for the backend:
+Add the following configuration for the admin panel:
 ```
 server {
     root /var/www/bookcars/admin;
@@ -471,8 +471,8 @@ server {
 
     #error_page 497 301 =307 https://$host:$server_port$request_uri;
 
-    access_log /var/log/nginx/bookcars.backend.access.log;
-    error_log /var/log/nginx/bookcars.backend.error.log;
+    access_log /var/log/nginx/bookcars.admin.access.log;
+    error_log /var/log/nginx/bookcars.admin.error.log;
 
     index index.html;
 
@@ -549,7 +549,7 @@ tail -f /opt/bookcars/api/logs/error.log
 ```
 bc-deploy all
 ```
-BookCars backend is accessible on port 3001 and the frontend is accessible on port 80.
+BookCars admin panel is accessible on port 3001 and the frontend is accessible on port 80.
 
 If you want to install BookCars on a VPS with small amount of RAM, you may encounter memory issues while running `bc-deploy all`. In that case, you need to proceed as follow:
 
@@ -560,12 +560,12 @@ npm install --force
 npm run build
 ```
 * Copy the content of `frontend/build` from your desktop PC to `/var/www/bookcars/frontend` on your VPS.
-* On your desktop PC, set up `backend/.env` as described previously, then run the following commands from `backend` folder:
+* On your desktop PC, set up `admin/.env` as described previously, then run the following commands from `admin` folder:
 ```shell
 npm install --force
 npm run build
 ```
-* Copy the content of `backend/build` from your desktop PC to `/var/www/bookcars/backend` on your VPS.
+* Copy the content of `admin/build` from your desktop PC to `/var/www/bookcars/admin` on your VPS.
 * Restart NGINX:
 ```shell
 sudo rm -rf /var/cache/nginx
@@ -575,12 +575,17 @@ sudo systemctl status nginx
 
 13. If you don't want to use the demo database, create an admin user by navigating to hostname:3001/sign-up
 
-14. Open backend/src/App.tsx and comment this line to secure the backend:
+14. Open admin/src/App.tsx and comment this line to secure the admin panel:
 ```
 // { path: 'sign-up', element: <SignUp /> },
 ```
 
-And run backend deployment again:
+And run admin panel deployment again:
+```
+bc-deploy admin
+```
+
+If you want to deploy the backend only, run the following command:
 ```
 bc-deploy backend
 ```
@@ -590,12 +595,12 @@ If you want to deploy the frontend only, run the following command:
 bc-deploy frontend
 ```
 
-If you want to deploy the api only, run the following command:
+If you want to deploy the admin panel only, run the following command:
 ```
-bc-deploy api
+bc-deploy admin
 ```
 
-If you want to deploy the api, the backend and the frontend, run the following command:
+If you want to deploy the backend, the admin panel and the frontend, run the following command:
 ```
 bc-deploy all
 ```
