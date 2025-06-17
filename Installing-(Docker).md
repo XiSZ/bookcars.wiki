@@ -425,7 +425,7 @@ Copy your private key `bookcars.key` and your certificate `bookcars.crt` in `./`
 `bookcars.key` will be loaded as `/etc/ssl/bookcars.key` and `bookcars.crt` will be loaded as `/etc/ssl/bookcars.crt` in `./docker-compose.yml`.
 
 ### Backend
-For the API, update `./api/.env.docker` as follows to enable SSL:
+For the API, update `./backend/.env.docker` as follows to enable SSL:
 ```
 BC_HTTPS=true
 BC_PRIVATE_KEY=/etc/ssl/bookcars.key
