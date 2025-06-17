@@ -37,10 +37,11 @@ BookCars uses **TypeScript** for all backend and frontend codebases for the foll
 Shared types are stored in a dedicated package: `./packages/bookcars-types`
 
 ## Backend
-
+<!--
 <p align="center">
   <img src="https://bookcars.github.io/content/bookcars-architecture.drawio.png?raw=true" alt="BookCars API Architecture" width="500" />
 </p>
+-->
 
 The **BookCars Backend** is built using **Node.js**, **Express**, and **MongoDB**. It follows the **MVC architecture** and serves as the backend for the admin panel, frontend, and mobile app.
 
