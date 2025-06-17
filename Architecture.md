@@ -117,7 +117,7 @@ The **admin panel** is also built with **React** and **MUI**. It provides tools 
 **Structure:**
 
 ```
-/backend
+/admin
 ├── src/
 │   ├── assets/           # CSS and images
 │   ├── pages/            # Admin and supplier dashboards
