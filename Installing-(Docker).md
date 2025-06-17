@@ -367,12 +367,12 @@ docker compose up -d
 
 If you want to rebuild, use the following command:
 ```bash
-docker compose up --build --force-recreate --no-deps api backend frontend
+docker compose up --build --force-recreate --no-deps bc-backend bc-admin bc-frontend
 ```
 
 If you want to rebuild without cache, use the following commands:
 ```bash
-docker compose build --no-cache api backend frontend
+docker compose build --no-cache bc-backend bc-admin bc-frontend
 docker compose up
 ```
 
