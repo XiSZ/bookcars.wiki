@@ -8,7 +8,7 @@ This section describes how to build BookCars Docker image and run it in a Docker
 ```bash
 git clone https://github.com/aelassas/bookcars.git
 ```
-2. Create `./api/.env.docker` file with the following content:
+2. Create `./backend/.env.docker` file with the following content:
 ```
 NODE_ENV=production
 BC_PORT=4002
@@ -42,7 +42,7 @@ BC_CDN_TEMP_CONTRACTS=/var/www/cdn/bookcars/temp/contracts
 BC_CDN_LICENSES=/var/www/cdn/bookcars/licenses
 BC_CDN_TEMP_LICENSES=/var/www/cdn/bookcars/temp/licenses
 BC_DEFAULT_LANGUAGE=en
-BC_BACKEND_HOST=http://localhost:3001/
+BC_ADMIN_HOST=http://localhost:3001/
 BC_FRONTEND_HOST=http://localhost:8080/
 BC_MINIMUM_AGE=21
 BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
@@ -70,7 +70,7 @@ BC_SMTP_PORT=587
 BC_SMTP_USER=apikey
 BC_SMTP_PASS=PASSWORD
 BC_SMTP_FROM=admin@bookcars.com
-BC_BACKEND_HOST=http://localhost:3001/
+BC_ADMIN_HOST=http://localhost:3001/
 BC_FRONTEND_HOST=http://localhost/
 BC_RECAPTCHA_SECRET=RECAPTCHA_SECRET
 ```
@@ -86,11 +86,11 @@ If you choose sendgrid, create an account on [sendgrid.com](https://sendgrid.com
 The following settings are very important and if they are not set properly, authentication won't work:
 ```
 BC_AUTH_COOKIE_DOMAIN=localhost
-BC_BACKEND_HOST=http://localhost:3001/
+BC_ADMIN_HOST=http://localhost:3001/
 BC_FRONTEND_HOST=http://localhost/
 ```
 
-Replace `localhost` with an IP or FQDN. That is if you access the backend from http://\<FQDN\>:3001/. `BC_BACKEND_HOST` should be http://\<FQDN\>:3001/. The same goes for `BC_FRONTEND_HOST`. And `BC_AUTH_COOKIE_DOMAIN` should be FQDN.
+Replace `localhost` with an IP or FQDN. That is if you access the admin panel from http://\<FQDN\>:3001/. `BC_ADMIN_HOST` should be http://\<FQDN\>:3001/. The same goes for `BC_FRONTEND_HOST`. And `BC_AUTH_COOKIE_DOMAIN` should be FQDN.
 
 Leave `localhost` if you want to test locally.
 
@@ -136,7 +136,7 @@ If you want to use Google reCAPTCHA on the frontend, you need to set:
 BC_RECAPTCHA_SECRET=RECAPTCHA_SECRET
 ```
 
-3. Create `./backend/.env.docker` file with the following content:
+3. Create `./admin/.env.docker` file with the following content:
 ```
 VITE_NODE_ENV=production
 VITE_BC_API_HOST=http://localhost:4002
@@ -185,17 +185,6 @@ VITE_BC_CDN_TEMP_CONTRACTS=http://localhost:4002/cdn/bookcars/temp/contracts
 VITE_BC_CDN_LICENSES=http://localhost:4002/cdn/bookcars/licenses
 VITE_BC_CDN_TEMP_LICENSES=http://localhost:4002/cdn/bookcars/temp/licenses
 ```
-
-The following settings are very important and if they are not set properly, authentication won't work:
-```
-BC_AUTH_COOKIE_DOMAIN=localhost
-BC_BACKEND_HOST=http://localhost:3001/
-BC_FRONTEND_HOST=http://localhost:8080/
-```
-
-Replace `localhost` with an IP or FQDN. That is if you access the backend from http://<FQDN>:3001/. `BC_BACKEND_HOST` should be http://<FQDN>:3001/. The same goes for `BC_FRONTEND_HOST`. And `BC_AUTH_COOKIE_DOMAIN` should be FQDN.
-
-Leave `localhost` if you want to test locally.
 
 If you want to change pagination mode, change `VITE_BC_PAGINATION_MODE` option. You can choose between `classic` or `infinite_scroll`. This option defaults to `classic`. If you choose `classic`, you will get a classic pagination with next and previous buttons on desktop and infinite scroll on mobile. If you choose `infinite_scroll`, you will get infinite scroll on desktop and mobile.
 
@@ -316,19 +305,17 @@ services:
     ports:
       - 8084:8081
     environment:
-      ME_CONFIG_MONGODB_ADMINUSERNAME: admin
-      ME_CONFIG_MONGODB_ADMINPASSWORD: admin
-      ME_CONFIG_MONGODB_SERVER: mongo
+      ME_CONFIG_MONGODB_URL: mongodb://admin:admin@mongo:27017/
       ME_CONFIG_BASICAUTH_USERNAME: admin
       ME_CONFIG_BASICAUTH_PASSWORD: admin
     depends_on:
       - mongo
 
-  bc-api:
+  bc-backend:
     build: 
       context: .
-      dockerfile: ./api/Dockerfile
-    env_file: ./api/.env.docker
+      dockerfile: ./backend/Dockerfile
+    env_file: ./backend/.env.docker
     restart: always
     ports:
       - 4002:4002
@@ -336,13 +323,14 @@ services:
       - mongo
     volumes:
       - cdn:/var/www/cdn/bookcars
+      - backend_logs:/bookcars/backend/logs
 
-  bc-backend:
+  bc-admin:
     build: 
       context: .
-      dockerfile: ./backend/Dockerfile
+      dockerfile: ./admin/Dockerfile
     depends_on:
-      - bc-api
+      - bc-backend
     ports:
       - 3001:3001
 
@@ -351,7 +339,7 @@ services:
       context: .
       dockerfile: ./frontend/Dockerfile
     depends_on:
-      - bc-api
+      - bc-backend
     ports:
       - 8080:80
       - 8443:443
@@ -362,6 +350,7 @@ volumes:
   cdn:
   mongodb_data:
   mongodb_config:
+  backend_logs:
 ```
 
 If you want to use MongoDB Atlas, remove `mongo` container. Otherwise, replace `admin` with the password that you have set in `BC_DB_URI` in `./api/.env.docker`.
@@ -394,8 +383,8 @@ docker compose logs
 
 That's it! You can access the services:
 - Frontend: http://localhost:8080
-- Backend: http://localhost:3001
-- API: http://localhost:4002
+- Admin Panel: http://localhost:3001
+- Backend Server: http://localhost:4002
 - MongoDB Express: http://localhost:8084
 
 If you run BookCars for the first time, you'll start from an empty database. So you have to create an admin user from the backend by filling the from http://\<hostname\>:3001/sign-up. SMTP settings must configured to process sign up. Then, secure the backend by opening `backend/src/App.tsx` and commenting the following line:
@@ -435,7 +424,7 @@ Copy your private key `bookcars.key` and your certificate `bookcars.crt` in `./`
 
 `bookcars.key` will be loaded as `/etc/ssl/bookcars.key` and `bookcars.crt` will be loaded as `/etc/ssl/bookcars.crt` in `./docker-compose.yml`.
 
-### API
+### Backend
 For the API, update `./api/.env.docker` as follows to enable SSL:
 ```
 BC_HTTPS=true
@@ -447,7 +436,7 @@ BC_FRONTEND_HOST=http://localhost:8080/
 
 Replace `http://localhost` with `https://<fqdn>`.
 
-### Backend
+### Admin Panel
 For the backend, update the following options in `./backend/.env.docker`:
 ```
 VITE_BC_API_HOST=http://localhost:4002
@@ -465,7 +454,7 @@ VITE_BC_CDN_TEMP_LICENSES=http://localhost:4002/cdn/bookcars/temp/licenses
 
 Replace `http://localhost` with `https://<fqdn>:4002`.
 
-Then, update `./backend/nginx.conf` as follows to enable SSL:
+Then, update `./admin/nginx.conf` as follows to enable SSL:
 ```
 server {
     listen 3001 ssl;
@@ -584,11 +573,11 @@ services:
     depends_on:
       - mongo
 
-  bc-api:
+  bc-backend:
     build: 
       context: .
-      dockerfile: ./api/Dockerfile
-    env_file: ./api/.env.docker
+      dockerfile: ./backend/Dockerfile
+    env_file: ./backend/.env.docker
     restart: always
     ports:
       - 4002:4002
@@ -604,7 +593,7 @@ services:
       context: .
       dockerfile: ./backend/Dockerfile
     depends_on:
-      - bc-api
+      - bc-backend
     ports:
       - 3001:3001
     volumes:
@@ -616,7 +605,7 @@ services:
       context: .
       dockerfile: ./frontend/Dockerfile
     depends_on:
-      - bc-api
+      - bc-backend
     ports:
       - 8080:80
       - 8443:443
