@@ -72,7 +72,7 @@ sudo cp /opt/bookcars/__services/bookcars.service /etc/systemd/system
 sudo systemctl enable bookcars.service
 ```
 
-5. Create `/opt/bookcars/api/.env` file with the following content:
+5. Create `/opt/bookcars/backend/.env` file with the following content:
 
 ```
 NODE_ENV=development
@@ -107,7 +107,7 @@ BC_CDN_TEMP_CONTRACTS=/var/www/cdn/bookcars/temp/contracts
 BC_CDN_LICENSES=/var/www/cdn/bookcars/licenses
 BC_CDN_TEMP_LICENSES=/var/www/cdn/bookcars/temp/licenses
 BC_DEFAULT_LANGUAGE=en
-BC_BACKEND_HOST=http://localhost:3001/
+BC_ADMIN_HOST=http://localhost:3001/
 BC_FRONTEND_HOST=http://localhost:3002/
 BC_MINIMUM_AGE=21
 BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
@@ -135,7 +135,7 @@ BC_SMTP_PORT=587
 BC_SMTP_USER=apikey
 BC_SMTP_PASS=PASSWORD
 BC_SMTP_FROM=admin@bookcars.com
-BC_BACKEND_HOST=http://localhost:3001/
+BC_ADMIN_HOST=http://localhost:3001/
 BC_FRONTEND_HOST=http://localhost/
 BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
 BC_RECAPTCHA_SECRET=RECAPTCHA_SECRET
@@ -165,11 +165,11 @@ If you choose sendgrid, create an account on [sendgrid.com](https://sendgrid.com
 The following settings are very important and if they are not set properly, authentication won't work:
 ```
 BC_AUTH_COOKIE_DOMAIN=localhost
-BC_BACKEND_HOST=http://localhost:3001/
+BC_ADMIN_HOST=http://localhost:3001/
 BC_FRONTEND_HOST=http://localhost/
 ```
 
-Replace `localhost` with an IP or FQDN. That is if you access the backend from http://\<FQDN\>:3001/. `BC_BACKEND_HOST` should be http://\<FQDN\>:3001/. The same goes for `BC_FRONTEND_HOST`. And `BC_AUTH_COOKIE_DOMAIN` should be FQDN.
+Replace `localhost` with an IP or FQDN. That is if you access the backend from http://\<FQDN\>:3001/. `BC_ADMIN_HOST` should be http://\<FQDN\>:3001/. The same goes for `BC_FRONTEND_HOST`. And `BC_AUTH_COOKIE_DOMAIN` should be FQDN.
 
 If you want to enable push notifications in the mobile app, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Build-Mobile-App#configuration) and set the following option:
 ```
@@ -220,7 +220,7 @@ If you want to use Google reCAPTCHA on the frontend, you need to set:
 BC_RECAPTCHA_SECRET=RECAPTCHA_SECRET
 ```
 
-6. Create `/opt/bookcars/backend/.env` file with the following content:
+6. Create `/opt/bookcars/admin/.env` file with the following content:
 ```
 VITE_PORT=3001
 VITE_NODE_ENV=production
@@ -461,7 +461,7 @@ If you want to enable SSL, uncomment and set these lines:
 Add the following configuration for the backend:
 ```
 server {
-    root /var/www/bookcars/backend;
+    root /var/www/bookcars/admin;
     #listen 3001 http2 ssl default_server;
     listen 3001 default_server;
     server_name _;
