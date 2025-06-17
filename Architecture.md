@@ -8,7 +8,7 @@
 
 This section provides a comprehensive overview of the **BookCars platform architecture**, covering:
 
-- ✅ API (Backend)
+- ✅ Backend (Backend server)
 - 💻 Frontend (Customer Web App)
 - 🛠️ Admin Panel (Admin & Supplier Dashboard)
 - 📱 Mobile App (iOS & Android)
@@ -19,11 +19,11 @@ BookCars is built using modern technologies with a strong emphasis on **TypeScri
 
 | Component      | Technologies Used                                              |
 |----------------|----------------------------------------------------------------|
-| **API**        | Node.js, Express.js, MongoDB, JWT, Stripe SDK, PayPal SDK     |
+| **Backend**    | Node.js, Express.js, MongoDB, JWT, Stripe SDK, PayPal SDK      |
 | **Frontend**   | React, MUI, Stripe, PayPal, Zod, Vite                          |
 | **Admin Panel**| React, MUI, Zod, Vite                                          |
-| **Mobile App** | React Native, Expo, Expo Push Notifications, Firebase         |
-| **Shared**     | TypeScript, ESLint, Husky                            |
+| **Mobile App** | React Native, Expo, Expo Push Notifications, Firebase          |
+| **Shared**     | TypeScript, ESLint, Husky                                      |
 
 ### TypeScript Across the Stack
 
@@ -36,28 +36,28 @@ BookCars uses **TypeScript** for all backend and frontend codebases for the foll
 
 Shared types are stored in a dedicated package: `./packages/bookcars-types`
 
-## API
+## Backend
 
 <p align="center">
   <img src="https://bookcars.github.io/content/bookcars-architecture.drawio.png?raw=true" alt="BookCars API Architecture" width="500" />
 </p>
 
-The **BookCars API** is built using **Node.js**, **Express**, and **MongoDB**. It follows the **MVC architecture** and serves as the backend for the admin panel, frontend, and mobile app.
+The **BookCars Backend** is built using **Node.js**, **Express**, and **MongoDB**. It follows the **MVC architecture** and serves as the backend for the admin panel, frontend, and mobile app.
 
 **Security:**  
 Uses **JWT** for authentication with public and private routes. Middlewares are used for validating requests and enforcing authentication.
 
 **Main Entry Points:**
 
-- `./api/src/index.ts`: Main API entry point
-- `./api/src/app.ts`: Express app and middleware setup
-- `./api/src/stripe.ts`: Stripe payment integration
-- `./api/src/paypal.ts`: PayPal integration
+- `./backend/src/index.ts`: Main backend entry point
+- `./backend/src/app.ts`: Express app and middleware setup
+- `./backend/src/stripe.ts`: Stripe payment integration
+- `./backend/src/paypal.ts`: PayPal integration
 
 **Structure:**
 
 ```
-/api
+/backend
 ├── src/
 │   ├── models/           # Mongoose models
 │   ├── routes/           # Express route handlers
