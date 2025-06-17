@@ -35,7 +35,7 @@ Restart MongoDB service.
 git clone https://github.com/aelassas/bookcars.git
 ```
 
-2. Create `api/.env` file with the following content:
+2. Create `backend/.env` file with the following content:
 
 ```
 NODE_ENV=development
@@ -108,7 +108,7 @@ BC_SMTP_FROM=admin@bookcars.ma
 
 If you want to use MongoDB Atlas, put you MongoDB Atlas URI in `BC_DB_URI` otherwise replace `PASSWORD` in `BC_DB_URI` with your MongoDB password. Replace `JWT_SECRET` with a secret token. Finally, set the SMTP options. SMTP options are necessary for sign up. You can use [sendgrid](https://sendgrid.com/) or any other transactional email provider. 
 
-If you choose sendgrid, create an account on [sendgrid.com](https://sendgrid.com/), login and go to the dashboard. On the left panel, click on **Email API**, then on **Integration Guide**. Then, choose **SMTP Relay** and follow the steps. You will be prompted to create an API Key. Once you create the API Key and verify the smtp relay, copy the API key in `BC_SMTP_PASS` in *./api/.env*. Sendgrid's free plan allows to send up to 100 emails/day. If you need to send more than 100 emails/day, switch to a paid plan or choose another transactional email provider.
+If you choose sendgrid, create an account on [sendgrid.com](https://sendgrid.com/), login and go to the dashboard. On the left panel, click on **Email API**, then on **Integration Guide**. Then, choose **SMTP Relay** and follow the steps. You will be prompted to create an API Key. Once you create the API Key and verify the smtp relay, copy the API key in `BC_SMTP_PASS` in *./backend/.env*. Sendgrid's free plan allows to send up to 100 emails/day. If you need to send more than 100 emails/day, switch to a paid plan or choose another transactional email provider.
 
 `COOKIE_SECRET` and `JWT_SECRET` should at least be 32 characters long, but the longer the better. You can use an online password generator and set the password length to 32 or longer.
 
@@ -119,7 +119,7 @@ If you want to enable push notifications in the mobile app, follow these [instru
 BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 ```
 
-If you want to enable stripe payment gateway, sign up for a [stripe](https://stripe.com/) account, fill the forms and save the publishable key and the secret key from stripe dashboard. Then, set the secret key in the following option in *api/.env*:
+If you want to enable stripe payment gateway, sign up for a [stripe](https://stripe.com/) account, fill the forms and save the publishable key and the secret key from stripe dashboard. Then, set the secret key in the following option in *backend/.env*:
 ```
 BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
 ```
@@ -149,14 +149,14 @@ If you want to use Google reCAPTCHA on the frontend, you need to set:
 BC_RECAPTCHA_SECRET=RECAPTCHA_SECRET
 ```
 
-Run the api:
+Run the backend:
 ```
-cd ./api
+cd ./backend
 npm install
 npm run dev
 ```
 
-3. Create `backend/.env` file with the following content:
+3. Create `admin/.env` file with the following content:
 ```
 VITE_NODE_ENV=development
 VITE_PORT=3001
@@ -193,9 +193,9 @@ VITE_BC_RECAPTCHA_SITE_KEY=GOOGLE_RECAPTCHA_SITE_KEY
 
 `VITE_BC_PAGINATION_MODE`: You can choose between `classic` or `infinite_scroll`. This option defaults to `classic`. If you choose `classic`, you will get a classic pager with next and previous buttons on desktop and infinite scroll on mobile. If you choose `infinite_scroll`, you will get infinite scroll on desktop and mobile.
 
-Run the backend:
+Run the admin panel:
 ```
-cd ./backend
+cd ./admin
 npm install --force
 npm run dev
 ```
