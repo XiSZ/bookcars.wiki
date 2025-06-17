@@ -163,6 +163,8 @@ The **mobile app** is a native-like application built with **React Native** and 
 │   └── bookcarsTypes.ts  # Extra mobile types
 ```
 
+<!--
 ## Learn More
 
 Read the full technical article on CodeProject: [BookCars: Car Rental Platform with Mobile App](https://www.codeproject.com/Articles/5346604/BookCars-Car-Rental-Platform-with-Mobile-App)
+-->
