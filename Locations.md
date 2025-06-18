@@ -64,8 +64,6 @@ This enables flexible and intuitive browsing for users who search by broader reg
 - **Admins** can:
   - Manage all locations and countries without restriction.
 
----
-
 ## ✅ Summary
 
 | Property               | Required | Notes                                      |
