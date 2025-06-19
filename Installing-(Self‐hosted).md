@@ -72,7 +72,7 @@ sudo cp /opt/bookcars/__services/bookcars.service /etc/systemd/system
 sudo systemctl enable bookcars.service
 ```
 
-5. Create `/opt/bookcars/admin/.env` file with the following content:
+5. Create `/opt/bookcars/backend/.env` file with the following content:
 
 ```
 NODE_ENV=development
@@ -169,14 +169,14 @@ BC_ADMIN_HOST=http://localhost:3001/
 BC_FRONTEND_HOST=http://localhost/
 ```
 
-Replace `localhost` with an IP or FQDN. That is if you access the admin panel from http://\<FQDN\>:3001/. `BC_ADMIN_HOST` should be http://\<FQDN\>:3001/. The same goes for `BC_FRONTEND_HOST`. And `BC_AUTH_COOKIE_DOMAIN` should be FQDN.
+Replace `localhost` with an IP or a domain. That is if you access the admin panel from http://domain.com:3001/. `BC_ADMIN_HOST` should be http://admin.domain.com/. The same goes for `BC_FRONTEND_HOST`. And `BC_AUTH_COOKIE_DOMAIN` should be a domain.
 
 If you want to enable push notifications in the mobile app, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Build-Mobile-App#configuration) and set the following option:
 ```
 BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 ```
 
-If you want to use stripe payment gateway, sign up for a [stripe](https://stripe.com/) account, fill the forms and save the publishable key and the secret key from stripe dashboard. Then, set the secret key in the following option in *api/.env*:
+If you want to use stripe payment gateway, sign up for a [stripe](https://stripe.com/) account, fill the forms and save the publishable key and the secret key from stripe dashboard. Then, set the secret key in the following option in *backend/.env*:
 ```
 BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
 ```
@@ -222,7 +222,6 @@ BC_RECAPTCHA_SECRET=RECAPTCHA_SECRET
 
 6. Create `/opt/bookcars/admin/.env` file with the following content:
 ```
-VITE_PORT=3001
 VITE_NODE_ENV=production
 VITE_BC_API_HOST=http://localhost:4002
 VITE_BC_DEFAULT_LANGUAGE=en
@@ -271,13 +270,12 @@ VITE_BC_CDN_LICENSES=http://localhost:4002/cdn/bookcars/licenses
 VITE_BC_CDN_TEMP_LICENSES=http://localhost:4002/cdn/bookcars/temp/licenses
 ```
 
-Replace `localhost` with your FQDN.
+Replace `localhost` with your domain.
 
 `VITE_BC_PAGINATION_MODE`: You can choose between `classic` or `infinite_scroll`. This option defaults to `classic`. If you choose `classic`, you will get a classic pagination with next and previous buttons on desktop and infinite scroll on mobile. If you choose `infinite_scroll`, you will get infinite scroll on desktop and mobile.
 
 7. Create `/opt/bookcars/frontend/.env` file with the following content:
 ```
-VITE_PORT=3002
 VITE_NODE_ENV=production
 VITE_BC_API_HOST=http://localhost:4002
 VITE_BC_RECAPTCHA_ENABLED=false
@@ -338,7 +336,7 @@ VITE_BC_APPLE_ID=XXXXXXXXXX
 VITE_BC_GG_APP_ID=XXXXXXXXXX
 ```
 
-Replace `localhost` with your FQDN.
+Replace `localhost` with your domain.
 
 For Google Auth, you need to create OAuth 2.0 client ID and add your domains [here](https://console.cloud.google.com/apis/credentials) and set `VITE_BC_GG_APP_ID`. Do the samething for `VITE_BC_APPLE_ID` [here](https://developer.apple.com/account/resources/) and `VITE_BC_FB_APP_ID` [here](https://developers.facebook.com/apps/).
 
@@ -408,7 +406,7 @@ BC_BASE_CURRENCY=USD
 BC_CURRENCY=$
 ```
 
-Replace `https://bookcars.com` with your FQDN.
+Replace `https://bookcars.com` with your domain.
 
 If you want to enable stripe payment gateway, set stripe publishable key in `BC_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe dashboard.
 
@@ -429,7 +427,7 @@ server {
     root /var/www/bookcars/frontend;
     #listen 443 http2 ssl default_server;
     listen 80 default_server;
-    server_name _;
+    server_name domain.com;
     
     #ssl_certificate_key /etc/ssl/bookcars.com.key;
     #ssl_certificate /etc/ssl/bookcars.com.pem;
@@ -462,9 +460,9 @@ Add the following configuration for the admin panel:
 ```
 server {
     root /var/www/bookcars/admin;
-    #listen 3001 http2 ssl default_server;
-    listen 3001 default_server;
-    server_name _;
+    #listen 443 http2 ssl default_server;
+    listen 80 default_server;
+    server_name admin.domain.com;
 
     #ssl_certificate_key /etc/ssl/bookcars.com.key;
     #ssl_certificate /etc/ssl/bookcars.com.pem;
@@ -513,7 +511,7 @@ sudo ufw allow 27017/tcp
 
 11. Start bookcars service:
 ```
-cd /opt/bookcars/api
+cd /opt/bookcars/backend
 npm install
 sudo systemctl start bookcars.service
 ```
@@ -537,12 +535,12 @@ sudo journalctl -xfu bookcars.service
 
 Or by opening this file:
 ```
-tail -f /opt/bookcars/api/logs/all.log
+tail -f /opt/bookcars/backend/logs/all.log
 ```
 
 Error logs are written in:
 ```
-tail -f /opt/bookcars/api/logs/error.log
+tail -f /opt/bookcars/backend/logs/error.log
 ```
 
 12. Deploy BookCars:
@@ -553,7 +551,7 @@ BookCars admin panel is accessible on port 3001 and the frontend is accessible o
 
 If you want to install BookCars on a VPS with small amount of RAM, you may encounter memory issues while running `bc-deploy all`. In that case, you need to proceed as follow:
 
-* Run `bc-deploy api` to install and run the API.
+* Run `bc-deploy backend` to install and run the backend server.
 * On your desktop PC, set up `frontend/.env` as described previously, then run the following commands from `frontend` folder:
 ```shell
 npm install --force
@@ -573,7 +571,7 @@ sudo systemctl restart nginx
 sudo systemctl status nginx
 ```
 
-13. If you don't want to use the demo database, create an admin user by navigating to hostname:3001/sign-up
+13. If you don't want to use the demo database, create an admin user by navigating to admin.domain.com/sign-up
 
 14. Open admin/src/App.tsx and comment this line to secure the admin panel:
 ```
