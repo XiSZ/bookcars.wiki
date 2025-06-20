@@ -31,6 +31,20 @@ Drivers are notified when:
 
 This ensures that drivers are always up to date on their bookings without needing to manually check the platform.
 
+## Push Notifications (Mobile App)
+
+For users of the BookCars mobile app, push notifications are used to deliver real-time alerts directly to their devices. This ensures timely delivery of important updates, especially for drivers and suppliers on the move.
+
+### Supported Notifications via Push
+
+- Booking status changes for drivers.
+
+### Requirements
+
+- Users must have the mobile app installed and notifications enabled at the system level.
+- A stable internet connection is required to receive notifications in real time.
+- Push notifications are powered by the platform’s backend and integrated with a cloud messaging service (Firebase Cloud Messaging).
+
 ## Configuration
 
 - The "Notify Admin on New Car" option can be enabled or disabled for each supplier from the Create/Update Supplier page in the admin dashboard.
