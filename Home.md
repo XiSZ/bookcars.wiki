@@ -72,11 +72,11 @@ A key design decision was made to use TypeScript instead of JavaScript due to it
 BookCars is supplier-oriented. This means that there are three types of users:
 
 * Admin: He has full access to the backend. He can do everything.
-* Supplier: He has restricted access to the backend. He can only manage his cars and bookings.
-* User: He has only access to the frontend and the mobile app. He cannot access the backend.
+* Supplier: He has restricted access to the admin panel. He can only manage his cars and bookings.
+* User: He has only access to the frontend and the mobile app. He cannot access the admin panel.
 
-BookCars is designed to work with multiple suppliers. Each supplier can manage his car fleet and bookings from the backend. BookCars can also work with only one supplier as well.
+BookCars is designed to work with multiple suppliers. Each supplier can manage his car fleet and bookings from the admin panel. BookCars can also work with only one supplier as well.
 
-From the backend, admin users can create and manage suppliers, cars, locations, users and bookings.
+From the admin panel, admins can create and manage suppliers, cars, locations, users and bookings.
 
-When new suppliers are created, they will receive an email prompting them to create an account in order to access the backend and manage their car fleet and bookings.
+When new suppliers are created, they will receive an email prompting them to create an account in order to access the admin panel and manage their car fleet and bookings.
