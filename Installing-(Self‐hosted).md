@@ -162,14 +162,27 @@ If you choose sendgrid, create an account on [sendgrid.com](https://sendgrid.com
 
 `BC_TIMEZONE` is used for cenverting dates from UTC to local time in emails. Must be a valid [TZ idenfidier](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones). Default is UTC.
 
-The following settings are very important and if they are not set properly, authentication won't work:
-```
-BC_AUTH_COOKIE_DOMAIN=localhost
-BC_ADMIN_HOST=http://localhost:3001/
+Make sure the following environment variables are correctly configured in your `backend/.env` file. These settings are essential for authentication to work properly. If any of them are misconfigured, login and session handling may fail.
+
+```env
+BC_AUTH_COOKIE_DOMAIN=localhost  
+BC_ADMIN_HOST=http://localhost:3001/  
 BC_FRONTEND_HOST=http://localhost/
 ```
 
-Replace `localhost` with an IP or a domain. That is if you access the admin panel from http://domain.com:3001/. `BC_ADMIN_HOST` should be http://admin.domain.com/. The same goes for `BC_FRONTEND_HOST`. And `BC_AUTH_COOKIE_DOMAIN` should be a domain.
+Replace `localhost` with your actual domain name.
+
+For example, if your admin panel is accessible at `https://admin.domain.com/`, set the variables as follows:
+```env
+BC_ADMIN_HOST=https://admin.domain.com/  
+BC_FRONTEND_HOST=https://domain.com/  
+BC_AUTH_COOKIE_DOMAIN=domain.com
+```
+
+**Notes:**
+
+- `BC_AUTH_COOKIE_DOMAIN` should be a top-level domain (e.g., `domain.com`) — not a subdomain — to allow cookie sharing between the admin panel and frontend.
+- Use HTTPS in production environments (e.g., `https://admin.domain.com/`, `https://domain.com/`).
 
 If you want to enable push notifications in the mobile app, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Build-Mobile-App#configuration) and set the following option:
 ```
