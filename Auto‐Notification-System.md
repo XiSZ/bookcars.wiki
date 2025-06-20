@@ -33,7 +33,7 @@ This ensures that drivers are always up to date on their bookings without needin
 
 ## Push Notifications (Mobile App)
 
-For users of the BookCars mobile app, push notifications are used to deliver real-time alerts directly to their devices. This ensures timely delivery of important updates, especially for drivers and suppliers on the move.
+For users of the BookCars mobile app, push notifications are used to deliver real-time alerts directly to their devices. This ensures timely delivery of important updates, especially for drivers on the move.
 
 ### Supported Notifications via Push
 
