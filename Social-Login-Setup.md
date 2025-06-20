@@ -59,7 +59,7 @@ To enable Apple Sign-In:
    VITE_BC_APPLE_ID=your-apple-service-id
    ```
 6. You may need to configure backend Apple token verification using the private key.
-7. Open `frontend/src/components/SocialLogin.tsx` and set `facebook` to `true`:
+7. Open `frontend/src/components/SocialLogin.tsx` and set `apple` to `true`:
 ```tsx
 const SocialLogin = ({
   facebook = true,
@@ -89,7 +89,7 @@ To enable Facebook Login:
    VITE_BC_FB_APP_ID=your-facebook-app-id
    ```
 6. Set the app to **Live Mode** to allow login from external users (non-admin/test users).
-7. Open `frontend/src/components/SocialLogin.tsx` and set `apple` to `true`:
+7. Open `frontend/src/components/SocialLogin.tsx` and set `facebook` to `true`:
 ```tsx
 const SocialLogin = ({
   facebook,
