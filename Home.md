@@ -23,31 +23,51 @@ Customers can sign up from the frontend or the mobile app, search for available 
 
 A key design decision was made to use TypeScript instead of JavaScript due to its numerous advantages. TypeScript offers strong typing, tooling, and integration, resulting in high-quality, scalable, more readable and maintainable code that is easy to debug and test.
 
-# Features
+## Features
 
+### 🏢 Supplier & Fleet Management
 * Supplier management
 * [Supplier contracts](https://github.com/aelassas/bookcars/wiki/Supplier-Contracts)
-* Ready for one or multiple suppliers
+* [Supplier search result limit](https://github.com/aelassas/bookcars/wiki/FAQ#how-do-i-limit-the-number-of-cars-for-a-supplier-in-search-results)
+* Ready for single or multiple suppliers
 * Car fleet management
-* [Dynamic price calculation](https://github.com/aelassas/bookcars/wiki/Price-Calculation)
-* Location, country, parking spots and map features
 * Booking management
 * [Vehicle scheduler](https://bookcars.github.io/content/screenshots/v5.5/backend-scheduler.png?raw=true)
-* Payment management
-* Customer management
-* Multiple login options (Google, Facebook, Apple, Email)
-* Multiple payment methods (Credit Card, PayPal, Google Pay, Apple Pay, Link, Pay at the counter, Pay in full, Pay deposit)
-* Multiple language support (English, French, Spanish)
-* [Multiple currencies support](https://github.com/aelassas/bookcars/wiki/Add-New-Currency)
-* Multiple pagination options (Classic pagination with next and previous buttons, infinite scroll)
-* [Multiple Payment Gateways supported](https://github.com/aelassas/bookcars/wiki/Payment-Gateways)
-* Responsive admin dashboard and frontend
-* Native Mobile app for Android and iOS with single codebase
-* Push notifications
-* Secure against XSS, XST, CSR, MITM and DDoS
-* Supported Platforms: iOS, Android, Web, Docker
 
-# Supplier Oriented
+### 💳 Pricing & Payments
+* [Dynamic price calculation](https://github.com/aelassas/bookcars/wiki/Price-Calculation)
+* [Date-based price rates](https://github.com/aelassas/bookcars/wiki/Price-Calculation#date-based-price-rates)
+* [Price change rate](https://github.com/aelassas/bookcars/wiki/Price-Calculation#price-change-rate)
+* Payment management
+* [Multiple payment gateways supported (Stripe, PayPal)](https://github.com/aelassas/bookcars/wiki/Payment-Gateways)
+* Multiple payment methods: Credit Card, PayPal, Google Pay, Apple Pay, Link, Pay at the counter, Pay in full, Pay deposit
+
+### 🌍 Locations & Search
+* [Hierarchical locations with country, map, and parking integration](https://github.com/aelassas/bookcars/wiki/Locations)
+* Location-based search with nested child location support
+* Map display for locations and parking spots
+
+### 👥 User Experience
+* Customer management
+* Multiple login options: Google, Facebook, Apple, Email
+* Multiple language support: English, French, Spanish
+* [Multiple currencies support](https://github.com/aelassas/bookcars/wiki/Add-New-Currency)
+* Multiple pagination styles: classic (next/previous), infinite scroll
+* Push notifications
+
+### 🛡️ Security & Performance
+* Secure against XSS, XST, CSRF, MITM, and DDoS attacks
+* Responsive admin panel and frontend
+* Native mobile app for Android and iOS (single codebase)
+* [Docker](https://www.docker.com/) support for easy deployment and a better developer experience
+
+### 🖥️ Supported Platforms
+* iOS
+* Android
+* Web
+* Docker
+
+## Supplier Oriented
 
 BookCars is supplier-oriented. This means that there are three types of users:
 
