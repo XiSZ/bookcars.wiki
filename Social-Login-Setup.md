@@ -16,9 +16,9 @@ Replace `localhost` with your actual domain name.
 
 For example, if your admin panel is accessible at `https://admin.domain.com/`, set the variables as follows:
 ```env
+BC_AUTH_COOKIE_DOMAIN=domain.com
 BC_ADMIN_HOST=https://admin.domain.com/  
 BC_FRONTEND_HOST=https://domain.com/  
-BC_AUTH_COOKIE_DOMAIN=domain.com
 ```
 
 **Notes:**
