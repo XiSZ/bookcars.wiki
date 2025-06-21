@@ -104,5 +104,5 @@ const SocialLogin = ({
 #### Notes
 
 - Restart the development server after updating any `.env` values.
-- On production, restart backend server (bookcars service) and re-deploy frontend after updating any `.env` values.
+- On production, restart backend server (bookcars service) and re-deploy the frontend after updating any `.env` values.
 - Make sure your OAuth domains are secured with **HTTPS** and match the configured URIs for each provider.
