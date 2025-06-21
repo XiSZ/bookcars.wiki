@@ -4,8 +4,6 @@ BookCars supports social login integration through **Google**, **Apple**, and **
 
 #### Prerequisites
 
-#### Prerequisites
-
 Before getting started, make sure the following environment variables are correctly configured in your `backend/.env` file. These settings are essential for authentication to work properly. If any of them are misconfigured, login and session handling may fail.
 
 ```env
