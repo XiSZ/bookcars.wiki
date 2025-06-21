@@ -60,8 +60,8 @@ To enable Apple Sign-In:
 7. Open `frontend/src/components/SocialLogin.tsx` and set `apple` to `true`:
 ```tsx
 const SocialLogin = ({
-  facebook = true,
-  apple,
+  facebook,
+  apple = true,
   google = true,
   redirectToHomepage,
   reloadPage,
@@ -90,8 +90,8 @@ To enable Facebook Login:
 7. Open `frontend/src/components/SocialLogin.tsx` and set `facebook` to `true`:
 ```tsx
 const SocialLogin = ({
-  facebook,
-  apple = true,
+  facebook = true,
+  apple,
   google = true,
   redirectToHomepage,
   reloadPage,
