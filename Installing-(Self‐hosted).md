@@ -584,17 +584,12 @@ sudo systemctl restart nginx
 sudo systemctl status nginx
 ```
 
-13. If you don't want to use the demo database, create an admin user by navigating to admin.domain.com/sign-up
-
-14. Open admin/src/App.tsx and comment this line to secure the admin panel:
+13. If you don't want to use the demo database, create an admin user by running the following command from `backend` to create admin user:
 ```
-// { path: 'sign-up', element: <SignUp /> },
+npm run setup
 ```
 
-And run admin panel deployment again:
-```
-bc-deploy admin
-```
+It will create an admin user with the email provided in `BC_ADMIN_EMAIL` in `backend/.env`.
 
 If you want to deploy the backend only, run the following command:
 ```
@@ -609,6 +604,11 @@ bc-deploy frontend
 If you want to deploy the admin panel only, run the following command:
 ```
 bc-deploy admin
+```
+
+If you want to deploy the admin panel and the frontend only, run the following command:
+```
+bc-deploy ui
 ```
 
 If you want to deploy the backend, the admin panel and the frontend, run the following command:
