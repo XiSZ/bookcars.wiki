@@ -589,7 +589,7 @@ sudo systemctl status nginx
 npm run setup
 ```
 
-It will create an admin user with the email provided in `BC_ADMIN_EMAIL` in `backend/.env`.
+It will create an admin user with the email provided in `BC_ADMIN_EMAIL` in `backend/.env` and `B00kC4r5` as password. Change the password once you log in to admin panel.
 
 If you want to deploy the backend only, run the following command:
 ```
