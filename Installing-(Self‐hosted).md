@@ -591,6 +591,11 @@ npm run setup
 
 It will create an admin user with the email provided in `BC_ADMIN_EMAIL` in `backend/.env` and `B00kC4r5` as password. Change the password once you log in to admin panel.
 
+To delete the admin user with the email provided in `BC_ADMIN_EMAIL`, run the following command from `backend`:
+```
+npm run reset
+```
+
 If you want to deploy the backend only, run the following command:
 ```
 bc-deploy backend
