@@ -387,18 +387,9 @@ That's it! You can access the services:
 - Backend Server: http://localhost:4002
 - MongoDB Express: http://localhost:8084
 
-If you run BookCars for the first time, you'll start from an empty database. So you have to create an admin user from the backend by filling the from http://\<hostname\>:3001/sign-up. SMTP settings must configured to process sign up. Then, secure the backend by opening `backend/src/App.tsx` and commenting the following line:
-```
-{ path: 'sign-up', element: <SignUp /> },
-```
+If you run BookCars for the first time, you'll start from an empty database. An admin user is automatically created with the email provided in `BC_ADMIN_EMAIL` in `backend/.env.docker` and `B00kC4r5` as password. Change the password once you login to the admin panel.
 
-You'll need to rebuild and run Docker image:
-```bash
-docker compose build --no-cache backend
-docker compose up
-```
-
-Once you create the admin user, do the following:
+Then, do the following:
 * Go to the suppliers page and create one or multiple suppliers
 * Go to the locations page and create one or multiple locations
 * Go to the cars page and create one or multiple cars
