@@ -340,6 +340,41 @@ node pre-commit.js
 
 If any of the checks fail, the commit will be aborted. This helps ensure that only safe, clean, and performant code is added to the repository.
 
+## Continuous Integration (CI)
+
+BookCars uses **GitHub Actions** for automated Continuous Integration (CI), ensuring code is always tested and built correctly before merging. The CI workflows help catch issues early and enforce project standards across contributions.
+
+### Build Workflow
+
+- **File:** [.github/workflows/build.yml](https://github.com/aelassas/bookcars/blob/main/.github/workflows/build.yml)
+- **Purpose:** Builds all packages and apps in the monorepo to ensure there are no runtime or dependency errors.
+
+**What it does:**
+- Installs dependencies
+- Builds shared packages and each app (backend, frontend, admin panel, mobile)
+- Verifies successful compilation
+
+This workflow helps maintain consistency and guarantees that the entire project is in a shippable state.
+
+### Test Workflow
+
+- **File:** [.github/workflows/test.yml](https://github.com/aelassas/bookcars/blob/main/.github/workflows/test.yml)
+- **Purpose:** Runs all unit and integration tests using Jest.
+
+**What it does:**
+- Installs dependencies
+- Runs Jest test suites
+- Generates and reports test coverage
+
+This workflow ensures that new commits do not break existing functionality and that the codebase remains reliable and maintainable.
+
+### CI + Husky: A Unified Quality Gate
+
+Combined with the [Husky pre-commit checks](#git-pre-commit-checks-with-husky), CI workflows serve as a second layer of protection, verifying that even if something is missed locally, it will be caught during pull request checks.
+
+These CI pipelines are triggered automatically on `push` and `pull_request` events targeting the `main` branch.
+
+
 <!--
 ## Learn More
 
