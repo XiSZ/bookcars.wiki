@@ -8,10 +8,10 @@
 
 This section provides a comprehensive overview of the BookCars platform architecture, covering:
 
-- ✅ Backend (API server)
-- 💻 Frontend (Customer Web App)
-- 🛠️ Admin Panel (Admin & Supplier Dashboard)
-- 📱 Mobile App (iOS & Android)
+- Backend (API server)
+- Frontend (Customer Web App)
+- Admin Panel (Admin & Supplier Dashboard)
+- Mobile App (iOS & Android)
 
 BookCars is a modular, full-stack car rental platform built with modern web and mobile technologies. It emphasizes TypeScript, code reuse, and scalability, with a clean monorepo layout and shared packages across all apps.
 
@@ -29,7 +29,7 @@ BookCars is a modular, full-stack car rental platform built with modern web and 
 
 All core components of BookCars are written in TypeScript, including backend APIs, web apps, and the mobile app. Shared types and interfaces live in a centralized package to maintain consistency between the different apps.
 
-### 📦 Shared Types
+### Shared Types
 
 - Shared types are defined in: `./packages/bookcars-types`
 - Ensures consistent request/response models across all clients
@@ -47,10 +47,10 @@ The BookCars Backend is a modular, scalable REST API built using Node.js, Expres
 
 This unified API architecture ensures consistent data handling, centralized security, and maintainable code across the ecosystem. The backend is designed to be:
 
-- Modular: Clean folder structure and reusable components (controllers, models, middlewares)
-- Extensible: Easy to add new features, such as additional payment providers or modules
-- Secure: JWT-based authentication, middleware-based authorization, and robust request validation
-- Scalable: Supports high concurrency and real-time updates with efficient MongoDB queries and indexing
+- **Modular:** Clean folder structure and reusable components (controllers, models, middlewares)
+- **Extensible:** Easy to add new features, such as additional payment providers or modules
+- **Secure:** JWT-based authentication, middleware-based authorization, and robust request validation
+- **Scalable:** Supports high concurrency and real-time updates with efficient MongoDB queries and indexing
 
 In addition to core CRUD operations, the backend also handles:
 
@@ -63,20 +63,20 @@ In addition to core CRUD operations, the backend also handles:
 
 The backend also includes setup scripts for data seeding, environment configuration, and test coverage to streamline development, testing, and deployment.
 
-### 🔐 Security
+### Security
 
 - Uses JWT for user authentication (access & refresh tokens)
 - Public and private routes protected via middleware
 - Input validation, sanitization, and error handling via middlewares
 
-### 📦 Core Entry Points
+### Core Entry Points
 
 - `src/index.ts`: Entry point and server bootstrap
 - `src/app.ts`: Express app creation, middleware registration
 - `src/payment/stripe.ts`: Stripe integration (checkout, webhooks)
 - `src/payment/paypal.ts`: PayPal integration
 
-### 📁 Folder Structure
+### Folder Structure
 ```
 /backend
 ├── src/
@@ -98,14 +98,14 @@ The backend also includes setup scripts for data seeding, environment configurat
 
 The Frontend Web App is built with React and MUI, offering a smooth car rental experience for customers.
 
-### ✨ Features
+### Features
 
 - Live car search with date/time/location filters
 - Car details view with availability and pricing
 - Secure checkout with Stripe or PayPal
 - User account management, booking history
 
-### 📁 Folder Structure
+### Folder Structure
 
 ```
 /frontend
@@ -128,18 +128,18 @@ The Frontend Web App is built with React and MUI, offering a smooth car rental e
 
 The Admin Panel provides management tools for both platform admins and suppliers, also built with React and MUI for fast loading and rich interactions.
 
-### 👩‍💼 Admin Capabilities
+### Admin Capabilities
 
 - Manage all users, cars, locations, and bookings
 - View global booking statistics
 - Invite and manage suppliers
 
-### 🚚 Supplier Capabilities
+### Supplier Capabilities
 
 - Manage only their own locations, cars and bookings
 - Restricted access compared to platform admins
 
-### 📁 Folder Structure
+### Folder Structure
 
 ```
 /admin
@@ -162,19 +162,19 @@ The Admin Panel provides management tools for both platform admins and suppliers
 
 The Mobile App is built using React Native and Expo, with full support for iOS and Android platforms.
 
-### 📱 Features
+### Features
 
 - Search, filter, and book cars
 - Checkout using Stripe
 - View/manage bookings
 - Receive booking status updates via push notifications
 
-### 🔔 Notifications
+### Notifications
 
 - Uses Expo Push and Firebase Cloud Messaging (FCM)
 - Notifications triggered via backend events (booking updates, cancellations)
 
-### 📁 Folder Structure
+### Folder Structure
 
 ```
 /mobile
@@ -211,11 +211,11 @@ These packages are used across backend, frontend, admin panel, and mobile app fo
 
 ## Architecture Principles
 
-- ✅ Modularity: Each component is cleanly separated and easy to maintain.
-- 🧠 Type-Safety: Powered by TypeScript, with shared types and validation.
-- 🔁 Reusability: Core logic is abstracted into shared packages.
-- 🌍 Internationalization: Supports multiple languages with i18n.
-- 🔒 Security: Enforced via JWT, role-based access, and validation layers.
+- Modularity: Each component is cleanly separated and easy to maintain.
+- Type-Safety: Powered by TypeScript, with shared types and validation.
+- Reusability: Core logic is abstracted into shared packages.
+- Internationalization: Supports multiple languages with i18n.
+- Security: Enforced via JWT, role-based access, and validation layers.
 
 <!--
 ## Learn More
