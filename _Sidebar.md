@@ -10,6 +10,8 @@
    4. [Frontend](https://github.com/aelassas/bookcars/wiki/Architecture#frontend)
    5. [Admin Panel](https://github.com/aelassas/bookcars/wiki/Architecture#admin-panel)
    6. [Mobile App](https://github.com/aelassas/bookcars/wiki/Architecture#mobile-app)
+   7. [Shared Packages](https://github.com/aelassas/bookcars/wiki/Architecture#shared-packages)
+   8. [Architecture Principles](https://github.com/aelassas/bookcars/wiki/Architecture#architecture-principles)
 3. [Installing (Self-hosted)](https://github.com/aelassas/bookcars/wiki/Installing-(Self%E2%80%90hosted))
 5. [Installing (Docker)](https://github.com/aelassas/bookcars/wiki/Installing-(Docker))
    1. [Docker Image](https://github.com/aelassas/bookcars/wiki/Installing-(Docker)#docker-image)
