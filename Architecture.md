@@ -29,7 +29,7 @@ By combining modern tools and technologies with a clean modular structure, BookC
 | Frontend   | React, MUI, Stripe, PayPal, Zod, Vite                           |
 | Admin Panel| React, MUI, Zod, Vite                                           |
 | Mobile App | React Native, Expo, Expo Push Notifications, Firebase, Stripe   |
-| Shared     | TypeScript, ESLint, Husky                                       |
+| Shared     | TypeScript, ESLint, Husky, Docker                                       |
 
 ## Platform Highlights
 
