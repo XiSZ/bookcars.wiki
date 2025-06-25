@@ -36,13 +36,12 @@ By combining modern tools and technologies with a clean modular structure, BookC
 - **Secure Authentication**: JWT-based auth ensures secure and stateless login flows for all users (customers, suppliers, admins).
 - **Payment Integration**: Seamless payments with support for both Stripe and PayPal, including web and mobile flows.
 - **Internationalization (i18n)**: Multi-language support is built-in using a shared translation structure for consistency across all platforms.
-- **Push Notifications**: The mobile app integrates with Expo Push and Firebase Cloud Messaging to keep users updated on booking status and important events.
+- **Push Notifications**: The mobile app integrates with Expo Push and Firebase Cloud Messaging (FCM) to keep users updated on booking status and important events.
 - **Live Availability and Scheduling**: Real-time car availability, date-based pricing, and conflict-free booking logic.
 - **Reusable Components**: A large collection of shared UI components across frontend and admin apps to ensure consistent UX and reduce duplication.
 - **Type-safe Forms**: Zod schemas are used across all apps for form validation and data parsing.
 
 This architecture empowers developers to scale the product efficiently, onboard new features with confidence, and deliver a seamless experience to both end users and administrators.
-
 
 ## TypeScript Across the Stack
 
