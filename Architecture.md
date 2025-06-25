@@ -43,7 +43,25 @@ All core components of BookCars are written in TypeScript, including backend API
 </p>
 -->
 
-The BookCars Backend is a modular REST API built with Node.js, Express, and MongoDB, designed with a clear MVC architecture. It powers all client apps: the customer frontend, admin panel, and mobile app.
+The BookCars Backend is a modular, scalable REST API built using Node.js, Express, and MongoDB, following the Model-View-Controller (MVC) architectural pattern. It serves as the central data and business logic layer for all platform clients, including the customer-facing frontend web app, the admin panel, and the mobile app.
+
+This unified API architecture ensures consistent data handling, centralized security, and maintainable code across the ecosystem. The backend is designed to be:
+
+- Modular: Clean folder structure and reusable components (controllers, models, middlewares)
+- Extensible: Easy to add new features, such as additional payment providers or modules
+- Secure: JWT-based authentication, middleware-based authorization, and robust request validation
+- Scalable: Supports high concurrency and real-time updates with efficient MongoDB queries and indexing
+
+In addition to core CRUD operations, the backend also handles:
+
+- User authentication and authorization
+- Payment processing via Stripe and PayPal
+- Booking availability and scheduling
+- Location-based search and filtering
+- Push notification triggers
+- Multi-language support through dynamic i18n content
+
+The backend also includes setup scripts for data seeding, environment configuration, and test coverage to streamline development, testing, and deployment.
 
 ### 🔐 Security
 
