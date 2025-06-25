@@ -4,14 +4,22 @@
 </p>
 -->
 
-This section provides a comprehensive overview of the BookCars platform architecture, covering:
+This section provides a detailed overview of the overall architecture of the BookCars platform, which consists of several distinct but interconnected applications:
 
-- ✅ Backend (Backend server)
-- 💻 Frontend (Customer Web App)
-- 🛠️ Admin Panel (Admin & Supplier Dashboard)
-- 📱Mobile App (iOS & Android)
+- ✅ **Backend** – The server-side API responsible for handling data storage, business logic, authentication, and communication between the client apps and the database.
+- 💻 **Frontend** – The web-based customer application where users can browse available vehicles, book them, and manage their reservations.
+- 🛠️ **Admin Panel** – A management dashboard for administrators and car suppliers to control vehicles, monitor bookings, manage users, and oversee platform operations.
+- 📱 **Mobile App** – A native-like cross-platform app built with React Native and Expo, offering a seamless rental experience on both iOS and Android devices.
 
-BookCars is a modular, full-stack car rental platform built with modern web and mobile technologies. It emphasizes TypeScript, code reuse, and scalability, with a clean monorepo layout and shared packages across all apps.
+BookCars is a **full-stack car rental platform** designed for performance, scalability, and maintainability. It follows modern software engineering principles, including:
+
+- **Monorepo architecture**: All apps (backend, frontend, admin panel, and mobile) are organized within a single repository. This allows shared code, configuration, and dependencies to be managed centrally.
+- **TypeScript-first development**: All components are written in TypeScript to ensure type safety, improved tooling, and better collaboration across teams.
+- **Code sharing**: Common models, utility functions, and TypeScript types are extracted into shared packages for consistent logic between the backend and frontend/mobile clients.
+- **API-first approach**: The backend exposes a REST API that serves as the single source of truth for all client apps.
+- **Docker-based workflow**: All apps are containerized using Docker, allowing consistent development and production environments across teams and deployments.
+
+By combining modern tools and technologies with a clean modular structure, BookCars delivers a unified development experience while supporting a wide range of platforms and user roles.
 
 ## Technologies Overview
 
@@ -22,6 +30,60 @@ BookCars is a modular, full-stack car rental platform built with modern web and 
 | Admin Panel| React, MUI, Zod, Vite                                           |
 | Mobile App | React Native, Expo, Expo Push Notifications, Firebase, Stripe   |
 | Shared     | TypeScript, ESLint, Husky                                       |
+
+## Docker & Development Environment
+
+BookCars provides a Docker-first setup to support a smooth and consistent development and deployment experience:
+
+### Development (Dev Mode)
+
+- **Backend**
+  - Uses `nodemon` inside Docker for automatic server restarts on file changes.
+  - Fast feedback loop while writing API logic or working with MongoDB.
+- **Frontend & Admin Panel**
+  - Built using Vite with Hot Module Replacement (HMR) enabled.
+  - Mounted as bind volumes in Docker to reflect code changes instantly.
+- **MongoDB**
+  - Runs as a container alongside the backend for easy local setup.
+  - Runs as a containerized NoSQL database.
+  - Exposed for local connection (e.g., on localhost:27018).
+- **Mongo Express**
+   - A lightweight web-based MongoDB admin UI.
+   - Accessible at http://localhost:8084.
+   - Lets developers browse collections, documents, and manage data easily.
+
+Docker Compose manages all services in development mode using a `docker-compose.dev.yml` file.
+```bash
+docker compose -f docker-compose.dev.yml up
+```
+
+For more information, checkout [Docker documentation](https://github.com/aelassas/bookcars/wiki/Run-from-Source-(Docker)) for development.
+
+### Production (Build & Deploy)
+
+- Optimized Dockerfiles for each component (backend, frontend, admin panel).
+- Production builds are minified and served using lightweight Node or static servers (e.g., nginx for frontend).
+- Environment variables are injected securely via `.env.production`.
+
+Docker Compose handles orchestration in production using `docker-compose.yml`.
+```bash
+docker compose -f docker-compose.yml up -d
+```
+
+For more information, checkout [Docker documentation](https://github.com/aelassas/bookcars/wiki/Installing-(Docker)) for production.
+
+## Platform Highlights
+
+- **Secure Authentication**: JWT-based auth ensures secure and stateless login flows for all users (customers, suppliers, admins).
+- **Payment Integration**: Seamless payments with support for both Stripe and PayPal, including web and mobile flows.
+- **Internationalization (i18n)**: Multi-language support is built-in using a shared translation structure for consistency across all platforms.
+- **Push Notifications**: The mobile app integrates with Expo Push and Firebase Cloud Messaging to keep users updated on booking status and important events.
+- **Live Availability and Scheduling**: Real-time car availability, date-based pricing, and conflict-free booking logic.
+- **Reusable Components**: A large collection of shared UI components across frontend and admin apps to ensure consistent UX and reduce duplication.
+- **Type-safe Forms**: Zod schemas are used across all apps for form validation and data parsing.
+
+This architecture empowers developers to scale the product efficiently, onboard new features with confidence, and deliver a seamless experience to both end users and administrators.
+
 
 ## TypeScript Across the Stack
 
