@@ -289,7 +289,7 @@ This scale reflects:
 
 Despite the size, the monorepo structure and strong architectural guidelines ensure the codebase remains organized, maintainable, and contributor-friendly.
 
-### 🚀 Production Readiness
+## 🚀 Production Readiness
 
 BookCars is designed for real-world use in production environments. It includes:
 
