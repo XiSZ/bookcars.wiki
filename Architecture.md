@@ -4,8 +4,6 @@
 </p>
 -->
 
-# BookCars Software Architecture
-
 This section provides a comprehensive overview of the BookCars platform architecture, covering:
 
 - ✅ Backend (Backend server)
