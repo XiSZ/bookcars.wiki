@@ -6,7 +6,7 @@ From the frontend, the user can search for available cars, choose a car, and che
 
 Below is the main page of the frontend where the user can choose pickup and drop-off points and time, and search for available cars.
 
-![Frontend Main](https://bookcars.github.io/content/screenshots/v7.5/frontend-7.5-1.png?raw=true)
+![Frontend Main](https://bookcars.github.io/content/screenshots/v7.5/frontend-7.5-1-tiny.png?raw=true)
 
 Below is the search result of the main page where the user can choose a car for rental.
 
@@ -16,7 +16,7 @@ Below is the checkout page where the user can set rental options and checkout.
 
 If the user is not registered, they can checkout and register at the same time. They will receive a confirmation and activation email to set their password if not registered yet.
 
-![Frontend Checkout](https://bookcars.github.io/content/screenshots/v7.5/frontend-7.5-3-3.png?raw=true)
+![Frontend Checkout](https://bookcars.github.io/content/screenshots/v7.5/frontend-7.5-3-3-tiny.png?raw=true)
 
 Below is the sign-in page. On production, authentication cookies are httpOnly, signed, secure, and strict sameSite to prevent XSS, CSRF, and MITM attacks. Authentication cookies are also protected against XST attacks via a custom middleware.
 
