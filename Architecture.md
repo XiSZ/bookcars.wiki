@@ -76,7 +76,7 @@ The backend also includes setup scripts for data seeding, environment configurat
 - `src/payment/stripe.ts`: Stripe integration (checkout, webhooks)
 - `src/payment/paypal.ts`: PayPal integration
 
-### Folder Structure
+### Structure
 ```
 /backend
 ├── src/
@@ -105,7 +105,7 @@ The Frontend Web App is built with React and MUI, offering a smooth car rental e
 - Secure checkout with Stripe or PayPal
 - User account management, booking history
 
-### Folder Structure
+### Structure
 
 ```
 /frontend
@@ -139,7 +139,7 @@ The Admin Panel provides management tools for both platform admins and suppliers
 - Manage only their own locations, cars and bookings
 - Restricted access compared to platform admins
 
-### Folder Structure
+### Structure
 
 ```
 /admin
@@ -174,7 +174,7 @@ The Mobile App is built using React Native and Expo, with full support for iOS a
 - Uses Expo Push and Firebase Cloud Messaging (FCM)
 - Notifications triggered via backend events (booking updates, cancellations)
 
-### Folder Structure
+### Structure
 
 ```
 /mobile
