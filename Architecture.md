@@ -4,59 +4,61 @@
 </p>
 -->
 
-## BookCars Software Architecture
+# BookCars Software Architecture
 
-This section provides a comprehensive overview of the **BookCars platform architecture**, covering:
+This section provides a comprehensive overview of the BookCars platform architecture, covering:
 
-- ✅ Backend (Backend server)
+- ✅ Backend (API server)
 - 💻 Frontend (Customer Web App)
 - 🛠️ Admin Panel (Admin & Supplier Dashboard)
 - 📱 Mobile App (iOS & Android)
 
-BookCars is built using modern technologies with a strong emphasis on **TypeScript**, scalability, modularity, and developer experience.
+BookCars is a modular, full-stack car rental platform built with modern web and mobile technologies. It emphasizes TypeScript, code reuse, and scalability, with a clean monorepo layout and shared packages across all apps.
 
-### Technologies Overview
+## Technologies Overview
 
-| Component      | Technologies Used                                              |
-|----------------|----------------------------------------------------------------|
-| **Backend**    | Node.js, Express.js, MongoDB, JWT, Stripe SDK, PayPal SDK      |
-| **Frontend**   | React, MUI, Stripe, PayPal, Zod, Vite                          |
-| **Admin Panel**| React, MUI, Zod, Vite                                          |
-| **Mobile App** | React Native, Expo, Expo Push Notifications, Firebase, Stripe  |
-| **Shared**     | TypeScript, ESLint, Husky                                      |
+| Component      | Technologies Used                                               |
+|----------------|-----------------------------------------------------------------|
+| Backend    | Node.js, Express.js, MongoDB, JWT, Stripe SDK, PayPal SDK       |
+| Frontend   | React, MUI, Stripe, PayPal, Zod, Vite                           |
+| Admin Panel| React, MUI, Zod, Vite                                           |
+| Mobile App | React Native, Expo, Expo Push Notifications, Firebase, Stripe   |
+| Shared     | TypeScript, ESLint, Husky                                       |
 
-### TypeScript Across the Stack
+## TypeScript Across the Stack
 
-BookCars uses **TypeScript** for all backend and frontend codebases for the following reasons:
+All core components of BookCars are written in TypeScript, including backend APIs, web apps, and the mobile app. Shared types and interfaces live in a centralized package to maintain consistency between the different apps.
 
-- Provides strong static typing
-- Enhances code readability and maintainability
-- Enables better developer tooling and autocomplete
-- Improves reliability and testability
+### 📦 Shared Types
 
-Shared types are stored in a dedicated package: `./packages/bookcars-types`
+- Shared types are defined in: `./packages/bookcars-types`
+- Ensures consistent request/response models across all clients
+- Also used to define form validation schemas via Zod
 
 ## Backend
+
 <!--
 <p align="center">
   <img src="https://bookcars.github.io/content/bookcars-architecture.drawio.png?raw=true" alt="BookCars API Architecture" width="500" />
 </p>
 -->
 
-The **BookCars Backend** is built using **Node.js**, **Express**, and **MongoDB**. It follows the **MVC architecture** and serves as the backend for the admin panel, frontend, and mobile app.
+The BookCars Backend is a modular REST API built with Node.js, Express, and MongoDB, designed with a clear MVC architecture. It powers all client apps: the customer frontend, admin panel, and mobile app.
 
-**Security:**  
-Uses **JWT** for authentication with public and private routes. Middlewares are used for validating requests and enforcing authentication.
+### 🔐 Security
 
-**Main Entry Points:**
+- Uses JWT for user authentication (access & refresh tokens)
+- Public and private routes protected via middleware
+- Input validation, sanitization, and error handling via middlewares
 
-- `./backend/src/index.ts`: Main backend entry point
-- `./backend/src/app.ts`: Express app and middleware setup
-- `./backend/src/stripe.ts`: Stripe payment integration
-- `./backend/src/paypal.ts`: PayPal integration
+### 📦 Core Entry Points
 
-**Structure:**
+- `src/index.ts`: Entry point and server bootstrap
+- `src/app.ts`: Express app creation, middleware registration
+- `src/payment/stripe.ts`: Stripe integration (checkout, webhooks)
+- `src/payment/paypal.ts`: PayPal integration
 
+### 📁 Folder Structure
 ```
 /backend
 ├── src/
@@ -76,16 +78,16 @@ Uses **JWT** for authentication with public and private routes. Middlewares are 
 
 ## Frontend
 
-The **frontend web app** is built with **React** and **MUI**. It allows users to search for available cars, view details, and complete bookings via Stripe or PayPal.
+The Frontend Web App is built with React and MUI, offering a smooth car rental experience for customers.
 
-**Key Features:**
+### ✨ Features
 
-- Live search with filters (location, date, time)
-- Real-time availability and pricing
-- Secure Stripe & PayPal checkout
-- User account management
+- Live car search with date/time/location filters
+- Car details view with availability and pricing
+- Secure checkout with Stripe or PayPal
+- User account management, booking history
 
-**Structure:**
+### 📁 Folder Structure
 
 ```
 /frontend
@@ -104,24 +106,22 @@ The **frontend web app** is built with **React** and **MUI**. It allows users to
 │   └── index.tsx         # Entry point
 ```
 
-Type definitions are shared from: `./packages/bookcars-types`
-
 ## Admin Panel
 
-The **admin panel** is also built with **React** and **MUI**. It provides tools for both platform admins and suppliers.
+The Admin Panel provides management tools for both platform admins and suppliers, also built with React and MUI for fast loading and rich interactions.
 
-**Admin Capabilities:**
+### 👩‍💼 Admin Capabilities
 
-- Manage suppliers, cars, users, locations, bookings
-- Invite suppliers with email-based registration
-- View platform-wide bookings and stats
+- Manage all users, cars, locations, and bookings
+- View global booking statistics
+- Invite and manage suppliers
 
-**Supplier Capabilities:**
+### 🚚 Supplier Capabilities
 
-- Manage their own cars and bookings only
-- Limited access compared to platform admins
+- Manage only their own locations, cars and bookings
+- Restricted access compared to platform admins
 
-**Structure:**
+### 📁 Folder Structure
 
 ```
 /admin
@@ -140,25 +140,23 @@ The **admin panel** is also built with **React** and **MUI**. It provides tools 
 │   └── index.tsx         # Entry point
 ```
 
-Type definitions are shared from: `./packages/bookcars-types`
-
 ## Mobile App
 
-The **mobile app** is a native-like application built with **React Native** and **Expo**. Available on Android and iOS, it enables users to perform the same actions as the frontend.
+The Mobile App is built using React Native and Expo, with full support for iOS and Android platforms.
 
-**Features:**
+### 📱 Features
 
-- Browse, search, and book cars
-- View and manage bookings
-- Stripe & PayPal payments
-- Push notifications for updates
+- Search, filter, and book cars
+- Checkout using Stripe
+- View/manage bookings
+- Receive booking status updates via push notifications
 
-**Notifications:**
+### 🔔 Notifications
 
-- Implemented using **Expo Push** and **Firebase Cloud Messaging**
-- Triggered by the backend for important events like booking updates
+- Uses Expo Push and Firebase Cloud Messaging (FCM)
+- Notifications triggered via backend events (booking updates, cancellations)
 
-**Structure:**
+### 📁 Folder Structure
 
 ```
 /mobile
@@ -178,6 +176,28 @@ The **mobile app** is a native-like application built with **React Native** and 
 │   └── bookcarsTypes.ts  # Extra mobile types
 ├── App.tsx               # App and navigation
 ```
+
+## Shared Packages
+
+BookCars uses a monorepo layout with shared packages:
+```
+/packages
+├── bookcars-types/         # Shared TypeScript interfaces and models
+├── bookcars-helper/        # Common utilities (dates, formatting, etc.)
+├── currency-converter/     # Currency converter
+├── disable-react-devtools/ # Disable react dev tools utility
+├── reactjs-social-login/   # Social login utility (Google, Apple, Facebook, etc.)
+```
+
+These packages are used across backend, frontend, admin panel, and mobile app for consistency.
+
+## Architecture Principles
+
+- ✅ Modularity: Each component is cleanly separated and easy to maintain.
+- 🧠 Type-Safety: Powered by TypeScript, with shared types and validation.
+- 🔁 Reusability: Core logic is abstracted into shared packages.
+- 🌍 Internationalization: Supports multiple languages with i18n.
+- 🔒 Security: Enforced via JWT, role-based access, and validation layers.
 
 <!--
 ## Learn More
