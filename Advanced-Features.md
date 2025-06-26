@@ -37,8 +37,9 @@ BookCars supports multiple deployment strategies:
 - **VPS Hosting**: The app can also be deployed manually on virtual private servers (self-hosted).
 - **Static File Delivery**: Uses Express to serve frontend static assets.
 - **Environment Configuration**:
-- All environments (development, staging, production) are configured via `.env` files.
-- Deployment instructions and required variables are documented in the [wiki](https://github.com/aelassas/bookcars/wiki).
+  - All environments (development, staging, production) are configured via `.env` files.
+  - Self-hosted Deployment instructions and required variables are documented [here](https://github.com/aelassas/bookcars/wiki/Installing-(Self%E2%80%90hosted)).
+  - Docker Deployment instructions and required variables are documented [here](https://github.com/aelassas/bookcars/wiki/Installing-(Docker)).
 
 ## Extensibility & Customization
 
