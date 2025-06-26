@@ -25,7 +25,7 @@ A key design decision was made to use TypeScript instead of JavaScript due to it
 
 ## Features
 
-### 🏢 Supplier & Fleet Management
+### Supplier & Fleet Management
 * Supplier management
 * [Supplier contracts](https://github.com/aelassas/bookcars/wiki/Supplier-Contracts)
 * [Supplier search result limit](https://github.com/aelassas/bookcars/wiki/FAQ#how-do-i-limit-the-number-of-cars-for-a-supplier-in-search-results)
@@ -34,7 +34,7 @@ A key design decision was made to use TypeScript instead of JavaScript due to it
 * Booking management
 * [Vehicle scheduler](https://bookcars.github.io/content/screenshots/v5.5/backend-scheduler.png?raw=true)
 
-### 💳 Pricing & Payments
+### Pricing & Payments
 * [Dynamic price calculation](https://github.com/aelassas/bookcars/wiki/Price-Calculation)
 * [Date-based price rates](https://github.com/aelassas/bookcars/wiki/Price-Calculation#date-based-price-rates)
 * [Price change rate](https://github.com/aelassas/bookcars/wiki/Price-Calculation#price-change-rate)
@@ -42,12 +42,12 @@ A key design decision was made to use TypeScript instead of JavaScript due to it
 * [Multiple payment gateways supported (Stripe, PayPal)](https://github.com/aelassas/bookcars/wiki/Payment-Gateways)
 * Multiple payment methods: Credit Card, PayPal, Google Pay, Apple Pay, Link, Pay at the counter, Pay in full, Pay deposit
 
-### 🌍 Locations & Search
+### Locations & Search
 * [Hierarchical locations with country, map, and parking integration](https://github.com/aelassas/bookcars/wiki/Locations)
 * Location-based search with nested child location support
 * Map display for locations and parking spots
 
-### 👥 User Experience
+### User Experience
 * Customer management
 * Multiple login options: Google, Facebook, Apple, Email
 * Multiple language support: English, French, Spanish
@@ -55,13 +55,13 @@ A key design decision was made to use TypeScript instead of JavaScript due to it
 * Multiple pagination styles: classic (next/previous), infinite scroll
 * Push notifications
 
-### 🛡️ Security & Performance
+### Security & Performance
 * Secure against XSS, XST, CSRF, MITM, and DDoS attacks
 * Responsive admin panel and frontend
 * Native mobile app for Android and iOS (single codebase)
 * [Docker](https://www.docker.com/) support for easy deployment and a better developer experience
 
-### 🖥️ Supported Platforms
+### Supported Platforms
 * iOS
 * Android
 * Web
