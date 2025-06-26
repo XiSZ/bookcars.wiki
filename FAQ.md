@@ -61,8 +61,8 @@ If the **minimum rental days** for a supplier is set to **3**, only rental perio
 
 ### Example:  
 - **Minimum Rental Days:** `3`  
-- **Customer searches for a 2-day rental:** ❌ No results will be shown.  
-- **Customer searches for a 3-day or longer rental:** ✅ Available vehicles will be displayed.  
+- **Customer searches for a 2-day rental:** No results will be shown.  
+- **Customer searches for a 3-day or longer rental:** Available vehicles will be displayed.  
 
 ## How Can I Enable *Pay at Counter* and *Pay Deposit* Checkout Options?
 
