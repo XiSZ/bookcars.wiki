@@ -1,0 +1,67 @@
+## Security Practices
+
+BookCars prioritizes security across all layers of the platform:
+
+- **Authentication**: The backend uses JWT (JSON Web Tokens) for secure and stateless authentication. Tokens are signed with a secret and validated on each request to protect user sessions.
+- **Refresh Tokens**: Long-lived refresh tokens are securely issued and rotated to maintain user sessions without exposing credentials.
+- **Secure Headers**: Security-related HTTP headers are enforced using the `helmet` middleware to protect against common vulnerabilities such as clickjacking and MIME sniffing.
+- **Input Validation**:
+  - Frontend: Uses Zod to validate user input and enforce schema correctness.
+- **CORS Policies**: Configured to allow only trusted domains to interact with the backend.
+- **Rate Limiting**: Protects against brute-force attacks and abusive traffic patterns.
+- **HTTPS in Production**: All production traffic is served over HTTPS to ensure encrypted communication.
+- **Secure Payments**: Integrated with Stripe and PayPal using tokenized and encrypted transactions.
+- **Role-Based Access Control**:
+  - Admin: Full access
+  - Supplier: Restricted to managing their own content
+  - Customer: Can browse and book vehicles
+
+## Monitoring & Logging
+
+Logging and debugging are vital for observability and diagnostics:
+
+- **Backend Logging**: Uses Winston, a flexible and extensible logging library that supports multiple transports (console, file, remote).
+- **MongoDB Debug Mode**: Can be enabled in `backend/.env` to trace database operations:
+  
+```env
+BC_DB_DEBUG=true
+```
+
+## Deployment & Hosting
+
+BookCars supports multiple deployment strategies:
+
+- **Docker Support**: Includes Docker and Docker Compose for development and production setups.
+- **VPS Hosting**: The app can also be deployed manually on virtual private servers (self-hosted).
+- **Static File Delivery**: Uses Express to serve frontend static assets.
+- **Environment Configuration**:
+- All environments (development, staging, production) are configured via `.env` files.
+- Deployment instructions and required variables are documented in the [wiki](https://github.com/aelassas/bookcars/wiki).
+
+## Extensibility & Customization
+
+BookCars is highly configurable and easy to customize:
+
+- **Language Support**:
+  - Add new translations by following this [guide](https://github.com/aelassas/bookcars/wiki/Add-New-Language).
+- **Currency Support**:
+  - Add support for more currencies by following this [guide](https://github.com/aelassas/bookcars/wiki/Add-New-Currency)
+- **Modular Design**:
+  - Shared packages and isolated features make customization seamless across mobile, web, and admin interfaces.
+
+## Analytics & Tracking
+
+- **Google Analytics**: The frontend includes optional integration with Google Analytics. Configured via:
+
+```env
+VITE_BC_GOOGLE_ANALYTICS_ENABLED=false
+VITE_BC_GOOGLE_ANALYTICS_ID=G-XXXXXXXXXX
+```
+
+- Analytics support:
+  - Page view tracking in SPA mode
+  - Environment-aware logic (disabled in development)
+  - GDPR-friendly implementation
+
+Configuration is located in `frontend/.env`.
+
