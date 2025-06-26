@@ -6,7 +6,25 @@ BookCars is free and open source. BookCars is licensed under the [MIT License](h
 
 There are no locked or restricted features. If you deploy BookCars on your server, you can access all features available.
 
-On demo links provided on GitHub, some features are locked. If you want to unlock these features, contact the [project owner](https://github.com/aelassas) by email.
+On demo links provided on GitHub, some features are locked. If you want to unlock these features, contact the [project owner](https://github.com/aelassas) by email (requires login).
+
+## Can people use BookCars for commercial needs? Any licensing caveats?
+
+Yes, BookCars is licensed under the MIT License, which means you can absolutely use it for commercial purposes.
+
+✅ You can:
+
+* Use it in commercial and proprietary products
+* Modify and adapt the code as you need
+* Distribute your modified or original version
+* Use it privately or publicly
+
+⚠️ Caveats:
+
+* You must include the original license and copyright notice in your distribution
+* There is no warranty—you use it at your own risk (this clause protects open-source maintainers from liability while allowing users full freedom to use the software)
+
+There are no other restrictions. It's a very permissive and business-friendly license.
 
 ##  Is it normal that even when the car is booked for a certain period of time, another person can still reserve it?
 
@@ -140,21 +158,3 @@ To delete the admin user with the email provided in `BC_ADMIN_EMAIL`, run the fo
 ```
 npm run reset
 ```
-
-## Can people use BookCars for commercial needs? Any licensing caveats?
-
-Yes, BookCars is licensed under the MIT License, which means you can absolutely use it for commercial purposes.
-
-✅ You can:
-
-* Use it in commercial and proprietary products
-* Modify and adapt the code as you need
-* Distribute your modified or original version
-* Use it privately or publicly
-
-⚠️ Caveats:
-
-* You must include the original license and copyright notice in your distribution
-* There is no warranty—you use it at your own risk (this clause protects open-source maintainers from liability while allowing users full freedom to use the software)
-
-There are no other restrictions. It's a very permissive and business-friendly license.
