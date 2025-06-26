@@ -27,6 +27,8 @@ Logging and debugging are vital for observability and diagnostics:
 BC_DB_DEBUG=true
 ```
 
+You can find more details about logging [here](https://github.com/aelassas/bookcars/wiki/Logs).
+
 ## Deployment & Hosting
 
 BookCars supports multiple deployment strategies:
