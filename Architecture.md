@@ -4,6 +4,26 @@
 </p>
 -->
 
+## Table Of Contents
+
+   1. [Overall Architecture](https://github.com/aelassas/bookcars/wiki/Architecture#overall-architecture)
+   1. [Technologies Overview](https://github.com/aelassas/bookcars/wiki/Architecture#technologies-overview)
+   1. [TypeScript Across the Stack](https://github.com/aelassas/bookcars/wiki/Architecture#typescript-across-the-stack)
+   1. [Platform Highlights](https://github.com/aelassas/bookcars/wiki/Architecture#platform-highlights)
+   1. [Backend](https://github.com/aelassas/bookcars/wiki/Architecture#backend)
+   1. [Frontend](https://github.com/aelassas/bookcars/wiki/Architecture#frontend)
+   1. [Admin Panel](https://github.com/aelassas/bookcars/wiki/Architecture#admin-panel)
+   1. [Mobile App](https://github.com/aelassas/bookcars/wiki/Architecture#mobile-app)
+   1. [Shared Packages](https://github.com/aelassas/bookcars/wiki/Architecture#shared-packages)
+   1. [Architecture Principles](https://github.com/aelassas/bookcars/wiki/Architecture#architecture-principles)
+   1. [Docker & Development Environment](https://github.com/aelassas/bookcars/wiki/Architecture#docker--development-environment)
+   1. [Codebase Overview](https://github.com/aelassas/bookcars/wiki/Architecture#codebase-overview)
+   1. [Production Readiness](https://github.com/aelassas/bookcars/wiki/Architecture#-production-readiness)
+   1. [Git Pre-commit Checks with Husky](https://github.com/aelassas/bookcars/wiki/Architecture#git-pre-commit-checks-with-husky)
+   1. [Continuous Integration (CI)](https://github.com/aelassas/bookcars/wiki/Architecture#continuous-integration-ci)
+
+## Overall Architecture
+
 This section provides a detailed overview of the overall architecture of the BookCars platform, which consists of several distinct but interconnected applications:
 
 - **Backend** – The server-side API responsible for handling data storage, business logic, authentication, and communication between the client apps and the database.
