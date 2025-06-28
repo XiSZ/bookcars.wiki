@@ -57,6 +57,7 @@ To verify Sentry is working:
 
 ## Related Files
 
-- `config/sentry.ts` - Initializes Sentry if enabled
+- `config/sentry.ts` - Sentry integration and centralized config module
 - `config/logger.ts` - Automatically reports errors to Sentry if enabled
-- `app.ts` - Attaches Sentry Express middleware if enabled
+- `app.ts` - Sentry Express middleware is attached if enabled
+- `index.ts` - Sentry is initialized if enabled
