@@ -18,7 +18,7 @@ Sentry integration is optional and controlled by environment variables in the ba
 
 ### Update your `backend/.env`:
 ```env
-BC_ENABLE_SENTRY=false  
+BC_ENABLE_SENTRY=true
 BC_SENTRY_DSN_BACKEND=https://your_dsn@o0.ingest.sentry.io/your_project_id
 ```
 
