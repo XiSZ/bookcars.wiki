@@ -60,6 +60,7 @@ A key design decision was made to use TypeScript instead of JavaScript due to it
 * Responsive admin panel and frontend
 * Native mobile app for Android and iOS (single codebase)
 * [Docker](https://www.docker.com/) support for easy deployment and a better developer experience
+* Error monitoring and performance tracing with Sentry
 
 ### Supported Platforms
 * iOS
