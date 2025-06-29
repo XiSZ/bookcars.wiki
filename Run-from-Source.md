@@ -37,27 +37,40 @@ git clone https://github.com/aelassas/bookcars.git
 
 2. Create `backend/.env` file with the following content:
 
-```
+```env
+# General
 NODE_ENV=development
+
+# Backend server
 BC_PORT=4002
 BC_HTTPS=false
-BC_PRIVATE_KEY=/etc/ssl/bookcars.ma.key
-BC_CERTIFICATE=/etc/ssl/bookcars.ma.crt
-BC_DB_URI=mongodb://admin:PASSWORD@127.0.0.1:27017/bookcars?authSource=admin&appName=bookcars
+BC_PRIVATE_KEY=/etc/ssl/bookcars.key
+BC_CERTIFICATE=/etc/ssl/bookcars.crt
+
+# MongoDB
+BC_DB_URI="mongodb://admin:PASSWORD@127.0.0.1:27017/bookcars?authSource=admin&appName=bookcars"
 BC_DB_SSL=false
-BC_DB_SSL_CERT=/etc/ssl/bookcars.ma.crt
-BC_DB_SSL_CA=/etc/ssl/bookcars.ma.ca.pem
+BC_DB_SSL_CERT=/etc/ssl/bookcars.crt
+BC_DB_SSL_CA=/etc/ssl/bookcars.ca.pem
 BC_DB_DEBUG=false
+
+# Auth
 BC_COOKIE_SECRET=COOKIE_SECRET
 BC_AUTH_COOKIE_DOMAIN=localhost
+BC_ADMIN_HOST=http://localhost:3001/
+BC_FRONTEND_HOST=http://localhost:3002/
 BC_JWT_SECRET=JWT_SECRET
 BC_JWT_EXPIRE_AT=86400
 BC_TOKEN_EXPIRE_AT=86400
+
+# Email (SMTP)
 BC_SMTP_HOST=smtp.sendgrid.net
 BC_SMTP_PORT=587
 BC_SMTP_USER=apikey
-BC_SMTP_PASS=PASSWORD
-BC_SMTP_FROM=admin@bookcars.ma
+BC_SMTP_PASS="PASSWORD"
+BC_SMTP_FROM=no-reply@bookcars.ma
+
+# CDN (File storage)
 BC_CDN_ROOT=/var/www/cdn
 BC_CDN_USERS=/var/www/cdn/bookcars/users
 BC_CDN_TEMP_USERS=/var/www/cdn/bookcars/temp/users
@@ -65,25 +78,54 @@ BC_CDN_CARS=/var/www/cdn/bookcars/cars
 BC_CDN_TEMP_CARS=/var/www/cdn/bookcars/temp/cars
 BC_CDN_LOCATIONS=/var/www/cdn/bookcars/locations
 BC_CDN_TEMP_LOCATIONS=/var/www/cdn/bookcars/temp/locations
+BC_CDN_CONTRACTS=/var/www/cdn/bookcars/contracts
+BC_CDN_TEMP_CONTRACTS=/var/www/cdn/bookcars/temp/contracts
+BC_CDN_LICENSES=/var/www/cdn/bookcars/licenses
+BC_CDN_TEMP_LICENSES=/var/www/cdn/bookcars/temp/licenses
+
+# Localization
 BC_DEFAULT_LANGUAGE=en
-BC_BACKEND_HOST=http://localhost:3001/
-BC_FRONTEND_HOST=http://localhost:3002/
+
+# Business Rules
 BC_MINIMUM_AGE=21
+
+# Expo
 BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
+
+# Stripe
 BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
+BC_STRIPE_SESSION_EXPIRE_AT=82800
+
+# PayPal
 BC_PAYPAL_SANDBOX=true
 BC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 BC_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
+
+# Admin
 BC_ADMIN_EMAIL=admin@bookcars.ma
+
+# Google reCAPTCHA
 BC_RECAPTCHA_SECRET=RECAPTCHA_SECRET
+
+# Misc
 BC_WEBSITE_NAME=BookCars
-BC_TIMEZONE=UTC # TZ identifier https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
-BC_IPINFO_API_KEY=IPINFO_API_KEY # required for more than 1000 requests/day
-BC_IPINFO_DEFAULT_COUNTRY=US # ISO 3166-1 alpha-2 (two-letter country code)
+BC_TIMEZONE=UTC # Timezone for cenverting dates from UTC to local time (used in emails sent from backend). TZ identifier https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+
+# IPInfo (Geo lookup)
+BC_IPINFO_API_KEY=IPINFO_API_KEY # Required for more than 1000 requests/day
+BC_IPINFO_DEFAULT_COUNTRY=US
+
+# Language cleanup job
+BC_BATCH_SIZE=1000 # Number of documents to process per batch when deleting obsolete language values
+
+# Sentry (Error monitoring & performance tracing)
+BC_ENABLE_SENTRY=false # Set to true to enable Sentry
+BC_SENTRY_DSN_BACKEND=https://your_dsn@o0.ingest.sentry.io/your_project_id # Your backend DSN (keep it secret)
+BC_SENTRY_TRACES_SAMPLE_RATE=1.0 # Tracing sample rate: 1.0 = 100%, 0.1 = 10%, 0 = disabled
 ```
 
 On Windows, create `C:\inetpub\wwwroot\cdn` folder and add full access right to current user then update the following settings with these values:
-```
+```env
 BC_CDN_ROOT=C:\inetpub\wwwroot\cdn
 BC_CDN_USERS=C:\inetpub\wwwroot\cdn\bookcars\users
 BC_CDN_TEMP_USERS=C:\inetpub\wwwroot\cdn\bookcars\temp\users
@@ -95,7 +137,7 @@ BC_TIMEZONE=UTC
 ```
 
 Then, set the following options:
-```
+```env
 BC_DB_URI=mongodb://admin:PASSWORD@127.0.0.1:27017/bookcars?authSource=admin&appName=bookcars
 BC_COOKIE_SECRET=COOKIE_SECRET
 BC_JWT_SECRET=JWT_SECRET
@@ -115,12 +157,12 @@ If you choose sendgrid, create an account on [sendgrid.com](https://sendgrid.com
 `BC_TIMEZONE` is used for cenverting dates from UTC to local time in emails. Must be a valid [TZ idenfidier](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones). Default is UTC.
 
 If you want to enable push notifications in the mobile app, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Build-Mobile-App#configuration) and set the following option:
-```
+```env
 BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 ```
 
 If you want to enable stripe payment gateway, sign up for a [stripe](https://stripe.com/) account, fill the forms and save the publishable key and the secret key from stripe dashboard. Then, set the secret key in the following option in *backend/.env*:
-```
+```env
 BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
 ```
 
@@ -129,35 +171,35 @@ Don't expose stripe secret key on a website or embed it in a mobile application.
 Use only your test API keys for testing. This ensures that you don&#39;t accidentally modify your live customers or charges.
 
 If you want to use PayPal payment gateway instead of Stripe, you need to set:
-```
+```env
 BC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 BC_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
 ```
 
 If you want to test PayPal in sandbox mode, leave:
-```
+```env
 BC_PAYPAL_SANDBOX=true
 ```
 
 If you want to test PayPal in [production mode](https://developer.paypal.com/api/rest/production/), set:
-```
+```env
 BC_PAYPAL_SANDBOX=false
 ```
 
 If you want to use Google reCAPTCHA on the frontend, you need to set:
-```
+```env
 BC_RECAPTCHA_SECRET=RECAPTCHA_SECRET
 ```
 
 Run the backend:
-```
+```bash
 cd ./backend
 npm install
 npm run dev
 ```
 
 3. Create `admin/.env` file with the following content:
-```
+```env
 VITE_NODE_ENV=development
 VITE_PORT=3001
 VITE_BC_API_HOST=http://localhost:4002
@@ -194,14 +236,14 @@ VITE_BC_RECAPTCHA_SITE_KEY=GOOGLE_RECAPTCHA_SITE_KEY
 `VITE_BC_PAGINATION_MODE`: You can choose between `classic` or `infinite_scroll`. This option defaults to `classic`. If you choose `classic`, you will get a classic pager with next and previous buttons on desktop and infinite scroll on mobile. If you choose `infinite_scroll`, you will get infinite scroll on desktop and mobile.
 
 Run the admin panel:
-```
+```bash
 cd ./admin
 npm install --force
 npm run dev
 ```
 
 4. Create `frontend/.env` file with the following content:
-```
+```env
 VITE_PORT=3002
 VITE_NODE_ENV=development
 VITE_BC_API_HOST=http://localhost:4002
@@ -254,21 +296,21 @@ If you want to enable stripe payment gateway, set stripe publishable key in `VIT
 reCAPTCHA is by default disabled. If you want to enable it, you have to set `VITE_BC_RECAPTCHA_ENABLED` to `true` and `VITE_BC_RECAPTCHA_SITE_KEY` to Google reCAPTCHA site key.
 
 If you want to use PayPal payment gateway instead of Stripe, you need to set this:
-```
+```env
 VITE_BC_PAYMENT_GATEWAY=PayPal # Stripe or PayPal
 VITE_BC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 ```
 You can find PayPal client id in [PayPal Developer Dashboard](https://developer.paypal.com/dashboard).
 
 Run the frontend:
-```
+```bash
 cd ./frontend
 npm install --force
 npm run dev
 ```
 
 5. If you want to run the mobile app, create `mobile/.env` file with the following content:
-```
+```env
 BC_API_HOST=https://bookcars.ma:4002
 BC_DEFAULT_LANGUAGE=en
 BC_PAGE_SIZE=20
@@ -293,7 +335,7 @@ BC_DEPOSIT_FILTER_VALUE_3=750
 ```
 
 Set the following options:
-```
+```env
 BC_API_HOST=https://bookcars.ma:4002
 BC_CDN_USERS=https://bookcars.ma:4002/cdn/bookcars/users
 BC_CDN_CARS=https://bookcars.ma:4002/cdn/bookcars/cars
@@ -315,7 +357,7 @@ If you want to enable stripe payment gateway, set stripe publishable key in `BC_
 
 8. To run the mobile app simply download Expo app on your device and run the following commands from ./mobile folder:
 
-```
+```bash
 npm install
 npm start
 ```
