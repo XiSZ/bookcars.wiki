@@ -9,27 +9,40 @@ This section describes how to build BookCars Docker image and run it in a Docker
 git clone https://github.com/aelassas/bookcars.git
 ```
 2. Create `./backend/.env.docker` file with the following content:
-```
+```env
+# General
 NODE_ENV=production
+
+# Backend server
 BC_PORT=4002
 BC_HTTPS=false
 BC_PRIVATE_KEY=/etc/ssl/bookcars.key
 BC_CERTIFICATE=/etc/ssl/bookcars.crt
-BC_DB_URI=mongodb://admin:admin@mongo:27017/bookcars?authSource=admin&appName=bookcars
+
+# MongoDB
+BC_DB_URI="mongodb://admin:admin@mongo:27017/bookcars?authSource=admin&appName=bookcars"
 BC_DB_SSL=false
 BC_DB_SSL_CERT=/etc/ssl/bookcars.crt
 BC_DB_SSL_CA=/etc/ssl/bookcars.ca.pem
 BC_DB_DEBUG=false
+
+# Auth
 BC_COOKIE_SECRET=COOKIE_SECRET
 BC_AUTH_COOKIE_DOMAIN=localhost
+BC_ADMIN_HOST=http://localhost:3001/
+BC_FRONTEND_HOST=http://localhost:8080/
 BC_JWT_SECRET=JWT_SECRET
 BC_JWT_EXPIRE_AT=86400
 BC_TOKEN_EXPIRE_AT=86400
+
+# Email (SMTP)
 BC_SMTP_HOST=smtp.sendgrid.net
 BC_SMTP_PORT=587
 BC_SMTP_USER=apikey
-BC_SMTP_PASS=PASSWORD
+BC_SMTP_PASS="PASSWORD"
 BC_SMTP_FROM=no-reply@bookcars.ma
+
+# CDN (File storage)
 BC_CDN_ROOT=/var/www/cdn
 BC_CDN_USERS=/var/www/cdn/bookcars/users
 BC_CDN_TEMP_USERS=/var/www/cdn/bookcars/temp/users
@@ -41,26 +54,50 @@ BC_CDN_CONTRACTS=/var/www/cdn/bookcars/contracts
 BC_CDN_TEMP_CONTRACTS=/var/www/cdn/bookcars/temp/contracts
 BC_CDN_LICENSES=/var/www/cdn/bookcars/licenses
 BC_CDN_TEMP_LICENSES=/var/www/cdn/bookcars/temp/licenses
+
+# Localization
 BC_DEFAULT_LANGUAGE=en
-BC_ADMIN_HOST=http://localhost:3001/
-BC_FRONTEND_HOST=http://localhost:8080/
+
+# Business Rules
 BC_MINIMUM_AGE=21
+
+# Expo
 BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
+
+# Stripe
 BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
 BC_STRIPE_SESSION_EXPIRE_AT=82800
+
+# PayPal
 BC_PAYPAL_SANDBOX=true
 BC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 BC_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
+
+# Admin
 BC_ADMIN_EMAIL=admin@bookcars.ma
+
+# Google reCAPTCHA
 BC_RECAPTCHA_SECRET=RECAPTCHA_SECRET
+
+# Misc
 BC_WEBSITE_NAME=BookCars
-BC_TIMEZONE=UTC # TZ identifier https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
-BC_IPINFO_API_KEY=IPINFO_API_KEY # required for more than 1000 requests/day
-BC_IPINFO_DEFAULT_COUNTRY=US # ISO 3166-1 alpha-2 (two-letter country code)
+BC_TIMEZONE=UTC # Timezone for cenverting dates from UTC to local time (used in emails sent from backend). TZ identifier https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+
+# IPInfo (Geo lookup)
+BC_IPINFO_API_KEY=IPINFO_API_KEY # Required for more than 1000 requests/day
+BC_IPINFO_DEFAULT_COUNTRY=US
+
+# Language cleanup job
+BC_BATCH_SIZE=1000 # Number of documents to process per batch when deleting obsolete language values
+
+# Sentry (Error monitoring & performance tracing)
+BC_ENABLE_SENTRY=false # Set to true to enable Sentry
+BC_SENTRY_DSN_BACKEND=https://your_dsn@o0.ingest.sentry.io/your_project_id # Your backend DSN (keep this secret)
+BC_SENTRY_TRACES_SAMPLE_RATE=1.0 # Tracing sample rate: 1.0 = 100%, 0.1 = 10%, 0 = disabled
 ```
 
 Set the following options:
-```
+```env
 BC_DB_URI=mongodb://admin:admin@mongo:27017/bookcars?authSource=admin&appName=bookcars
 BC_COOKIE_SECRET=COOKIE_SECRET
 BC_AUTH_COOKIE_DOMAIN=localhost
@@ -84,7 +121,7 @@ If you choose sendgrid, create an account on [sendgrid.com](https://sendgrid.com
 `BC_TIMEZONE` is used for cenverting dates from UTC to local time in emails. Must be a valid [TZ idenfidier](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones). Default is UTC.
 
 The following settings are very important and if they are not set properly, authentication won't work:
-```
+```env
 BC_AUTH_COOKIE_DOMAIN=localhost
 BC_ADMIN_HOST=http://localhost:3001/
 BC_FRONTEND_HOST=http://localhost/
@@ -95,12 +132,12 @@ Replace `localhost` with an IP or FQDN. That is if you access the admin panel fr
 Leave `localhost` if you want to test locally.
 
 If you want to enable push notifications in the mobile app, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Build-Mobile-App#configuration) and set the following option:
-```
+```env
 BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 ```
 
 If you want to enable stripe payment gateway, sign up for a [stripe](https://stripe.com/) account, fill the forms and save the publishable key and the secret key from stripe dashboard. Then, set the secret key in the following option in *api/.env*:
-```
+```env
 BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
 ```
 
@@ -116,28 +153,28 @@ In stripe, all accounts have a total of four API keys by default-two for test mo
 Use only your test API keys for testing. This ensures that you don't accidentally modify your live customers or charges.
 
 If you want to use PayPal payment gateway instead of Stripe, you need to set:
-```
+```env
 BC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 BC_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
 ```
 
 If you want to test PayPal in sandbox mode, leave:
-```
+```env
 BC_PAYPAL_SANDBOX=true
 ```
 
 If you want to test PayPal in [production mode](https://developer.paypal.com/api/rest/production/), set:
-```
+```env
 BC_PAYPAL_SANDBOX=false
 ```
 
 If you want to use Google reCAPTCHA on the frontend, you need to set:
-```
+```env
 BC_RECAPTCHA_SECRET=RECAPTCHA_SECRET
 ```
 
 3. Create `./admin/.env.docker` file with the following content:
-```
+```env
 VITE_NODE_ENV=production
 VITE_BC_API_HOST=http://localhost:4002
 VITE_BC_DEFAULT_LANGUAGE=en
@@ -172,7 +209,7 @@ VITE_BC_RECAPTCHA_SITE_KEY=GOOGLE_RECAPTCHA_SITE_KEY
 ```
 
 Set the following options:
-```
+```env
 VITE_BC_API_HOST=http://localhost:4002
 VITE_BC_CDN_USERS=http://localhost:4002/cdn/bookcars/users
 VITE_BC_CDN_TEMP_USERS=http://localhost:4002/cdn/bookcars/temp/users
@@ -189,7 +226,7 @@ VITE_BC_CDN_TEMP_LICENSES=http://localhost:4002/cdn/bookcars/temp/licenses
 If you want to change pagination mode, change `VITE_BC_PAGINATION_MODE` option. You can choose between `classic` or `infinite_scroll`. This option defaults to `classic`. If you choose `classic`, you will get a classic pagination with next and previous buttons on desktop and infinite scroll on mobile. If you choose `infinite_scroll`, you will get infinite scroll on desktop and mobile.
 
 4. Create `./frontend/.env.docker` file with the following content:
-```
+```env
 VITE_NODE_ENV=production
 VITE_BC_API_HOST=http://localhost:4002
 VITE_BC_RECAPTCHA_ENABLED=false
@@ -234,7 +271,7 @@ VITE_BC_MAP_ZOOM=5 # Default map zoom
 ```
 
 Set the following options:
-```
+```env
 VITE_BC_API_HOST=http://localhost:4002
 VITE_BC_CDN_USERS=http://localhost:4002/cdn/bookcars/users
 VITE_BC_CDN_CARS=http://localhost:4002/cdn/bookcars/cars
@@ -265,18 +302,18 @@ If you want to change pagination mode, change `VITE_BC_PAGINATION_MODE` option.
 reCAPTCHA is by default disabled on the frontend. If you want to enable it, you have to set `VITE_BC_RECAPTCHA_ENABLED` to `true` and `VITE_BC_RECAPTCHA_SITE_KEY` to Google reCAPTCHA site key.
 
 Emails sent from the contact form are sent to:
-```
+```env
 VITE_BC_CONTACT_EMAIL=info@bookcars.ma
 ```
 
 If you want to enable Google Analytics, set the following options:
-```
+```env
 VITE_BC_GOOGLE_ANALYTICS_ENABLED=true
 VITE_BC_GOOGLE_ANALYTICS_ID=G-XXXXXXXXXX
 ```
 
 If you want to use PayPal payment gateway instead of Stripe, you need to set this:
-```
+```env
 VITE_BC_PAYMENT_GATEWAY=PayPal # Stripe or PayPal
 VITE_BC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 ```
@@ -417,7 +454,7 @@ Copy your private key `bookcars.key` and your certificate `bookcars.crt` in `./`
 
 ### Backend
 For the API, update `./backend/.env.docker` as follows to enable SSL:
-```
+```env
 BC_HTTPS=true
 BC_PRIVATE_KEY=/etc/ssl/bookcars.key
 BC_CERTIFICATE=/etc/ssl/bookcars.crt
@@ -429,7 +466,7 @@ Replace `http://localhost` with `https://<fqdn>`.
 
 ### Admin Panel
 For the backend, update the following options in `./backend/.env.docker`:
-```
+```env
 VITE_BC_API_HOST=http://localhost:4002
 VITE_BC_CDN_USERS=http://localhost:4002/cdn/bookcars/users
 VITE_BC_CDN_TEMP_USERS=http://localhost:4002/cdn/bookcars/temp/users
@@ -446,7 +483,7 @@ VITE_BC_CDN_TEMP_LICENSES=http://localhost:4002/cdn/bookcars/temp/licenses
 Replace `http://localhost` with `https://<fqdn>:4002`.
 
 Then, update `./admin/nginx.conf` as follows to enable SSL:
-```
+```nginx
 server {
     listen 3001 ssl;
     root /usr/share/nginx/html;
@@ -470,7 +507,7 @@ server {
 
 ### Frontend
 For the frontend, update the following options in `./frontend/.env.docker`:
-```
+```env
 VITE_BC_API_HOST=http://localhost:4002
 VITE_BC_CDN_USERS=http://localhost:4002/cdn/bookcars/users
 VITE_BC_CDN_CARS=http://localhost:4002/cdn/bookcars/cars
@@ -482,7 +519,7 @@ VITE_BC_CDN_TEMP_LICENSES=http://localhost:4002/cdn/bookcars/temp/licenses
 Replace `http://localhost` with `https://<fqdn>:4002`.
 
 Then, update `./frontend/nginx.conf` as follows to enable SSL:
-```
+```nginx
 server {
     listen 80;
     return 301 https://$host$request_uri;
