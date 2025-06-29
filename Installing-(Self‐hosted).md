@@ -472,7 +472,7 @@ sudo nano /etc/nginx/sites-available/default
 ```
 
 Change the configuration as follows for the frontend:
-```
+```nginx
 server {
     root /var/www/bookcars/frontend;
     #listen 443 http2 ssl default_server;
@@ -507,7 +507,7 @@ If you want to enable SSL, uncomment and set these lines:
 ```
 
 Add the following configuration for the admin panel:
-```
+```nginx
 server {
     root /var/www/bookcars/admin;
     #listen 443 http2 ssl default_server;
