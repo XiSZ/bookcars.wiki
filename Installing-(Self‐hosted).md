@@ -222,12 +222,12 @@ BC_AUTH_COOKIE_DOMAIN=domain.com
 - Use HTTPS in production environments (e.g., `https://admin.domain.com/`, `https://domain.com/`).
 
 If you want to enable push notifications in the mobile app, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Build-Mobile-App#configuration) and set the following option:
-```
+```env
 BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 ```
 
 If you want to use stripe payment gateway, sign up for a [stripe](https://stripe.com/) account, fill the forms and save the publishable key and the secret key from stripe dashboard. Then, set the secret key in the following option in *backend/.env*:
-```
+```env
 BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
 ```
 
@@ -243,30 +243,30 @@ In stripe, all accounts have a total of four API keys by default-two for test mo
 Use only your test API keys for testing. This ensures that you don't accidentally modify your live customers or charges.
 
 If you want to use PayPal payment gateway instead of Stripe, you need to set:
-```
+```env
 BC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 BC_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
 ```
 
 If you want to test PayPal in sandbox mode, leave:
-```
+```env
 BC_PAYPAL_SANDBOX=true
 ```
 
 If you want to test PayPal in [production mode](https://developer.paypal.com/api/rest/production/), set:
-```
+```env
 BC_PAYPAL_SANDBOX=false
 ```
 
 If you want to enable HTTPS, you have to set the following options:
-```
+```env
 BC_HTTPS=true
 BC_PRIVATE_KEY=/etc/ssl/bookcars.com.key
 BC_CERTIFICATE=/etc/ssl/bookcars.com.crt
 ```
 
 If you want to use Google reCAPTCHA on the frontend, you need to set:
-```
+```env
 BC_RECAPTCHA_SECRET=RECAPTCHA_SECRET
 ```
 
