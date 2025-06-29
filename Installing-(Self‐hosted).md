@@ -76,7 +76,7 @@ sudo systemctl enable bookcars.service
 
 ```env
 # General
-NODE_ENV=development
+NODE_ENV=production
 
 # Backend server
 BC_PORT=4002
