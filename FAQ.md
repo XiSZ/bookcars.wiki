@@ -30,7 +30,7 @@ There are no other restrictions. It's a very permissive and business-friendly li
 
 For car rental app, in some cases, some suppliers have for example a car named "Toyota Corolla or Similar". So the same car refers to many vehicles, it can be 2, 3 or even more. In such case, they don't mark the car as fully booked until the number of cars they have is reached.
 
-When the customer pays and books a car, the booking is automatically marked as Paid and the related supplier and admin are notified. Once the booking is confirmed, the agency or admin must mark it as confirmed from the admin panel. Once confirmed, the customer will be notified.
+When the customer pays and books a car, the booking is automatically marked as Paid and the related supplier and admin are notified. Once the booking is confirmed, the supplier or admin must mark it as confirmed from the admin panel. Once confirmed, the customer will be notified.
 
 If the supplier or admin wants to block a car after successful payment, they must mark it as fully booked from the admin panel. Once the car is marked as fully booked, it will no longer be listed in search results. And thus, another person can no longer reserve it. Once the customer returns the car back and the car is available for pick up again, the supplier or admin must mark it as available by unchecking fully booked from the admin panel.
 
