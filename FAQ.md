@@ -25,7 +25,7 @@ Caveats:
 * There is no warranty—you use it at your own risk (this clause protects open-source maintainers from liability while allowing users full freedom to use the software)
 
 There are no other restrictions. It's a very permissive and business-friendly license.
-
+<!--
 ##  Is it normal that even when the car is booked for a certain period of time, another person can still reserve it?
 
 In some cases, some suppliers have for example a car named "Toyota Corolla or Similar". So the same car refers to many vehicles, it can be 2, 3 or even more. In such case, they don't mark the car as fully booked until the number of cars they have is reached.
@@ -33,6 +33,14 @@ In some cases, some suppliers have for example a car named "Toyota Corolla or Si
 When the customer pays and books a car, the booking is automatically marked as paid and the related supplier and admin are notified. Once the booking is confirmed, the supplier or admin must mark it as confirmed from the admin panel. Once confirmed, the customer will be notified.
 
 If the supplier or admin wants to block a car after successful payment, they must mark it as fully booked from the admin panel. Once the car is marked as fully booked, it will no longer be listed in search results. And thus, another person can no longer reserve it. Once the customer returns the car back and the car is available for pick up again, the supplier or admin must mark it as available by unchecking fully booked from the admin panel.
+-->
+
+## How to automatically prevent a car from being booked multiple times when it's already booked?
+
+To prevent a car from being booked multiple times when it's already booked, you need to toggle "
+Block Car On Successful Payment" option on the car. When enabled (default), the car will not appear in search results if the requested pickup and drop-off times overlap with an existing booking. When disabled, the car can still appear in search results even if it's already booked during that time. In this case, you can manually hide the car by setting it as unavailable or fully booked from the admin panel.
+
+This option helps manage car availability more easily based on rental policy.
 
 ## Is there a link to make donations?
 
