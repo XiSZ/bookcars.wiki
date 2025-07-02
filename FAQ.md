@@ -10,7 +10,7 @@ On demo links provided on GitHub, some features are locked. If you want to unloc
 
 ## Can people use BookCars for commercial needs? Any licensing caveats?
 
-Yes, BookCars is licensed under the MIT License, which means you can absolutely use it for commercial purposes.
+BookCars is licensed under the MIT License, which means you can absolutely use it for commercial purposes.
 
 You can:
 
