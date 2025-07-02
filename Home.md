@@ -2,7 +2,7 @@
   <img src="https://bookcars.github.io/content/bookcars.drawio.png" alt="" width="380" />
 </p>-->
 
-BookCars is a highly customizable, scalable, and cost-efficient solution for car rental businesses. Its robust feature set and open-source nature make it a sustainable choice for long-term growth in the rental industry.
+BookCars is an open-source and cross-platform car rental platform with an admin panel for managing car fleets and bookings, as well as a frontend and a mobile app for renting cars.
 
 This project emerged from a desire to build without boundaries – a fully customizable and operational car rental platform where every aspect is within your control:
 
