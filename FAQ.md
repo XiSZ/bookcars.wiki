@@ -37,8 +37,7 @@ If the supplier or admin wants to block a car after successful payment, they mus
 
 ## How to automatically prevent a car from being booked multiple times when it's already booked?
 
-To prevent a car from being booked multiple times when it's already booked, you need to toggle "
-Block Car On Successful Payment" option on the car. When enabled (default), the car will not appear in search results if the requested pickup and drop-off times overlap with an existing booking. When disabled, the car can still appear in search results even if it's already booked during that time. In this case, you can manually hide the car by setting it as unavailable or fully booked from the admin panel.
+To prevent a car from being booked multiple times when it's already booked, you need to toggle **Block Car On Successful Payment** option on the car. When enabled (default), the car will not appear in search results if the requested pickup and drop-off times overlap with an existing booking. When disabled, the car can still appear in search results even if it's already booked during that time. In this case, you can manually hide the car by setting it as unavailable or fully booked from the admin panel.
 
 This option helps manage car availability more easily based on rental policy.
 
