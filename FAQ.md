@@ -28,15 +28,11 @@ There are no other restrictions. It's a very permissive and business-friendly li
 
 ##  Is it normal that even when the car is booked for a certain period of time, another person can still reserve it?
 
-When the customer pays and books a car, the booking will be marked as Paid.
+Some suppliers have for example a car named "Toyota Corolla or Similar". So the same car refers to many vehicles, it can be 2, 3 or even more. In this case, they don't mark the car as fully booked until the number of cars they have is reached.
 
-When he takes the car, the admin or supplier has to manually mark the booking as Reserved and the car as Fully booked from the admin dashboard.
+When the customer pays and books a car, the booking will be automatically marked as Paid and the related supplier and admin will be notified. Once the booking is confirmed, the supplier or admin has ti mark it as Confirmed from the admin panel so that the customer will be notified.
 
-Once the car is marked as Fully booked, it will no longer be listed in search results. And thus, another person can no longer still reserve it.
-
-Once the customer returns the car back and the car is available for pick up again, the admin or supplier has to manually mark the car as Available by unchecking Fully Booked from the admin dashboard.
-
-For some suppliers, they have for example a car named SUV or Similar. So the same car refers to many vehicles, it can be 2, 3 or even more. In this case, they don't mark the car as fully booked until the number of cars they have is reached.
+If the supplier or admin wants to block a car after successful payment, he has to mark it as fully booked from the admin panel. Once the car is marked as fully booked, it will no longer be listed in search results. And thus, another person can no longer reserve it. Once the customer returns the car back and the car is available for pick up again, the supplier or admin has to mark it as Available by unchecking fully booked from the admin panel.
 
 ## Is there a link to make donations?
 
