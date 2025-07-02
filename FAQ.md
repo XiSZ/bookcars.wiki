@@ -80,7 +80,7 @@ To enable the **Pay at Counter** and **Pay Deposit** checkout options, follow th
 ### Important Note:  
 - If **"Authorize Payment Later"** is **disabled**, only the **Pay in Full Online** option will be available at checkout.  
 
-This feature gives suppliers flexibility in how they handle payments, allowing customers to choose their preferred payment method. 💳✅  
+This feature gives suppliers flexibility in how they handle payments, allowing customers to choose their preferred payment method.
 
 ## How do I limit the number of cars for a supplier in search results?
 
