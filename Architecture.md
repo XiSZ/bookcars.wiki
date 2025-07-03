@@ -31,7 +31,7 @@ This section provides a detailed overview of the overall architecture of the Boo
 - **Admin Panel** – A management dashboard for administrators and car suppliers to control vehicles, monitor bookings, manage users, and oversee platform operations.
 - **Mobile App** – A native-like cross-platform app built with React Native and Expo, offering a seamless rental experience on both iOS and Android devices.
 
-BookCars is a follows modern software engineering principles, including:
+BookCars follows modern software engineering principles, including:
 
 - **Monorepo architecture**: All apps (backend, frontend, admin panel, and mobile) are organized within a single repository. This allows shared code, configuration, and dependencies to be managed centrally.
 - **TypeScript-first development**: All components are written in TypeScript to ensure type safety, improved tooling, and better collaboration across teams.
