@@ -69,7 +69,7 @@ Yes, of course. You can donate through [GitHub Sponsorship](https://github.com/s
 `VITE_BC_HIDE_SUPPLIERS` setting allows to toggle supplier visibility in the frontend.
 
 To hide suppliers from the frontend, simply set it to `true` in *frontend/.env*:
-```
+```env
 VITE_BC_HIDE_SUPPLIERS=true
 ```
 
@@ -152,31 +152,30 @@ Copy your STMP login email (ex: 8627f603@smtp-brevo.com), and your master passwo
 
 Paste your smtp login and master password in api/.env:
 
-```
+```env
 BC_SMTP_HOST=smtp-relay.brevo.com
 BC_SMTP_PORT=587
 BC_SMTP_USER=your-smtp-login@smtp-brevo.com
 BC_SMTP_PASS=YOUR_MASTER_PASSWORD
 BC_SMTP_FROM=your-email-used-in-sign-up@gmail.com
-
 ```
 
 Once you finished with .env, restart bookcars.service:
 
-```
+```bash
 sudo systemctl restart bookcars.service
 ```
 
 ## How to create admin account?
 
 If you don't want to use the demo database, create an admin user by running the following command from `backend` to create admin user:
-```
+```bash
 npm run setup
 ```
 
 It will create an admin user with the email provided in `BC_ADMIN_EMAIL` in `backend/.env` and `B00kC4r5` as password. Change the password once you log in to admin panel.
 
 To delete the admin user with the email provided in `BC_ADMIN_EMAIL`, run the following command from `backend`:
-```
+```bash
 npm run reset
 ```
