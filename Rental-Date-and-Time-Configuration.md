@@ -2,7 +2,7 @@
 
 BookCars allows admins to configure rules that control how rental date and time selections behave across the platform. These settings help ensure cars are not booked with unrealistic timeframes or outside of operating hours.
 
-You can also set the **minimum rental days** for a supplier from the **Supplier** page in the admin panel. This is described in the last section.
+You can also set the minimum rental days for a supplier from the Supplier page in the admin panel. This is described in the last section.
 
 ## Location  
 **Admin Panel → Settings → Rental Settings**
