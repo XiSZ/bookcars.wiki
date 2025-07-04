@@ -13,8 +13,8 @@ You can also set the minimum rental days for a supplier from the Supplier page i
 |--------|-------------|---------|
 | Minimum required time in hours before pick-up | Defines how many hours in advance a customer must book a car. | **2** → Users can only pick up cars at least 2 hours from now. |
 | Minimum rental duration in hours between pick up and drop off | Sets the minimum number of hours required between pickup and drop-off. | **24** → A rental must be at least 24 hours long. |
-| Minimum allowed hour for pickup and drop-off | Restricts pickup and drop-off to no earlier than this hour (24h format). | **9** → First allowed time is 09:00 AM. |
-| Maximum allowed hour for pickup and drop-off | Restricts pickup and drop-off to no later than this hour (24h format). | **19** → Last allowed time is 07:00 PM. |
+| Minimum allowed hour for pickup and drop-off | Restricts pickup and drop-off to no earlier than this hour (24h format). Minimum value is 0 (midnight), maximum value is 23 (11PM). | **9** → First allowed time is 09:00 AM. |
+| Maximum allowed hour for pickup and drop-off | Restricts pickup and drop-off to no later than this hour (24h format). Minimum value is 0 (midnight), maximum value is 23 (11PM). | **19** → Last allowed time is 07:00 PM. |
 
 ## Behavior
 
