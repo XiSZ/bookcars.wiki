@@ -123,7 +123,6 @@ For now, there are only integration tests. Once the refactor starts, the tests w
 ```
 /backend
 ├── src/
-│   ├── common/           # common utilities
 │   ├── config/           # Environment configs
 │   ├── controllers/      # Business logic
 │   ├── lang/             # i18n translations
@@ -135,6 +134,7 @@ For now, there are only integration tests. Once the refactor starts, the tests w
 │   ├── app.ts            # App instance
 │   └── index.ts          # API bootstrap
 │   └── instrument.ts     # Sentry integration and initialization
+│   ├── utils/            # common utilities
 ├── __tests__/            # Jest integration tests
 ```
 
@@ -155,7 +155,6 @@ The Frontend Web App is built with React and MUI, offering a smooth car rental e
 /frontend
 ├── src/
 │   ├── assets/           # CSS and images
-│   ├── common/           # Common utilities
 │   ├── components/       # Reusable UI components
 │   ├── config/           # Environment configs
 │   ├── context/          # React contexts
@@ -164,6 +163,7 @@ The Frontend Web App is built with React and MUI, offering a smooth car rental e
 │   ├── models/           # Zod schemas for forms
 │   ├── pages/            # Route-level pages
 │   ├── services/         # API clients (Axios)
+│   ├── utils/            # Common utilities
 │   ├── App.tsx           # App and routes
 │   └── index.tsx         # Entry point
 ```
@@ -189,7 +189,6 @@ The Admin Panel provides management tools for both platform admins and suppliers
 /admin
 ├── src/
 │   ├── assets/           # CSS and images
-│   ├── common/           # Common utilities
 │   ├── components/       # Reusable UI components
 │   ├── config/           # Environment configs
 │   ├── context/          # React contexts
@@ -198,6 +197,7 @@ The Admin Panel provides management tools for both platform admins and suppliers
 │   ├── models/           # Zod schemas for forms
 │   ├── pages/            # Route-level pages
 │   ├── services/         # API clients (Axios)
+│   ├── utils/            # Common utilities
 │   ├── App.tsx           # App and routes
 │   └── index.tsx         # Entry point
 ```
@@ -223,7 +223,6 @@ The Mobile App is built using React Native and Expo, with full support for iOS a
 ```
 /mobile
 ├── assets/               # App images
-├── common/               # Common utilities
 ├── config/               # Environment config
 ├── context/              # React contexts
 ├── lang/                 # i18n translations
@@ -236,6 +235,7 @@ The Mobile App is built using React Native and Expo, with full support for iOS a
 │   ├── env.d.ts          # Environment types
 ├── miscellaneous/
 │   └── bookcarsTypes.ts  # Extra mobile types
+├── utils/                # Common utilities
 ├── App.tsx               # App and navigation
 ```
 
