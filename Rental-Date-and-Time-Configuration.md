@@ -27,11 +27,11 @@ BookCars allows admins to configure rules that control how rental date and time 
 
 ## Example Use Case
 
-If the business operates between 09:00 and 19:00, and needs at least 2 hours notice before a rental, the settings would look like:
+If the business operates between 09:00 and 19:00, and needs to be at least 2 hours in future for pick up, and a minimum rental duration of 24 hours, the settings would look like:
 
 | Setting | Value |
 |--------|---------|
 | Minimum required time in hours before pick-up | 2 |
-| Minimum rental duration in hours between pick up and drop off | 4 |
+| Minimum rental duration in hours between pick up and drop off | 24 |
 | Minimum allowed hour for pickup and drop-off | 9 |
 | Maximum allowed hour for pickup and drop-off | 19 |
