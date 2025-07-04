@@ -2,6 +2,8 @@
 
 BookCars allows admins to configure rules that control how rental date and time selections behave across the platform. These settings help ensure cars are not booked with unrealistic timeframes or outside of operating hours.
 
+You can also set the **minimum rental days** for a supplier from the **Supplier** page in the admin panel. This is described in the last section.
+
 ## Location  
 **Admin Panel → Settings → Rental Settings**
 
@@ -35,3 +37,14 @@ If the business operates between 09:00 and 19:00, and needs to be at least 2 hou
 | Minimum rental duration in hours between pick up and drop off | 24 |
 | Minimum allowed hour for pickup and drop-off | 9 |
 | Maximum allowed hour for pickup and drop-off | 19 |
+
+## How Do I Set Minimum Rental Days for a Supplier?
+
+You can set the **minimum rental days** for a supplier from the **Supplier** page in the admin panel. This setting ensures that customers can only book rentals that meet or exceed the specified minimum rental period. 
+
+If the **minimum rental days** for a supplier is set to **3**, only rental periods of **3 days or more** will be allowed. Rental searches with a duration **less than 3 days** will not display available vehicles from that supplier.  
+
+### Example:  
+- **Minimum Rental Days:** `3`  
+- **Customer searches for a 2-day rental:** No results will be shown.  
+- **Customer searches for a 3-day or longer rental:** Available vehicles will be displayed. 
