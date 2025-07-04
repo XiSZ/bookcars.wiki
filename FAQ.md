@@ -41,6 +41,25 @@ To prevent a car from being booked multiple times when it's already booked, you 
 
 This option helps manage car availability more easily based on rental policy.
 
+## How do I prevent users from booking too close to the pickup time or outside business hours?
+
+BookCars allows admins to configure rules that control how rental date and time selections behave across the platform. These settings help ensure cars are not booked with unrealistic timeframes or outside of operating hours.
+
+#### Location  
+**Admin Panel → Settings → Rental Settings**
+
+#### Example Use Case
+
+If the business operates between 09:00 and 19:00, and needs to be at least 2 hours in future for pick up, and a minimum rental duration of 24 hours, the settings would look like:
+
+| Setting | Value |
+|--------|---------|
+| Minimum required time in hours before pick-up | 2 |
+| Minimum rental duration in hours between pick up and drop off | 24 |
+| Minimum allowed hour for pickup and drop-off | 9 |
+| Maximum allowed hour for pickup and drop-off | 19 |
+
+
 ## Is there a link to make donations?
 
 Yes, of course. You can donate through [GitHub Sponsorship](https://github.com/sponsors/aelassas) (one-time or monthly), [PayPal](https://www.paypal.me/aelassaspp), or [Buy Me a Coffee](https://buymeacoffee.com/aelassas). Even a simple star on the [GitHub repository](https://github.com/aelassas/bookcars) helps spread the word and is greatly appreciated.
