@@ -59,6 +59,7 @@ If the business operates between 09:00 and 19:00, and needs to be at least 2 hou
 | Minimum allowed hour for pickup and drop-off | 9 |
 | Maximum allowed hour for pickup and drop-off | 19 |
 
+You can find more information about these settings [here](https://github.com/aelassas/bookcars/wiki/Rental-Date-and-Time-Configuration).
 
 ## Is there a link to make donations?
 
