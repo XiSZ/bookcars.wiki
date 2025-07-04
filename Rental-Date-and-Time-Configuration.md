@@ -32,6 +32,6 @@ If the business operates between 09:00 and 19:00, and needs at least 2 hours not
 | Setting | Value |
 |--------|---------|
 | Minimum required time in hours before pick-up | 2 |
-| Minimum rental duration in hours between pick up and drop off** | 4 |
+| Minimum rental duration in hours between pick up and drop off | 4 |
 | Minimum allowed hour for pickup and drop-off | 9 |
 | Maximum allowed hour for pickup and drop-off | 19 |
