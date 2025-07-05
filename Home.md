@@ -34,7 +34,7 @@ A key design decision was made to use TypeScript instead of JavaScript due to it
 * Ready for single or multiple suppliers
 * Car fleet management
 * [Flexible Time-Based Car Availability](https://github.com/aelassas/bookcars/wiki/FAQ#how-to-automatically-prevent-a-car-from-being-booked-multiple-times-when-its-already-booked)
-* [Flexible Rental Date Constraints](https://github.com/aelassas/bookcars/wiki/Rental-Date-and-Time-Constraints)
+* [Flexible Rental Date and Time Constraints](https://github.com/aelassas/bookcars/wiki/Rental-Date-and-Time-Constraints)
 * Booking management
 * [Vehicle scheduler](https://bookcars.github.io/content/screenshots/v5.5/backend-scheduler.png?raw=true)
 * [Auto-Notification System](https://github.com/aelassas/bookcars/wiki/Auto%E2%80%90Notification-System)
