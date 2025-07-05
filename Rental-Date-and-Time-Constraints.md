@@ -43,6 +43,6 @@ You can set the **minimum rental days** for a supplier from the **Supplier** pag
 If the **minimum rental days** for a supplier is set to **3**, only rental periods of **3 days or more** will be allowed. Rental searches with a duration **less than 3 days** will not display available vehicles from that supplier.  
 
 ### Example:  
-- **Minimum Rental Days:** `3`  
-- **Customer searches for a 2-day rental:** No results will be shown.  
-- **Customer searches for a 3-day or longer rental:** Available vehicles will be displayed. 
+- Minimum Rental Days: `3`  
+- Customer searches for a 2-day rental: No results will be shown.  
+- Customer searches for a 3-day or longer rental: Available vehicles will be displayed. 
