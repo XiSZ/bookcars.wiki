@@ -55,7 +55,7 @@ If a user selects a **parent location** `P` that does **not** have cars, but one
 
 This enables flexible and intuitive browsing for users who search by broader regions.
 
-## 🔐 Permissions
+## Permissions
 
 - **Suppliers** can:
   - **Create and edit** their own locations and countries.
@@ -64,7 +64,7 @@ This enables flexible and intuitive browsing for users who search by broader reg
 - **Admins** can:
   - Manage all locations and countries without restriction.
 
-## ✅ Summary
+## Summary
 
 | Property               | Required | Notes                                      |
 |------------------------|----------|--------------------------------------------|
