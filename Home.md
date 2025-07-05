@@ -33,8 +33,11 @@ A key design decision was made to use TypeScript instead of JavaScript due to it
 * [Supplier search result limit](https://github.com/aelassas/bookcars/wiki/FAQ#how-do-i-limit-the-number-of-cars-for-a-supplier-in-search-results)
 * Ready for single or multiple suppliers
 * Car fleet management
+* [Flexible Time-Based Car Availability](https://github.com/aelassas/bookcars/wiki/FAQ#how-to-automatically-prevent-a-car-from-being-booked-multiple-times-when-its-already-booked)
+* [Flexible Rental Date Constraints](https://github.com/aelassas/bookcars/wiki/Rental-Date-and-Time-Constraints)
 * Booking management
 * [Vehicle scheduler](https://bookcars.github.io/content/screenshots/v5.5/backend-scheduler.png?raw=true)
+* [Auto-Notification System](https://github.com/aelassas/bookcars/wiki/Auto%E2%80%90Notification-System)
 
 ### Pricing & Payments
 * [Dynamic price calculation](https://github.com/aelassas/bookcars/wiki/Price-Calculation)
@@ -51,7 +54,7 @@ A key design decision was made to use TypeScript instead of JavaScript due to it
 
 ### User Experience
 * Customer management
-* Multiple login options: Google, Facebook, Apple, Email
+* [Multiple login options](https://github.com/aelassas/bookcars/wiki/Social-Login-Setup): Google, Facebook, Apple, Email
 * Multiple language support: English, French, Spanish
 * [Multiple currencies support](https://github.com/aelassas/bookcars/wiki/Add-New-Currency)
 * Multiple pagination styles: classic (next/previous), infinite scroll
@@ -62,7 +65,7 @@ A key design decision was made to use TypeScript instead of JavaScript due to it
 * Responsive admin panel and frontend
 * Native mobile app for Android and iOS (single codebase)
 * [Docker](https://www.docker.com/) support for easy deployment and a better developer experience
-* Error monitoring and performance tracing with Sentry
+* Error monitoring and performance tracing with [Sentry](https://github.com/aelassas/bookcars/wiki/Setup-Sentry)
 
 ### Supported Platforms
 * iOS
