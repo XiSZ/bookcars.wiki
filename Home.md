@@ -3,7 +3,7 @@
 </p>-->
 
 BookCars is an open-source and cross-platform car rental platform with an admin panel for managing car fleets and bookings, as well as a frontend and a mobile app for renting cars.
-
+<!--
 BookCars is designed for startups looking to launch a single-supplier car rental business, companies that need a multi-supplier rental solution, developers who want to study a full-stack codebase for learning, and anyone looking for a solid foundation to build a custom car rental platform.
 
 This project emerged from a desire to build without boundaries – a fully customizable and operational car rental platform where every aspect is within your control:
@@ -14,16 +14,13 @@ This project emerged from a desire to build without boundaries – a fully custo
 - **Extend Freely**: Add new features and integrations without platform constraints or additional fees
 
 You can deploy BookCars with minimal cost using the [Docker-based setup](https://github.com/aelassas/bookcars/wiki/Installing-(Docker)). It runs efficiently on a small virtual server with just 1GB of RAM—ideal for startups and small businesses. Hosting can cost around $5/month using cloud providers like [Hetzner](https://www.hetzner.com/cloud/) or [DigitalOcean](https://www.digitalocean.com/pricing/droplets).
+-->
 
-BookCars is designed to work with multiple suppliers. Each supplier can manage his car fleet and bookings from the backend. BookCars can also work with only one supplier and can be used as a car rental aggregator.
+BookCars supports both single-supplier and multi-supplier modes. Suppliers can manage their fleets and bookings through a dedicated admin panel. Each new supplier receives an email prompting them to create their account and gain access to the system.
 
-From the admin dashboard, admins can create and manage suppliers, cars, countries, locations, parking spots, customers, bookings and payments.
+The admin panel allows admins to manage suppliers, cars, countries, locations, parking spots, customers, bookings, and payments.
 
-When new suppliers are created, they receive an email prompting them to create an account in order to access the backend and manage their car fleet and bookings.
-
-Customers can sign up from the frontend or the mobile app, search for available cars based on pickup and drop-off points and time, choose a car and complete the checkout process.
-
-A key design decision was made to use TypeScript instead of JavaScript due to its numerous advantages. TypeScript offers strong typing, tooling, and integration, resulting in high-quality, scalable, more readable and maintainable code that is easy to debug and test.
+Customers can register through the web frontend or mobile app, search for available cars based on pickup and drop-off points and time, choose a car and complete the checkout process in a few clicks.
 
 ## Features
 
@@ -72,7 +69,7 @@ A key design decision was made to use TypeScript instead of JavaScript due to it
 * Android
 * Web
 * Docker
-
+<!--
 ## Supplier Oriented
 
 BookCars is supplier-oriented. This means that there are three types of users:
@@ -86,3 +83,4 @@ BookCars is designed to work with multiple suppliers. Each supplier can manage h
 From the admin panel, admins can create and manage suppliers, cars, locations, users and bookings.
 
 When new suppliers are created, they will receive an email prompting them to create an account in order to access the admin panel and manage their car fleet and bookings.
+-->
