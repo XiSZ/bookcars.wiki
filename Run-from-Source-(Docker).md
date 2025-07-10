@@ -16,3 +16,5 @@
    - Admin Panel: http://localhost:3001
    - Backend Server: http://localhost:4002
    - MongoDB Express: http://localhost:8084
+
+An admin user is automatically created with the email provided in `BC_ADMIN_EMAIL` in backend/.env.docker and `B00kC4r5 ` as password. You can change the password once you login to the admin panel.
