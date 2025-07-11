@@ -132,9 +132,9 @@ For now, there are only integration tests. Once the refactor starts, the tests w
 │   ├── payment/          # Stripe, PayPal, and payment integration handlers
 │   ├── routes/           # Express route handlers
 │   ├── setup/            # Setup and reset scripts
+│   ├── utils/            # common utilities
 │   ├── app.ts            # App instance
 │   └── index.ts          # API bootstrap
-│   ├── utils/            # common utilities
 ├── __tests__/            # Jest integration tests
 ```
 
