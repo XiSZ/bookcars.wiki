@@ -304,7 +304,7 @@ For more information, checkout [Docker documentation](https://github.com/aelassa
 
 ## Codebase Overview
 
-BookCars is a mature, full-featured platform with a large and well-structured codebase. As of now, the repository contains over **117,000 lines of code** across the backend, frontend, admin panel, mobile app, shared packages, and test suites.
+BookCars is a mature, full-featured platform with a large and well-structured codebase. As of now, the repository contains over **120,000 lines of code** across the backend, frontend, admin panel, mobile app, shared packages, and test suites.
 
 This scale reflects:
 - Deep feature coverage across all platforms
