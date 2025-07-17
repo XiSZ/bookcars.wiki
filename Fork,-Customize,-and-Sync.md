@@ -1,6 +1,6 @@
 # Fork, Customize, and Sync
 
-This guide shows you how to fork the Movin' In repository, make your own changes, and keep your version up to date with the official repository.
+This guide shows you how to fork the BookCars repository, make your own changes, and keep your version up to date with the official repository.
 
 
 
@@ -18,39 +18,39 @@ This guide shows you how to fork the Movin' In repository, make your own changes
 
 ## 1. Fork the Repository
 
-1. **Fork** the repository on GitHub:  
-   [https://github.com/aelassas/movinin](https://github.com/aelassas/movinin)
+**Fork** the repository on GitHub:  
+[https://github.com/aelassas/bookcars](https://github.com/aelassas/bookcars)
 
 ## 2. Clone Your Fork
 
-2. **Clone** your fork:
-   ```bash
-   git clone https://github.com/your-username/movinin.git
-   cd movinin
-   ```
+**Clone** your fork:
+```bash
+git clone https://github.com/your-username/bookcars.git
+cd bookcars
+```
 
 ## 3. Add Upstream Remote
 
-3. **Add the original repository as an upstream remote**:
-   ```bash
-   git remote add upstream https://github.com/aelassas/movinin.git
-   ```
+**Add the original repository as an upstream remote**:
+```bash
+git remote add upstream https://github.com/aelassas/bookcars.git
+```
 
 ## 4. Sync Your Main Branch
 
-4. **Fetch the latest changes** from the original repo and **merge** them into your `main` branch:
-   ```bash
-   git fetch upstream
-   git checkout main
-   git merge upstream/main
-   ```
+**Fetch the latest changes** from the original repo and **merge** them into your `main` branch:
+```bash
+git fetch upstream
+git checkout main
+git merge upstream/main
+```
 
 ## 5. Create a Feature Branch
 
-5. Create a new branch for your custom changes:
-   ```bash
-   git checkout -b my-custom-feature
-   ```
+Create a new branch for your custom changes:
+```bash
+git checkout -b my-custom-feature
+```
 
 If you're just making small quick changes, working directly on `main` might be simpler initially. But for ongoing customization or multiple features, branching is the safer, cleaner approach.
 
@@ -83,9 +83,9 @@ If you've made changes to your fork and want to contribute them back to the main
    git push origin my-custom-feature
    ```
 
-2. Go to your fork on GitHub (e.g. `https://github.com/your-username/movinin`) and you'll see a **"Compare & pull request"** button.
+2. Go to your fork on GitHub (e.g. `https://github.com/your-username/bookcars`) and you'll see a **"Compare & pull request"** button.
 
-3. Click the button and create a pull request (PR) targeting the `main` branch of the original repository (`aelassas/movinin`).
+3. Click the button and create a pull request (PR) targeting the `main` branch of the original repository (`aelassas/bookcars`).
 
 4. Include a clear title and description explaining what your PR changes or fixes.
 
