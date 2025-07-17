@@ -26,6 +26,7 @@
    1. [Instructions](https://github.com/aelassas/bookcars/wiki/Run-Mobile-App#instructions)  
    1. [Push Notifications](https://github.com/aelassas/bookcars/wiki/Run-Mobile-App#push-notifications)  
    1. [Run iOS App](https://github.com/aelassas/bookcars/wiki/Run-Mobile-App#run-ios-app)  
+1. [Fork, Customize, and Sync](https://github.com/aelassas/bookcars/wiki/Fork,-Customize,-and-Sync)
 1. [Locations](https://github.com/aelassas/bookcars/wiki/Locations)  
 1. [Auto‐Notification System](https://github.com/aelassas/bookcars/wiki/Auto%E2%80%90Notification-System)  
 1. [Price Calculation](https://github.com/aelassas/bookcars/wiki/Price-Calculation)  
