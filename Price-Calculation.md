@@ -50,7 +50,7 @@ This feature allows flexible pricing adjustments based on supplier preferences.
 
 BookCars supports two modes of pricing calculation:
 
-### 1. Date-Based Price Rates
+### Date-Based Price Rates
 
 If the **Date-based price rates** option is enabled, pricing is calculated **per day** based on the configured date-specific rates.
 
@@ -64,9 +64,7 @@ If the **Date-based price rates** option is enabled, pricing is calculated **per
 3. The matched price is added to the total.
 4. The loop continues until the **booking end date** is reached.
 
----
-
-### 2. Default Pricing Calculation (if date-based pricing is disabled)
+### Default Pricing Calculation (if date-based pricing is disabled)
 
 If date-based pricing is disabled, pricing is calculated using the car’s predefined pricing tiers.
 
@@ -94,7 +92,27 @@ If date-based pricing is disabled, pricing is calculated using the car’s prede
 
 ### Examples
 
-#### Example 1: Rental for 10 Days
+#### Example 1: Rental for 10 Hours
+
+1. If **HourlyPrice** is set:  
+   `Price = 10 × HourlyPrice`
+
+2. If **HourlyPrice** is not set:  
+   `Price = 1 × DailyPrice`
+
+---
+
+#### Example 2: Rental for 36 Hours (1 day and 12 hours)
+
+1. If **HourlyPrice** is set:  
+   `Price = 1 × DailyPrice + 12 × HourlyPrice`
+
+2. If **HourlyPrice** is not set:  
+   `Price = 2 × DailyPrice`
+
+---
+
+#### Example 3: Rental for 10 Days
 
 1. If **Weekly** and **Bi-Weekly** prices are set:  
    `Price = 1 × WeeklyPrice + 1 × BiWeeklyPrice`
@@ -105,7 +123,9 @@ If date-based pricing is disabled, pricing is calculated using the car’s prede
 3. If no pricing tiers are set:  
    `Price = 10 × DailyPrice`
 
-#### Example 2: Rental for 42 Days
+---
+
+#### Example 4: Rental for 42 Days
 
 1. If **Monthly**, **Weekly**, and **Bi-Weekly** prices are set:  
    `Price = 1 × MonthlyPrice + 1 × WeeklyPrice + 1 × BiWeeklyPrice + 2 × DailyPrice`
