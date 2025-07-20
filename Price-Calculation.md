@@ -1,36 +1,77 @@
+## Table of Contents
+
+1. [Pricing Fields](#pricing-fields)  
+    1. [Available Fields](#available-fields)  
+1. [Discounted Prices](#discounted-prices)  
+1. [Date-Based Price Rates](#date-based-price-rates)  
+    1. [How to Set](#how-to-set)  
+    1. [Behavior](#behavior)  
+1. [Price Change Rate](#price-change-rate)  
+1. [Calculation Algorithm](#calculation-algorithm)  
+    1. [Date-Based Price Rates (Calculation)](#date-based-price-rates-calculation)  
+        1. [How It Works](#how-it-works)  
+    1. [Default Pricing Calculation](#default-pricing-calculation)  
+        1. [Basic Rules](#basic-rules)  
+        1. [Examples](#examples)  
+            1. [Example: 10 Hours](#example-1-rental-for-10-hours)  
+            1. [Example: 36 Hours](#example-2-rental-for-36-hours-1-day-and-12-hours)  
+            1. [Example: 10 Days](#example-3-rental-for-10-days)  
+            1. [Example: 42 Days](#example-4-rental-for-42-days)  
+    1. [Function Reference](#function-reference)  
+
+
 ## Pricing Fields
 
-Cars have the following pricing fields:
+Each car in BookCars supports a set of flexible pricing fields to accommodate different rental durations and discount strategies.
 
-* Daily price (1 day - required)
-* Discounted Daily price (1 day - optional)
-* Hourly price (1 hour -optional)
-* Discounted Hourly price (1 hour - optional)
-* Bi-Weekly price (3 days - optional)
-* Discounted Bi-Weekly price (3 days - optional)
-* Weekly price (7 days - optional)
-* Discounted Weekly price (7 days - optional)
-* Monthly price (30 days - optional)
-* Discounted Monthly price (30 days - optional)
-* Date Based Price Rates (optional)
+| Field                         | Duration       | Required | Description                                      |
+|------------------------------|----------------|----------|--------------------------------------------------|
+| **Daily Price**              | 1 day          | ✅ Yes   | Base daily rental price                          |
+| **Discounted Daily Price**   | 1 day          | ❌ No    | Reduced daily rate                               |
+| **Hourly Price**             | 1 hour         | ❌ No    | Base price for hourly rentals                    |
+| **Discounted Hourly Price**  | 1 hour         | ❌ No    | Reduced hourly rate                              |
+| **Bi-Weekly Price**          | 3 days         | ❌ No    | Price for a 3-day rental block                   |
+| **Discounted Bi-Weekly Price**| 3 days        | ❌ No    | Reduced price for a 3-day rental block           |
+| **Weekly Price**             | 7 days         | ❌ No    | Price for a 7-day rental                         |
+| **Discounted Weekly Price**  | 7 days         | ❌ No    | Reduced weekly price                             |
+| **Monthly Price**            | 30 days        | ❌ No    | Price for a 30-day rental                        |
+| **Discounted Monthly Price** | 30 days        | ❌ No    | Reduced monthly price                            |
+| **Date-Based Price Rates**   | Custom dates   | ❌ No    | Overrides daily pricing for specific date ranges |
 
-Only Daily price is required. Other prices are optional.
+**Only Daily Price is required.** All other pricing fields are optional.
 
 ## Discounted Prices
 
-For any price, if discounted price is set, discounted price will take over normal price.
+For each pricing tier (hourly, daily, bi-weekly, weekly, monthly), a **discounted price** can be set.
 
-The discounted price should be equal to a total of (price - discount). For example, if the weekly price is $200, the discounted weekly price should be, for instance, $180. The same goes for discounted daily, discounted bi-weekly and discounted monthly prices.
+- If a **discounted price is provided**, it will **override the regular price** during price calculation.
+- The discounted price must be the **final amount** (i.e., already reduced).
+- Example:  
+  If `WeeklyPrice = $200` and you want to give a $20 discount, then  
+  `DiscountedWeeklyPrice = $180`
 
-The discounted price is not discount only. It is the total of (price - discount). If the discounted price is wrong, price calculation will be wrong.
+**Important**: Do **not** set the discounted price as the discount amount. Always use the total **after** discount.  
+Incorrect values will result in inaccurate pricing.
 
 ## Date Based Price Rates
 
-You can add date based price rates (startDate, endDate, dailyPrice) from create car and update car pages from the admin dashboard. You need to toggle **Date Based Price** option first.
+BookCars allows defining **custom daily prices** for specific date ranges (e.g. holidays, peak seasons).
 
-If you want to set a rate for only one day for example 02/16/2025, you need to set startDate and endDate to 02/16/2025.
+### How to set:
 
-Date based price rates are used with daily price to calculate the total price.
+1. Go to **Create Car** or **Update Car** page in the **Admin Panel**.
+2. Enable the toggle: **Date-Based Price**
+3. Add entries with:
+   - `startDate`
+   - `endDate`
+   - `dailyPrice`
+
+To define a rate for a single day (e.g. `02/16/2025`), set `startDate` and `endDate` to the same value.
+
+### Behavior:
+
+- Date-based rates are used **in place of daily price** during price calculation.
+- If no match is found for a date, the system falls back to the default **Daily Price** or **Discounted Daily Price**.
 
 ## Price Change Rate
 
@@ -152,4 +193,3 @@ It dynamically applies the appropriate price tiers based on:
 - Rental duration (in days and hours)
 - Available pricing fields (hourly, daily, bi-weekly, weekly, monthly)
 - Optional date-based overrides
-
