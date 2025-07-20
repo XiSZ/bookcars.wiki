@@ -4,6 +4,8 @@ Cars have the following pricing fields:
 
 * Daily price (1 day - required)
 * Discounted Daily price (1 day - optional)
+* Hourly price (1 hour -optional)
+* Discounted Hourly price (1 hour - optional)
 * Bi-Weekly price (3 days - optional)
 * Discounted Bi-Weekly price (3 days - optional)
 * Weekly price (7 days - optional)
@@ -46,25 +48,88 @@ This feature allows flexible pricing adjustments based on supplier preferences.
 
 ## Calculation Algorithm
 
-If date based price rates option is toggeled, Date based price rates are used with daily price to calculate the total price. First, we set the current date to the booking start date. To get the price of the current day, we loop through all date based price rates and we check if current day is between startDate and endDate. If we find a match, we get the current price rate. If no match is found we take the default daily or discounted daily price of the car as price rate. We add the price rate to the total price. Then, we move on to the next day until the last day is reached.
+BookCars supports two modes of pricing calculation:
 
-If date based price rates are not used, below is the price calculation logic.
+### 1. Date-Based Price Rates
 
-If all other pricing fields are not set, price for `N` days is: `N * DailyPrice`
+If the **Date-based price rates** option is enabled, pricing is calculated **per day** based on the configured date-specific rates.
 
-Otherwise, price is calculated with pricing fields set and daily price.
+#### How it works:
 
-Here is an example calculation for 10 days:
-1. If Weekly price is set and Bi-Weekly price is set, `price = 1 * WeeklyPrice + 1 * BiWeeklyPrice`
-2. If Weekly price is not set and Bi-Weekly price is set, `price = 3 * BiWeeklyPrice + 1 * DailyPrice`
-3. If Weekly price is not set and Bi-Weekly price is not set, `price = 10 * DailyPrice`
+1. The calculation starts at the **booking start date**.
+2. For each day in the rental period:
+   - The system checks if the current date falls within any defined **price rate range** (`startDate` to `endDate`).
+   - If a match is found, the corresponding **custom price rate** is applied.
+   - If no match is found, the system falls back to the car’s **daily** or **discounted daily** price.
+3. The matched price is added to the total.
+4. The loop continues until the **booking end date** is reached.
 
-Here is an example calculation for 42 days:
-1. If Monthly price is set and Weekly price is set and  Bi-Weekly price is set, `price = 1 * MonthlyPrice + 1 * WeeklyPrice + 1 * BiWeeklyPrice + 2 * DailyPrice`
-2. If Monthly price is set and Weekly price is set and  Bi-Weekly price is not set, `price = 1 * MonthlyPrice + 1 * WeeklyPrice + 5 * DailyPrice`
-3. If Monthly price is set and Weekly price is not set and  Bi-Weekly price is set, `price = 1 * MonthlyPrice + 4 * BiWeeklyPrice`
-4. If Monthly price is set and Weekly price is not set and  Bi-Weekly price is not set, `price = 1 * MonthlyPrice + 12 * DailyPrice`
-5. If Monthly price is not set and Weekly price is not set and  Bi-Weekly price is not set, `price = 42 * DailyPrice`
+---
 
+### 2. Default Pricing Calculation (if date-based pricing is disabled)
 
-The algorithm is implemented in the following [function](https://github.com/aelassas/bookcars/blob/8e353139d644f072e6a95cd1b0c71f965ced05dc/packages/bookcars-helper/index.ts#L255). This function is utilized by both the frontend and the mobile app to calculate the total price of each car. By being accessible across both platforms, it ensures consistency in how the price is computed, providing users with accurate and up-to-date pricing information regardless of the interface they use. Whether accessed through the web or mobile, the function retrieves relevant data and applies the necessary calculations to determine the total cost, factoring in various dynamic variables such as rental duration, custom rates, and any additional fees.
+If date-based pricing is disabled, pricing is calculated using the car’s predefined pricing tiers.
+
+#### Basic Rules
+
+- **If no pricing tiers are set:**  
+  `Price = TotalDays × DailyPrice`
+
+- **If hourly price is set and rental duration is less than one day:**  
+  `Price = TotalHours × HourlyPrice`
+
+- **If hourly price is set and rental duration is more than one day:**  
+  `Price = (FullDays × DailyPrice) + (RemainingHours × HourlyPrice)`
+
+- **If hourly price is not set and rental is less than one day:**  
+  `Price = 1 × DailyPrice`
+
+- **If weekly / bi-weekly / monthly prices are set:**  
+  The system selects the **most cost-efficient combination** of:
+  - `MonthlyPrice`
+  - `WeeklyPrice`
+  - `BiWeeklyPrice` (3-day blocks)
+  - `DailyPrice`
+  - `HourlyPrice` (for leftover hours)
+
+### Examples
+
+#### Example 1: Rental for 10 Days
+
+1. If **Weekly** and **Bi-Weekly** prices are set:  
+   `Price = 1 × WeeklyPrice + 1 × BiWeeklyPrice`
+
+2. If only **Bi-Weekly** is set:  
+   `Price = 3 × BiWeeklyPrice + 1 × DailyPrice`
+
+3. If no pricing tiers are set:  
+   `Price = 10 × DailyPrice`
+
+#### Example 2: Rental for 42 Days
+
+1. If **Monthly**, **Weekly**, and **Bi-Weekly** prices are set:  
+   `Price = 1 × MonthlyPrice + 1 × WeeklyPrice + 1 × BiWeeklyPrice + 2 × DailyPrice`
+
+2. If **Monthly** and **Weekly** prices are set:  
+   `Price = 1 × MonthlyPrice + 1 × WeeklyPrice + 5 × DailyPrice`
+
+3. If **Monthly** and **Bi-Weekly** prices are set:  
+   `Price = 1 × MonthlyPrice + 4 × BiWeeklyPrice`
+
+4. If only **Monthly** price is set:  
+   `Price = 1 × MonthlyPrice + 12 × DailyPrice`
+
+5. If no pricing tiers are set:  
+   `Price = 42 × DailyPrice`
+
+### Function Reference
+
+This pricing logic is implemented in the following function: [**calculatePrice**](https://github.com/aelassas/bookcars/blob/1e8aed5e023fb083c7cf7153ade26ca6c0238f4f/packages/bookcars-helper/index.ts#L271)
+
+This function is used by **both the frontend and mobile app** to ensure consistent and accurate pricing across all platforms.
+
+It dynamically applies the appropriate price tiers based on:
+- Rental duration (in days and hours)
+- Available pricing fields (hourly, daily, bi-weekly, weekly, monthly)
+- Optional date-based overrides
+
