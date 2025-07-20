@@ -11,10 +11,10 @@
     1. [Default Pricing Calculation](#default-pricing-calculation)  
         1. [Basic Rules](#basic-rules)  
         1. [Examples](#examples)  
-            1. [Example: 10 Hours](#example-1-rental-for-10-hours)  
-            1. [Example: 36 Hours](#example-2-rental-for-36-hours-1-day-and-12-hours)  
-            1. [Example: 10 Days](#example-3-rental-for-10-days)  
-            1. [Example: 42 Days](#example-4-rental-for-42-days)  
+            1. [Example 1: 10 Hours](#example-1-rental-for-10-hours)  
+            1. [Example 2: 36 Hours](#example-2-rental-for-36-hours-1-day-and-12-hours)  
+            1. [Example 3: 10 Days](#example-3-rental-for-10-days)  
+            1. [Example 4: 42 Days](#example-4-rental-for-42-days)  
     1. [Function Reference](#function-reference)  
 
 
@@ -139,8 +139,6 @@ If date-based pricing is disabled, pricing is calculated using the car’s prede
 2. If **HourlyPrice** is not set:  
    `Price = 1 × DailyPrice`
 
----
-
 #### Example 2: Rental for 36 Hours (1 day and 12 hours)
 
 1. If **HourlyPrice** is set:  
@@ -148,8 +146,6 @@ If date-based pricing is disabled, pricing is calculated using the car’s prede
 
 2. If **HourlyPrice** is not set:  
    `Price = 2 × DailyPrice`
-
----
 
 #### Example 3: Rental for 10 Days
 
@@ -161,8 +157,6 @@ If date-based pricing is disabled, pricing is calculated using the car’s prede
 
 3. If no pricing tiers are set:  
    `Price = 10 × DailyPrice`
-
----
 
 #### Example 4: Rental for 42 Days
 
