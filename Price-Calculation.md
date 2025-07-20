@@ -1,7 +1,6 @@
 ## Table of Contents
 
 1. [Pricing Fields](#pricing-fields)  
-    1. [Available Fields](#available-fields)  
 1. [Discounted Prices](#discounted-prices)  
 1. [Date-Based Price Rates](#date-based-price-rates)  
     1. [How to Set](#how-to-set)  
