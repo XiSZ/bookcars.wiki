@@ -7,8 +7,7 @@
     1. [Behavior](#behavior)  
 1. [Price Change Rate](#price-change-rate)  
 1. [Calculation Algorithm](#calculation-algorithm)  
-    1. [Date-Based Price Rates (Calculation)](#date-based-price-rates-calculation)  
-        1. [How It Works](#how-it-works)  
+    1. [Date-Based Price Rates Calculation](#date-based-price-rates-calculation)  
     1. [Default Pricing Calculation](#default-pricing-calculation)  
         1. [Basic Rules](#basic-rules)  
         1. [Examples](#examples)  
@@ -90,7 +89,7 @@ This feature allows flexible pricing adjustments based on supplier preferences.
 
 BookCars supports two modes of pricing calculation:
 
-### Date-Based Price Rates
+### Date-Based Price Rates Calculation
 
 If the **Date-based price rates** option is enabled, pricing is calculated **per day** based on the configured date-specific rates.
 
