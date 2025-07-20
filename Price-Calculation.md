@@ -103,7 +103,7 @@ If the **Date-based price rates** option is enabled, pricing is calculated **per
 3. The matched price is added to the total.
 4. The loop continues until the **booking end date** is reached.
 
-### Default Pricing Calculation (if date-based pricing is disabled)
+### Default Pricing Calculation
 
 If date-based pricing is disabled, pricing is calculated using the car’s predefined pricing tiers.
 
