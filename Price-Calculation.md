@@ -177,7 +177,7 @@ If date-based pricing is disabled, pricing is calculated using the car’s prede
 
 ### Function Reference
 
-This pricing logic is implemented in the following function: [calculatePrice](https://github.com/aelassas/bookcars/blob/5fceeb6a4b96a730deacc8adb3e9bff56574b771/packages/bookcars-helper/index.ts#L271)
+This pricing logic is implemented in the following function: [calculatePrice](https://github.com/aelassas/bookcars/blob/6f2ecb6bfe7911a99d49b53171a1cc2baf0be65d/packages/bookcars-helper/index.ts#L271)
 
 This function is used by **both the frontend and mobile app** to ensure consistent and accurate pricing across all platforms.
 
