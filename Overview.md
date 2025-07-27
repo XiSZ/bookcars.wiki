@@ -48,7 +48,7 @@ Below is the page where the customer can see and manage their notifications.
 
 There are other pages, but these are the main pages of the frontend.
 
----
+
 
 ## Admin Panel
 
@@ -157,6 +157,5 @@ Below are pages where the user can update profile info, change password, and see
 
 </div>
 
----
 
 That's it for the main pages of the mobile app.
