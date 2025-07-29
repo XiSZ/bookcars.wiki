@@ -1,3 +1,4 @@
+<!--
 1. [Overview](https://github.com/aelassas/bookcars/wiki/Overview)  
    1. [Frontend](https://github.com/aelassas/bookcars/wiki/Overview#frontend)  
    1. [Admin Panel](https://github.com/aelassas/bookcars/wiki/Overview#admin-panel)  
@@ -5,8 +6,9 @@
 1. [Why Use BookCars](https://github.com/aelassas/bookcars/wiki/Why-Use-BookCars)  
 1. [Software Architecture](https://github.com/aelassas/bookcars/wiki/Architecture)  
 1. [Advanced Features](https://github.com/aelassas/bookcars/wiki/Advanced-Features)  
-1. [Installing (Self-hosted)](https://github.com/aelassas/bookcars/wiki/Installing-(Self%E2%80%90hosted))  
-1. [Installing (Docker)](https://github.com/aelassas/bookcars/wiki/Installing-(Docker))  
+-->
+1. [Install Guide (Self-hosted)](https://github.com/aelassas/bookcars/wiki/Installing-(Self%E2%80%90hosted))  
+1. [Install Guide (Docker)](https://github.com/aelassas/bookcars/wiki/Installing-(Docker))  
    1. [Docker Image](https://github.com/aelassas/bookcars/wiki/Installing-(Docker)#docker-image)  
    1. [SSL](https://github.com/aelassas/bookcars/wiki/Installing-(Docker)#ssl)  
 1. [Free SSL Setup Guide](https://github.com/aelassas/bookcars/wiki/Free-SSL-Setup-Guide)
