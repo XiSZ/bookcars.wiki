@@ -1,10 +1,10 @@
+1. [Software Architecture](https://github.com/aelassas/bookcars/wiki/Software-Architecture)  
 <!--
 1. [Overview](https://github.com/aelassas/bookcars/wiki/Overview)  
    1. [Frontend](https://github.com/aelassas/bookcars/wiki/Overview#frontend)  
    1. [Admin Panel](https://github.com/aelassas/bookcars/wiki/Overview#admin-panel)  
    1. [Mobile App](https://github.com/aelassas/bookcars/wiki/Overview#mobile-app)  
 1. [Why Use BookCars](https://github.com/aelassas/bookcars/wiki/Why-Use-BookCars)  
-1. [Software Architecture](https://github.com/aelassas/bookcars/wiki/Architecture)  
 1. [Advanced Features](https://github.com/aelassas/bookcars/wiki/Advanced-Features)  
 -->
 1. [Install Guide (Self-hosted)](https://github.com/aelassas/bookcars/wiki/Installing-(Self%E2%80%90hosted))  
