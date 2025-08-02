@@ -16,7 +16,7 @@
 1. [Rental Date and Time Constraints](https://github.com/aelassas/bookcars/wiki/Rental-Date-and-Time-Constraints)  
 1. [Payment Gateways](https://github.com/aelassas/bookcars/wiki/Payment-Gateways)  
 1. [Setup Stripe](https://github.com/aelassas/bookcars/wiki/Setup-Stripe)  
-1. [Social Login Setup](https://github.com/aelassas/bookcars/wiki/Social-Login-Setup)  
+1. [Social Login Setup Guide](https://github.com/aelassas/bookcars/wiki/Social-Login-Setup)  
 1. [Build Mobile App](https://github.com/aelassas/bookcars/wiki/Build-Mobile-App)  
 1. [Demo Database](https://github.com/aelassas/bookcars/wiki/Demo-Database)  
    1. [Windows, Linux and macOS](https://github.com/aelassas/bookcars/wiki/Demo-Database#windows-linux-and-macos)  
