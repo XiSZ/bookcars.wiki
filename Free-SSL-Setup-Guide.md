@@ -59,6 +59,12 @@ server {
 }
 ```
 
+**Important:** Make sure `root` is the same as Let's encrypt `webroot_path`. To get `webroot_path` value, run the following command:
+```
+sudo cat /etc/letsencrypt/renewal/domain.com.conf
+```
+
+
 Then check the configuration and restart NGINX:
 ```bash
 sudo nginx -t
