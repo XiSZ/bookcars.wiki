@@ -6,19 +6,19 @@ This page covers the testing strategy and practices used in BookCars to ensure c
 - Tests cover critical business logic, API endpoints, and utilities.
 - Backend test coverage is maintained above 80% to ensure robust functionality.
 - Coverage reports are automatically uploaded to **Coveralls** and **Codecov**, providing clear visibility of test quality:
-  - Coveralls: [https://coveralls.io/github/aelassas/bookcars?branch=main](https://coveralls.io/github/aelassas/bookcars?branch=main)
-  - Codecov: [https://app.codecov.io/gh/aelassas/bookcars](https://app.codecov.io/gh/aelassas/bookcars)
+  - Coveralls: [https://coveralls.io/github/XiSZ/bookcars?branch=main](https://coveralls.io/github/XiSZ/bookcars?branch=main)
+  - Codecov: [https://app.codecov.io/gh/XiSZ/bookcars](https://app.codecov.io/gh/XiSZ/bookcars)
 
 If coverage upload fails during CI, the workflow still succeeds but the repository owner is notified automatically via email through the creation of a hidden issue on GitHub. This ensures awareness without blocking deployments.
 
-You can find more details about integration tests [here](https://github.com/aelassas/bookcars/wiki/Integration-Tests-and-Coverage).
+You can find more details about integration tests [here](https://github.com/XiSZ/bookcars/wiki/Integration-Tests-and-Coverage).
 
 ## Manual Tests
 
 - Manual testing procedures are documented and used for complex flows or UI interactions that require human verification.
 - Includes exploratory testing and user acceptance tests before major releases.
 
-You can find more details about manual tests [here](https://github.com/aelassas/bookcars/wiki/Manual-Tests).
+You can find more details about manual tests [here](https://github.com/XiSZ/bookcars/wiki/Manual-Tests).
 
 ## Pre-commit Checks with Husky
 
@@ -32,6 +32,7 @@ You can find more details about manual tests [here](https://github.com/aelassas/
 ## Running Tests Locally
 
 To run all tests locally, use:
+
 ```bash
 cd ./backend
 npm run test
@@ -43,4 +44,4 @@ npm run test
 - The CI system runs tests for backend.
 <!-- - Failures block merging to protect the codebase integrity. -->
 
-For more detailed information and guidelines on writing tests, please refer to the [BookCars Contribution Guide](https://github.com/aelassas/bookcars/wiki/Contribution-Guide#testing).
+For more detailed information and guidelines on writing tests, please refer to the [BookCars Contribution Guide](https://github.com/XiSZ/bookcars/wiki/Contribution-Guide#testing).

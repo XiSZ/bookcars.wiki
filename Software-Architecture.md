@@ -6,21 +6,21 @@
 
 ## Table Of Contents
 
-   1. [Overall Architecture](https://github.com/aelassas/bookcars/wiki/Architecture#overall-architecture)
-   1. [Technologies Overview](https://github.com/aelassas/bookcars/wiki/Architecture#technologies-overview)
-   1. [TypeScript Across the Stack](https://github.com/aelassas/bookcars/wiki/Architecture#typescript-across-the-stack)
-   1. [Platform Highlights](https://github.com/aelassas/bookcars/wiki/Architecture#platform-highlights)
-   1. [Backend](https://github.com/aelassas/bookcars/wiki/Architecture#backend)
-   1. [Frontend](https://github.com/aelassas/bookcars/wiki/Architecture#frontend)
-   1. [Admin Panel](https://github.com/aelassas/bookcars/wiki/Architecture#admin-panel)
-   1. [Mobile App](https://github.com/aelassas/bookcars/wiki/Architecture#mobile-app)
-   1. [Shared Packages](https://github.com/aelassas/bookcars/wiki/Architecture#shared-packages)
-   1. [Architecture Principles](https://github.com/aelassas/bookcars/wiki/Architecture#architecture-principles)
-   1. [Docker & Development Environment](https://github.com/aelassas/bookcars/wiki/Architecture#docker--development-environment)
-   1. [Codebase Overview](https://github.com/aelassas/bookcars/wiki/Architecture#codebase-overview)
-   1. [Production Readiness](https://github.com/aelassas/bookcars/wiki/Architecture#-production-readiness)
-   1. [Git Pre-commit Checks with Husky](https://github.com/aelassas/bookcars/wiki/Architecture#git-pre-commit-checks-with-husky)
-   1. [Continuous Integration (CI)](https://github.com/aelassas/bookcars/wiki/Architecture#continuous-integration-ci)
+1.  [Overall Architecture](https://github.com/XiSZ/bookcars/wiki/Architecture#overall-architecture)
+1.  [Technologies Overview](https://github.com/XiSZ/bookcars/wiki/Architecture#technologies-overview)
+1.  [TypeScript Across the Stack](https://github.com/XiSZ/bookcars/wiki/Architecture#typescript-across-the-stack)
+1.  [Platform Highlights](https://github.com/XiSZ/bookcars/wiki/Architecture#platform-highlights)
+1.  [Backend](https://github.com/XiSZ/bookcars/wiki/Architecture#backend)
+1.  [Frontend](https://github.com/XiSZ/bookcars/wiki/Architecture#frontend)
+1.  [Admin Panel](https://github.com/XiSZ/bookcars/wiki/Architecture#admin-panel)
+1.  [Mobile App](https://github.com/XiSZ/bookcars/wiki/Architecture#mobile-app)
+1.  [Shared Packages](https://github.com/XiSZ/bookcars/wiki/Architecture#shared-packages)
+1.  [Architecture Principles](https://github.com/XiSZ/bookcars/wiki/Architecture#architecture-principles)
+1.  [Docker & Development Environment](https://github.com/XiSZ/bookcars/wiki/Architecture#docker--development-environment)
+1.  [Codebase Overview](https://github.com/XiSZ/bookcars/wiki/Architecture#codebase-overview)
+1.  [Production Readiness](https://github.com/XiSZ/bookcars/wiki/Architecture#-production-readiness)
+1.  [Git Pre-commit Checks with Husky](https://github.com/XiSZ/bookcars/wiki/Architecture#git-pre-commit-checks-with-husky)
+1.  [Continuous Integration (CI)](https://github.com/XiSZ/bookcars/wiki/Architecture#continuous-integration-ci)
 
 ## Overall Architecture
 
@@ -43,13 +43,13 @@ By combining modern tools and technologies with a clean modular structure, BookC
 
 ## Technologies Overview
 
-| Component      | Technologies Used                                               |
-|----------------|-----------------------------------------------------------------|
-| Backend    | Node.js, Express.js, MongoDB, JWT, Stripe SDK, PayPal SDK       |
-| Frontend   | React, MUI, Stripe, PayPal, Zod, Vite                           |
-| Admin Panel| React, MUI, Zod, Vite                                           |
-| Mobile App | React Native, Expo, Expo Push Notifications, Firebase, Stripe   |
-| Shared     | TypeScript, ESLint, Husky, Docker                                       |
+| Component   | Technologies Used                                             |
+| ----------- | ------------------------------------------------------------- |
+| Backend     | Node.js, Express.js, MongoDB, JWT, Stripe SDK, PayPal SDK     |
+| Frontend    | React, MUI, Stripe, PayPal, Zod, Vite                         |
+| Admin Panel | React, MUI, Zod, Vite                                         |
+| Mobile App  | React Native, Expo, Expo Push Notifications, Firebase, Stripe |
+| Shared      | TypeScript, ESLint, Husky, Docker                             |
 
 ## Platform Highlights
 
@@ -100,11 +100,13 @@ In addition to core CRUD operations, the backend also handles:
 - Multi-language support through dynamic i18n content
 
 The backend also includes setup scripts for data seeding, environment configuration, and test coverage to streamline development, testing, and deployment.
+
 <!--
 The backend uses a fat controller mvc architecture. It keeps things simple at the beginning by putting most of the logic (including MongoDB queries) directly in the controllers. This approach is common and often used for small projects built with mern stack. As project will grow, it's not ideal. The backend is planned to be refactored into a modular layered architecture with a repository layer for db, a service layer for business logic, controller for http, and a validation layer with zod and express middleware.
 
 For now, there are only integration tests. Once the refactor starts, the tests will be updated and unit tests added for the repository and service layers.
 -->
+
 ### Security
 
 - Uses JWT for user authentication (access & refresh tokens)
@@ -120,6 +122,7 @@ For now, there are only integration tests. Once the refactor starts, the tests w
 - `src/payment/paypal.ts`: PayPal integration
 
 ### Structure
+
 ```
 /backend
 ├── src/
@@ -242,6 +245,7 @@ The Mobile App is built using React Native and Expo, with full support for iOS a
 ## Shared Packages
 
 BookCars uses a monorepo layout with shared packages:
+
 ```
 /packages
 ├── bookcars-types/         # Shared TypeScript interfaces and models
@@ -278,16 +282,17 @@ BookCars provides a Docker-first setup to support a smooth and consistent develo
   - Runs as a containerized NoSQL database.
   - Exposed for local connection (e.g., on localhost:27018).
 - **Mongo Express**
-   - A lightweight web-based MongoDB admin UI.
-   - Accessible at http://localhost:8084.
-   - Lets developers browse collections, documents, and manage data easily.
+  - A lightweight web-based MongoDB admin UI.
+  - Accessible at http://localhost:8084.
+  - Lets developers browse collections, documents, and manage data easily.
 
 Docker Compose manages all services in development mode using a `docker-compose.dev.yml` file.
+
 ```bash
 docker compose -f docker-compose.dev.yml up
 ```
 
-For more information, checkout [Docker documentation](https://github.com/aelassas/bookcars/wiki/Run-from-Source-(Docker)) for development.
+For more information, checkout [Docker documentation](<https://github.com/XiSZ/bookcars/wiki/Run-from-Source-(Docker)>) for development.
 
 ### Production (Build & Deploy)
 
@@ -296,17 +301,19 @@ For more information, checkout [Docker documentation](https://github.com/aelassa
 - Environment variables are injected securely via `.env.docker`.
 
 Docker Compose handles orchestration in production using `docker-compose.yml`.
+
 ```bash
 docker compose -f docker-compose.yml up -d
 ```
 
-For more information, checkout [Docker documentation](https://github.com/aelassas/bookcars/wiki/Installing-(Docker)) for production.
+For more information, checkout [Docker documentation](<https://github.com/XiSZ/bookcars/wiki/Installing-(Docker)>) for production.
 
 ## Codebase Overview
 
 BookCars is a mature, full-featured platform with a large and well-structured codebase. As of now, the repository contains over **120,000 lines of code** across the backend, frontend, admin panel, mobile app, shared packages, and test suites.
 
 This scale reflects:
+
 - Deep feature coverage across all platforms
 - Extensive use of modular components
 - Comprehensive TypeScript type safety
@@ -336,11 +343,11 @@ To maintain high code quality and consistency across the project, **BookCars** u
 
 ### Checks Performed
 
-| Check        | Description                                                                 |
-|--------------|-----------------------------------------------------------------------------|
-| `lint`       | Runs ESLint to catch style violations and code quality issues              |
-| `typeCheck`  | Ensures type safety using the TypeScript compiler                          |
-| `sizeCheck`  | Prevents committing unusually large files that may affect performance       |
+| Check       | Description                                                           |
+| ----------- | --------------------------------------------------------------------- |
+| `lint`      | Runs ESLint to catch style violations and code quality issues         |
+| `typeCheck` | Ensures type safety using the TypeScript compiler                     |
+| `sizeCheck` | Prevents committing unusually large files that may affect performance |
 
 These checks are enforced for all codebases — backend, frontend, admin panel, and mobile app.
 
@@ -354,6 +361,7 @@ These checks are enforced for all codebases — backend, frontend, admin panel, 
 ### Pre-commit Script
 
 The logic for these checks is implemented in a custom script located at:
+
 ```
 /pre-commit.js
 ```
@@ -368,6 +376,7 @@ This script:
 ### Manual Execution
 
 You can manually run the checks using:
+
 ```
 npm run pre-commit
 ```
@@ -381,6 +390,7 @@ The script intelligently detects whether it’s running inside Docker and adjust
 ### Husky Setup
 
 The Husky hook is defined in:
+
 ```
 /.husky/pre-commit
 ```
@@ -399,10 +409,11 @@ BookCars uses **GitHub Actions** for automated Continuous Integration (CI), ensu
 
 ### Build Workflow
 
-- **File:** [.github/workflows/build.yml](https://github.com/aelassas/bookcars/blob/main/.github/workflows/build.yml)
+- **File:** [.github/workflows/build.yml](https://github.com/XiSZ/bookcars/blob/main/.github/workflows/build.yml)
 - **Purpose:** Builds all packages and apps in the monorepo to ensure there are no runtime or dependency errors.
 
 **What it does:**
+
 - Installs dependencies
 - Builds shared packages and each app (backend, frontend, admin panel, mobile)
 - Verifies successful compilation
@@ -411,10 +422,11 @@ This workflow helps maintain consistency and guarantees that the entire project 
 
 ### Test Workflow
 
-- **File:** [.github/workflows/test.yml](https://github.com/aelassas/bookcars/blob/main/.github/workflows/test.yml)
+- **File:** [.github/workflows/test.yml](https://github.com/XiSZ/bookcars/blob/main/.github/workflows/test.yml)
 - **Purpose:** Runs all integration tests using Jest.
 
 **What it does:**
+
 - Installs dependencies
 - Runs Jest test suites
 - Generates and reports test coverage
@@ -423,8 +435,8 @@ This workflow ensures that new commits do not break existing functionality and t
 
 BookCars ensures that the **backend test coverage remains consistently above 80%**, providing strong guarantees for API correctness and stability. Coverage reports are automatically uploaded to:
 
-- [📊 Coveralls](https://coveralls.io/github/aelassas/bookcars?branch=main)
-- [📈 Codecov](https://app.codecov.io/gh/aelassas/bookcars)
+- [📊 Coveralls](https://coveralls.io/github/XiSZ/bookcars?branch=main)
+- [📈 Codecov](https://app.codecov.io/gh/XiSZ/bookcars)
 
 These platforms provide detailed insights into tested and untested code paths and highlight coverage trends. This encourages contributors to write meaningful tests and maintain a high standard across the codebase.
 

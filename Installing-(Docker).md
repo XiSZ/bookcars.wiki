@@ -5,10 +5,13 @@ BookCars can run in a Docker container on Linux and Docker Desktop for Windows o
 This section describes how to build BookCars Docker image and run it in a Docker container.
 
 1. Clone BookCars repo:
+
 ```bash
-git clone https://github.com/aelassas/bookcars.git
+git clone https://github.com/XiSZ/bookcars.git
 ```
+
 2. Create `./backend/.env.docker` file with the following content:
+
 ```env
 # General
 NODE_ENV=production
@@ -97,6 +100,7 @@ BC_SENTRY_TRACES_SAMPLE_RATE=1.0 # Tracing sample rate: 1.0 = 100%, 0.1 = 10%, 0
 ```
 
 Set the following options:
+
 ```env
 BC_DB_URI=mongodb://admin:admin@mongo:27017/bookcars?authSource=admin&appName=bookcars
 BC_COOKIE_SECRET=COOKIE_SECRET
@@ -112,15 +116,16 @@ BC_FRONTEND_HOST=http://localhost/
 BC_RECAPTCHA_SECRET=RECAPTCHA_SECRET
 ```
 
-If you want to use MongoDB Atlas, put you MongoDB Atlas URI in `BC_DB_URI` otherwise replace the second `admin` in `BC_DB_URI` with your MongoDB password. Replace `JWT_SECRET` with a secret token. Finally, set the SMTP options. SMTP options are necessary for sign up. You can use [sendgrid](https://sendgrid.com/) or any other transactional email provider. 
+If you want to use MongoDB Atlas, put you MongoDB Atlas URI in `BC_DB_URI` otherwise replace the second `admin` in `BC_DB_URI` with your MongoDB password. Replace `JWT_SECRET` with a secret token. Finally, set the SMTP options. SMTP options are necessary for sign up. You can use [sendgrid](https://sendgrid.com/) or any other transactional email provider.
 
-If you choose sendgrid, create an account on [sendgrid.com](https://sendgrid.com/), login and go to the dashboard. On the left panel, click on **Email API**, then on **Integration Guide**. Then, choose **SMTP Relay** and follow the steps. You will be prompted to create an API Key. Once you create the API Key and verify the smtp relay, copy the API key in `BC_SMTP_PASS` in *./backend/.env*. Sendgrid's free plan allows to send up to 100 emails/day. If you need to send more than 100 emails/day, switch to a paid plan or choose another transactional email provider.
+If you choose sendgrid, create an account on [sendgrid.com](https://sendgrid.com/), login and go to the dashboard. On the left panel, click on **Email API**, then on **Integration Guide**. Then, choose **SMTP Relay** and follow the steps. You will be prompted to create an API Key. Once you create the API Key and verify the smtp relay, copy the API key in `BC_SMTP_PASS` in _./backend/.env_. Sendgrid's free plan allows to send up to 100 emails/day. If you need to send more than 100 emails/day, switch to a paid plan or choose another transactional email provider.
 
 `COOKIE_SECRET` and `JWT_SECRET` should at least be 32 characters long, but the longer the better. You can use an online password generator and set the password length to 32 or longer.
 
 `BC_TIMEZONE` is used for cenverting dates from UTC to local time in emails. Must be a valid [TZ idenfidier](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones). Default is UTC.
 
 The following settings are very important and if they are not set properly, authentication won't work:
+
 ```env
 BC_AUTH_COOKIE_DOMAIN=localhost
 BC_ADMIN_HOST=http://localhost:3001/
@@ -131,12 +136,14 @@ Replace `localhost` with an IP or FQDN. That is if you access the admin panel fr
 
 Leave `localhost` if you want to test locally.
 
-If you want to enable push notifications in the mobile app, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Build-Mobile-App#configuration) and set the following option:
+If you want to enable push notifications in the mobile app, follow these [instructions](https://github.com/XiSZ/bookcars/wiki/Build-Mobile-App#configuration) and set the following option:
+
 ```env
 BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 ```
 
-If you want to enable stripe payment gateway, sign up for a [stripe](https://stripe.com/) account, fill the forms and save the publishable key and the secret key from stripe dashboard. Then, set the secret key in the following option in *api/.env*:
+If you want to enable stripe payment gateway, sign up for a [stripe](https://stripe.com/) account, fill the forms and save the publishable key and the secret key from stripe dashboard. Then, set the secret key in the following option in _api/.env_:
+
 ```env
 BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
 ```
@@ -145,35 +152,40 @@ Don't expose stripe secret key on a website or embed it in a mobile application.
 
 In stripe, all accounts have a total of four API keys by default-two for test mode and two for live mode:
 
-* **Test mode secret key**: Use this key to authenticate requests on your server when in test mode. By default, you can use this key to perform any API request without restriction.
-* **Test mode publishable key**: Use this key for testing purposes in your web or mobile app’s client-side code.
-* **Live mode secret key**: Use this key to authenticate requests on your server when in live mode. By default, you can use this key to perform any API request without restriction.
-* **Live mode publishable key**: Use this key, when you’re ready to launch your app, in your web or mobile app’s client-side code.
+- **Test mode secret key**: Use this key to authenticate requests on your server when in test mode. By default, you can use this key to perform any API request without restriction.
+- **Test mode publishable key**: Use this key for testing purposes in your web or mobile app’s client-side code.
+- **Live mode secret key**: Use this key to authenticate requests on your server when in live mode. By default, you can use this key to perform any API request without restriction.
+- **Live mode publishable key**: Use this key, when you’re ready to launch your app, in your web or mobile app’s client-side code.
 
 Use only your test API keys for testing. This ensures that you don't accidentally modify your live customers or charges.
 
 If you want to use PayPal payment gateway instead of Stripe, you need to set:
+
 ```env
 BC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 BC_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
 ```
 
 If you want to test PayPal in sandbox mode, leave:
+
 ```env
 BC_PAYPAL_SANDBOX=true
 ```
 
 If you want to test PayPal in [production mode](https://developer.paypal.com/api/rest/production/), set:
+
 ```env
 BC_PAYPAL_SANDBOX=false
 ```
 
 If you want to use Google reCAPTCHA on the frontend, you need to set:
+
 ```env
 BC_RECAPTCHA_SECRET=RECAPTCHA_SECRET
 ```
 
 3. Create `./admin/.env.docker` file with the following content:
+
 ```env
 VITE_NODE_ENV=production
 VITE_BC_API_HOST=http://localhost:4002
@@ -209,6 +221,7 @@ VITE_BC_RECAPTCHA_SITE_KEY=GOOGLE_RECAPTCHA_SITE_KEY
 ```
 
 Set the following options:
+
 ```env
 VITE_BC_API_HOST=http://localhost:4002
 VITE_BC_CDN_USERS=http://localhost:4002/cdn/bookcars/users
@@ -226,6 +239,7 @@ VITE_BC_CDN_TEMP_LICENSES=http://localhost:4002/cdn/bookcars/temp/licenses
 If you want to change pagination mode, change `VITE_BC_PAGINATION_MODE` option. You can choose between `classic` or `infinite_scroll`. This option defaults to `classic`. If you choose `classic`, you will get a classic pagination with next and previous buttons on desktop and infinite scroll on mobile. If you choose `infinite_scroll`, you will get infinite scroll on desktop and mobile.
 
 4. Create `./frontend/.env.docker` file with the following content:
+
 ```env
 VITE_NODE_ENV=production
 VITE_BC_API_HOST=http://localhost:4002
@@ -269,6 +283,7 @@ VITE_BC_MAP_ZOOM=5 # Default map zoom
 ```
 
 Set the following options:
+
 ```env
 VITE_BC_API_HOST=http://localhost:4002
 VITE_BC_CDN_USERS=http://localhost:4002/cdn/bookcars/users
@@ -300,24 +315,29 @@ If you want to change pagination mode, change `VITE_BC_PAGINATION_MODE` option.
 reCAPTCHA is by default disabled on the frontend. If you want to enable it, you have to set `VITE_BC_RECAPTCHA_ENABLED` to `true` and `VITE_BC_RECAPTCHA_SITE_KEY` to Google reCAPTCHA site key.
 
 Emails sent from the contact form are sent to:
+
 ```env
 VITE_BC_CONTACT_EMAIL=info@bookcars.ma
 ```
 
 If you want to enable Google Analytics, set the following options:
+
 ```env
 VITE_BC_GOOGLE_ANALYTICS_ENABLED=true
 VITE_BC_GOOGLE_ANALYTICS_ID=G-XXXXXXXXXX
 ```
 
 If you want to use PayPal payment gateway instead of Stripe, you need to set this:
+
 ```env
 VITE_BC_PAYMENT_GATEWAY=PayPal # Stripe or PayPal
 VITE_BC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 ```
+
 You can find PayPal client id in [PayPal Developer Dashboard](https://developer.paypal.com/dashboard).
 
 5. Open `./docker-compose.yml` and set MongoDB password:
+
 ```yaml
 services:
   mongo:
@@ -347,7 +367,7 @@ services:
       - mongo
 
   bc-backend:
-    build: 
+    build:
       context: .
       dockerfile: ./backend/Dockerfile
     env_file: ./backend/.env.docker
@@ -361,7 +381,7 @@ services:
       - backend_logs:/bookcars/backend/logs
 
   bc-admin:
-    build: 
+    build:
       context: .
       dockerfile: ./admin/Dockerfile
     depends_on:
@@ -370,7 +390,7 @@ services:
       - 3001:3001
 
   bc-frontend:
-    build: 
+    build:
       context: .
       dockerfile: ./frontend/Dockerfile
     depends_on:
@@ -391,32 +411,38 @@ volumes:
 If you want to use MongoDB Atlas, remove `mongo` container. Otherwise, replace `admin` with the password that you have set in `BC_DB_URI` in `./backend/.env.docker`.
 
 6. Build and run docker image:
+
 ```bash
 docker compose up
 ```
 
 To run the compose in background, add the `-d` option with the command:
+
 ```bash
 docker compose up -d
 ```
 
 If you want to rebuild, use the following command:
+
 ```bash
 docker compose up --build --force-recreate --no-deps bc-backend bc-admin bc-frontend
 ```
 
 If you want to rebuild without cache, use the following commands:
+
 ```bash
 docker compose build --no-cache bc-backend bc-admin bc-frontend
 docker compose up
 ```
 
 If you want to check the logs of the containers for troubleshooting, use the following command:
+
 ```
 docker compose logs
 ```
 
 That's it! You can access the services:
+
 - Frontend: http://localhost:8080
 - Admin Panel: http://localhost:3001
 - Backend Server: http://localhost:4002
@@ -425,20 +451,22 @@ That's it! You can access the services:
 If you run BookCars for the first time, you'll start from an empty database. An admin user is automatically created with the email provided in `BC_ADMIN_EMAIL` in `backend/.env.docker` and `B00kC4r5` as password. Change the password once you login to the admin panel.
 
 Then, do the following:
-* Go to the suppliers page and create one or multiple suppliers
-* Go to the locations page and create one or multiple locations
-* Go to the cars page and create one or multiple cars
-* Go to the frontend, sign up, choose a car and checkout. 
+
+- Go to the suppliers page and create one or multiple suppliers
+- Go to the locations page and create one or multiple locations
+- Go to the cars page and create one or multiple cars
+- Go to the frontend, sign up, choose a car and checkout.
 
 Finally, you will see bookings listed in the backend dashboard.
 
-You can use the [demo database](https://github.com/aelassas/bookcars/wiki/Demo-Database) if you want to.
+You can use the [demo database](https://github.com/XiSZ/bookcars/wiki/Demo-Database) if you want to.
 
 Below are Docker configuration files:
-* Backend Server: [Dockerfile](https://github.com/aelassas/bookcars/blob/main/backend/Dockerfile)
-* Admin Panel: [Dockerfile](https://github.com/aelassas/bookcars/blob/main/admin/Dockerfile)
-* Frontend: [Dockerfile](https://github.com/aelassas/bookcars/blob/main/frontend/Dockerfile)
-* BookCars: [docker-compose.yml](https://github.com/aelassas/bookcars/blob/main/docker-compose.yml)
+
+- Backend Server: [Dockerfile](https://github.com/XiSZ/bookcars/blob/main/backend/Dockerfile)
+- Admin Panel: [Dockerfile](https://github.com/XiSZ/bookcars/blob/main/admin/Dockerfile)
+- Frontend: [Dockerfile](https://github.com/XiSZ/bookcars/blob/main/frontend/Dockerfile)
+- BookCars: [docker-compose.yml](https://github.com/XiSZ/bookcars/blob/main/docker-compose.yml)
 
 That's it. You can explore the other pages in the backend and the frontend.
 
@@ -451,7 +479,9 @@ Copy your private key `bookcars.key` and your certificate `bookcars.crt` in `./`
 `bookcars.key` will be loaded as `/etc/ssl/bookcars.key` and `bookcars.crt` will be loaded as `/etc/ssl/bookcars.crt` in `./docker-compose.yml`.
 
 ### Backend
+
 For the API, update `./backend/.env.docker` as follows to enable SSL:
+
 ```env
 BC_HTTPS=true
 BC_PRIVATE_KEY=/etc/ssl/bookcars.key
@@ -463,7 +493,9 @@ BC_FRONTEND_HOST=http://localhost:8080/
 Replace `http://localhost` with `https://<fqdn>`.
 
 ### Admin Panel
+
 For the backend, update the following options in `./backend/.env.docker`:
+
 ```env
 VITE_BC_API_HOST=http://localhost:4002
 VITE_BC_CDN_USERS=http://localhost:4002/cdn/bookcars/users
@@ -481,6 +513,7 @@ VITE_BC_CDN_TEMP_LICENSES=http://localhost:4002/cdn/bookcars/temp/licenses
 Replace `http://localhost` with `https://<fqdn>:4002`.
 
 Then, update `./admin/nginx.conf` as follows to enable SSL:
+
 ```nginx
 server {
     listen 3001 ssl;
@@ -504,7 +537,9 @@ server {
 ```
 
 ### Frontend
+
 For the frontend, update the following options in `./frontend/.env.docker`:
+
 ```env
 VITE_BC_API_HOST=http://localhost:4002
 VITE_BC_CDN_USERS=http://localhost:4002/cdn/bookcars/users
@@ -517,6 +552,7 @@ VITE_BC_CDN_TEMP_LICENSES=http://localhost:4002/cdn/bookcars/temp/licenses
 Replace `http://localhost` with `https://<fqdn>:4002`.
 
 Then, update `./frontend/nginx.conf` as follows to enable SSL:
+
 ```nginx
 server {
     listen 80;
@@ -546,7 +582,9 @@ server {
 ```
 
 ### docker-compose.yml
+
 Update `./docker-compose.yml` to load your private key `bookcars.key` and your certificate `bookcars.crt`, and add the port 443 to the frontend as follows:
+
 ```yaml
 services:
   mongo:
@@ -578,7 +616,7 @@ services:
       - mongo
 
   bc-backend:
-    build: 
+    build:
       context: .
       dockerfile: ./backend/Dockerfile
     env_file: ./backend/.env.docker
@@ -593,7 +631,7 @@ services:
       - ./bookcars.crt:/etc/ssl/bookcars.crt
 
   bc-backend:
-    build: 
+    build:
       context: .
       dockerfile: ./backend/Dockerfile
     depends_on:
@@ -605,7 +643,7 @@ services:
       - ./bookcars.crt:/etc/ssl/bookcars.crt
 
   bc-frontend:
-    build: 
+    build:
       context: .
       dockerfile: ./frontend/Dockerfile
     depends_on:
@@ -625,6 +663,7 @@ volumes:
 ```
 
 Rebuild and run Docker image:
+
 ```bash
 docker compose build --no-cache api backend frontend
 docker compose up

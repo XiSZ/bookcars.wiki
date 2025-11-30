@@ -1,6 +1,6 @@
 BookCars is cross-platform and can run and be installed on Windows, Linux and macOS.
 
-Before we begin, make sure you have at least 1GB of SWAP memory on your server. You can add it with this [script](https://github.com/aelassas/bookcars/blob/main/__scripts/swap.sh). If you add SWAP memory, you can use your own MongoDB server by installing [MongoDB Community Edition](https://www.mongodb.com/docs/manual/tutorial/install-mongodb-on-ubuntu/).
+Before we begin, make sure you have at least 1GB of SWAP memory on your server. You can add it with this [script](https://github.com/XiSZ/bookcars/blob/main/__scripts/swap.sh). If you add SWAP memory, you can use your own MongoDB server by installing [MongoDB Community Edition](https://www.mongodb.com/docs/manual/tutorial/install-mongodb-on-ubuntu/).
 
 Below are the installation instructions on Linux.
 
@@ -50,23 +50,27 @@ sudo systemctl status mongod.service
 ## Instructions
 
 1. Clone BookCars repo:
+
 ```
 cd /opt
-sudo git clone https://github.com/aelassas/bookcars.git
+sudo git clone https://github.com/XiSZ/bookcars.git
 ```
 
 2. Add permissions:
+
 ```
 sudo chown -R $USER:$USER /opt/bookcars
 sudo chmod -R +x /opt/bookcars/__scripts
 ```
 
 3. Create deployment shortcut:
+
 ```
 sudo ln -s /opt/bookcars/__scripts/bc-deploy.sh /usr/local/bin/bc-deploy
 ```
 
 4. Create BookCars service:
+
 ```
 sudo cp /opt/bookcars/__services/bookcars.service /etc/systemd/system
 sudo systemctl enable bookcars.service
@@ -162,6 +166,7 @@ BC_SENTRY_TRACES_SAMPLE_RATE=1.0 # Tracing sample rate: 1.0 = 100%, 0.1 = 10%, 0
 ```
 
 Set the following options:
+
 ```env
 BC_DB_URI=mongodb://admin:PASSWORD@127.0.0.1:27017/bookcars?authSource=admin&appName=bookcars
 BC_COOKIE_SECRET=COOKIE_SECRET
@@ -179,7 +184,7 @@ BC_RECAPTCHA_SECRET=RECAPTCHA_SECRET
 BC_TIMEZONE=UTC
 ```
 
-If you want to use MongoDB Atlas, put you MongoDB Atlas URI in `BC_DB_URI` otherwise replace `PASSWORD` in `BC_DB_URI` with your MongoDB password. Replace `JWT_SECRET` with a secret token. 
+If you want to use MongoDB Atlas, put you MongoDB Atlas URI in `BC_DB_URI` otherwise replace `PASSWORD` in `BC_DB_URI` with your MongoDB password. Replace `JWT_SECRET` with a secret token.
 
 Finally, set the SMTP options. SMTP options are necessary for sign up. You can use [brevo](https://www.brevo.com/products/transactional-email/) or any other transactional email provider.
 
@@ -202,17 +207,18 @@ If you choose sendgrid, create an account on [sendgrid.com](https://sendgrid.com
 Make sure the following environment variables are correctly configured in your `backend/.env` file. These settings are essential for authentication to work properly. If any of them are misconfigured, login and session handling may fail.
 
 ```env
-BC_AUTH_COOKIE_DOMAIN=localhost  
-BC_ADMIN_HOST=http://localhost:3001/  
+BC_AUTH_COOKIE_DOMAIN=localhost
+BC_ADMIN_HOST=http://localhost:3001/
 BC_FRONTEND_HOST=http://localhost/
 ```
 
 Replace `localhost` with your actual domain name.
 
 For example, if your admin panel is accessible at `https://admin.domain.com/`, set the variables as follows:
+
 ```env
-BC_ADMIN_HOST=https://admin.domain.com/  
-BC_FRONTEND_HOST=https://domain.com/  
+BC_ADMIN_HOST=https://admin.domain.com/
+BC_FRONTEND_HOST=https://domain.com/
 BC_AUTH_COOKIE_DOMAIN=domain.com
 ```
 
@@ -221,12 +227,14 @@ BC_AUTH_COOKIE_DOMAIN=domain.com
 - `BC_AUTH_COOKIE_DOMAIN` should be a top-level domain (e.g., `domain.com`) — not a subdomain — to allow cookie sharing between the admin panel and frontend.
 - Use HTTPS in production environments (e.g., `https://admin.domain.com/`, `https://domain.com/`).
 
-If you want to enable push notifications in the mobile app, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Build-Mobile-App#configuration) and set the following option:
+If you want to enable push notifications in the mobile app, follow these [instructions](https://github.com/XiSZ/bookcars/wiki/Build-Mobile-App#configuration) and set the following option:
+
 ```env
 BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 ```
 
-If you want to use stripe payment gateway, sign up for a [stripe](https://stripe.com/) account, fill the forms and save the publishable key and the secret key from stripe dashboard. Then, set the secret key in the following option in *backend/.env*:
+If you want to use stripe payment gateway, sign up for a [stripe](https://stripe.com/) account, fill the forms and save the publishable key and the secret key from stripe dashboard. Then, set the secret key in the following option in _backend/.env_:
+
 ```env
 BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
 ```
@@ -235,30 +243,34 @@ Don't expose stripe secret key on a website or embed it in a mobile application.
 
 In stripe, all accounts have a total of four API keys by default-two for test mode and two for live mode:
 
-* **Test mode secret key**: Use this key to authenticate requests on your server when in test mode. By default, you can use this key to perform any API request without restriction.
-* **Test mode publishable key**: Use this key for testing purposes in your web or mobile app’s client-side code.
-* **Live mode secret key**: Use this key to authenticate requests on your server when in live mode. By default, you can use this key to perform any API request without restriction.
-* **Live mode publishable key**: Use this key, when you’re ready to launch your app, in your web or mobile app’s client-side code.
+- **Test mode secret key**: Use this key to authenticate requests on your server when in test mode. By default, you can use this key to perform any API request without restriction.
+- **Test mode publishable key**: Use this key for testing purposes in your web or mobile app’s client-side code.
+- **Live mode secret key**: Use this key to authenticate requests on your server when in live mode. By default, you can use this key to perform any API request without restriction.
+- **Live mode publishable key**: Use this key, when you’re ready to launch your app, in your web or mobile app’s client-side code.
 
 Use only your test API keys for testing. This ensures that you don't accidentally modify your live customers or charges.
 
 If you want to use PayPal payment gateway instead of Stripe, you need to set:
+
 ```env
 BC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 BC_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
 ```
 
 If you want to test PayPal in sandbox mode, leave:
+
 ```env
 BC_PAYPAL_SANDBOX=true
 ```
 
 If you want to test PayPal in [production mode](https://developer.paypal.com/api/rest/production/), set:
+
 ```env
 BC_PAYPAL_SANDBOX=false
 ```
 
 If you want to enable HTTPS, you have to set the following options:
+
 ```env
 BC_HTTPS=true
 BC_PRIVATE_KEY=/etc/ssl/bookcars.com.key
@@ -266,11 +278,13 @@ BC_CERTIFICATE=/etc/ssl/bookcars.com.crt
 ```
 
 If you want to use Google reCAPTCHA on the frontend, you need to set:
+
 ```env
 BC_RECAPTCHA_SECRET=RECAPTCHA_SECRET
 ```
 
 6. Create `/opt/bookcars/admin/.env` file with the following content:
+
 ```env
 VITE_NODE_ENV=production
 VITE_BC_API_HOST=http://localhost:4002
@@ -306,6 +320,7 @@ VITE_BC_RECAPTCHA_SITE_KEY=GOOGLE_RECAPTCHA_SITE_KEY
 ```
 
 Set the following options:
+
 ```env
 VITE_BC_API_HOST=http://localhost:4002
 VITE_BC_CDN_USERS=http://localhost:4002/cdn/bookcars/users
@@ -325,6 +340,7 @@ Replace `localhost` with your domain.
 `VITE_BC_PAGINATION_MODE`: You can choose between `classic` or `infinite_scroll`. This option defaults to `classic`. If you choose `classic`, you will get a classic pagination with next and previous buttons on desktop and infinite scroll on mobile. If you choose `infinite_scroll`, you will get infinite scroll on desktop and mobile.
 
 7. Create `/opt/bookcars/frontend/.env` file with the following content:
+
 ```env
 VITE_NODE_ENV=production
 VITE_BC_API_HOST=http://localhost:4002
@@ -369,6 +385,7 @@ VITE_BC_MAP_ZOOM=5 # Default map zoom
 ```
 
 Set the following options:
+
 ```env
 VITE_BC_API_HOST=http://localhost:4002
 VITE_BC_CDN_USERS=http://localhost:4002/cdn/bookcars/users
@@ -395,24 +412,29 @@ If you want to enable stripe payment gateway, set stripe publishable key in `VIT
 reCAPTCHA is by default disabled. If you want to enable it, you have to set `VITE_BC_RECAPTCHA_ENABLED` to `true` and `VITE_BC_RECAPTCHA_SITE_KEY` to Google reCAPTCHA site key.
 
 Emails sent from the contact form are sent to:
+
 ```
 VITE_BC_CONTACT_EMAIL=info@bookcars.ma
 ```
 
 If you want to enable Google Analytics, set the following options:
+
 ```env
 VITE_BC_GOOGLE_ANALYTICS_ENABLED=true
 VITE_BC_GOOGLE_ANALYTICS_ID=G-XXXXXXXXXX
 ```
 
 If you want to use PayPal payment gateway instead of Stripe, you need to set this:
+
 ```env
 VITE_BC_PAYMENT_GATEWAY=PayPal # Stripe or PayPal
 VITE_BC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 ```
+
 You can find PayPal client id in [PayPal Developer Dashboard](https://developer.paypal.com/dashboard).
 
 8. If you want to use the mobile app, create `mobile/.env` file with the following content:
+
 ```env
 BC_API_HOST=https://bookcars.ma:4002
 BC_DEFAULT_LANGUAGE=en
@@ -441,6 +463,7 @@ BC_MIN_RENTAL_HOURS=1 # Minimum rental duration in hours between pick up and dro
 ```
 
 Set the following options:
+
 ```env
 BC_API_HOST=https://bookcars.ma:4002
 BC_CDN_USERS=https://bookcars.ma:4002/cdn/bookcars/users
@@ -465,18 +488,20 @@ If you want to enable stripe payment gateway, set stripe publishable key in `BC_
 `BC_STRIPE_CURRENCY_CODE` is the three-letter ISO 4217 alphabetic currency code, e.g. "USD" or "EUR". Required for Stripe payments. Must be a supported currency: https://docs.stripe.com/currencies
 
 9. Configure NGINX:
+
 ```
 sudo nano /etc/nginx/sites-available/default
 ```
 
 Change the configuration as follows for the frontend:
+
 ```nginx
 server {
     root /var/www/bookcars/frontend;
     #listen 443 http2 ssl default_server;
     listen 80 default_server;
     server_name domain.com;
-    
+
     #ssl_certificate_key /etc/ssl/bookcars.com.key;
     #ssl_certificate /etc/ssl/bookcars.com.pem;
 
@@ -498,6 +523,7 @@ server {
 ```
 
 If you want to enable SSL, uncomment and set these lines:
+
 ```
 #listen 443 http2 ssl default_server;
 #ssl_certificate_key /etc/ssl/bookcars.com.key;
@@ -505,6 +531,7 @@ If you want to enable SSL, uncomment and set these lines:
 ```
 
 Add the following configuration for the admin panel:
+
 ```nginx
 server {
     root /var/www/bookcars/admin;
@@ -529,10 +556,13 @@ server {
     }
 }
 ```
+
 <!--
 Create `/var/www/cdn/bookcars` folder and add full access permissions to the user who is running BookCars API on `/var/www/cdn/bookcars`.
 -->
+
 If you want to enable SSL, uncomment and set these lines:
+
 ```
 #listen 3001 http2 ssl default_server;
 #ssl_certificate_key /etc/ssl/bookcars.com.key;
@@ -541,6 +571,7 @@ If you want to enable SSL, uncomment and set these lines:
 ```
 
 Then, check NGINX configuration and restart NGINX service:
+
 ```
 sudo nginx -t
 sudo systemctl restart nginx.service
@@ -548,6 +579,7 @@ sudo systemctl status nginx.service
 ```
 
 10. enable firewall and open BookCars ports:
+
 ```
 sudo ufw enable
 sudo ufw allow 4002/tcp
@@ -558,6 +590,7 @@ sudo ufw allow 27017/tcp
 ```
 
 11. Start bookcars service:
+
 ```
 cd /opt/bookcars/backend
 npm install
@@ -577,42 +610,52 @@ tail -f /var/log/bookcars.log
 ```
 
 Or this one:
+
 ```
 sudo journalctl -xfu bookcars.service
 ```
 
 Or by opening this file:
+
 ```
 tail -f /opt/bookcars/backend/logs/all.log
 ```
 
 Error logs are written in:
+
 ```
 tail -f /opt/bookcars/backend/logs/error.log
 ```
 
 12. Deploy BookCars:
+
 ```
 bc-deploy all
 ```
+
 BookCars admin panel is accessible on port 3001 and the frontend is accessible on port 80.
 
 If you want to install BookCars on a VPS with small amount of RAM, you may encounter memory issues while running `bc-deploy all`. In that case, you need to proceed as follow:
 
-* Run `bc-deploy backend` to install and run the backend server.
-* On your desktop PC, set up `frontend/.env` as described previously, then run the following commands from `frontend` folder:
+- Run `bc-deploy backend` to install and run the backend server.
+- On your desktop PC, set up `frontend/.env` as described previously, then run the following commands from `frontend` folder:
+
 ```shell
 npm install --force
 npm run build
 ```
-* Copy the content of `frontend/build` from your desktop PC to `/var/www/bookcars/frontend` on your VPS.
-* On your desktop PC, set up `admin/.env` as described previously, then run the following commands from `admin` folder:
+
+- Copy the content of `frontend/build` from your desktop PC to `/var/www/bookcars/frontend` on your VPS.
+- On your desktop PC, set up `admin/.env` as described previously, then run the following commands from `admin` folder:
+
 ```shell
 npm install --force
 npm run build
 ```
-* Copy the content of `admin/build` from your desktop PC to `/var/www/bookcars/admin` on your VPS.
-* Restart NGINX:
+
+- Copy the content of `admin/build` from your desktop PC to `/var/www/bookcars/admin` on your VPS.
+- Restart NGINX:
+
 ```shell
 sudo rm -rf /var/cache/nginx
 sudo systemctl restart nginx
@@ -620,6 +663,7 @@ sudo systemctl status nginx
 ```
 
 13. If you don't want to use the demo database, create an admin user by running the following command from `backend` to create admin user:
+
 ```
 npm run setup
 ```
@@ -627,33 +671,39 @@ npm run setup
 It will create an admin user with the email provided in `BC_ADMIN_EMAIL` in `backend/.env` and `B00kC4r5` as password. Change the password once you log in to admin panel.
 
 To delete the admin user with the email provided in `BC_ADMIN_EMAIL`, run the following command from `backend`:
+
 ```
 npm run reset
 ```
 
 If you want to deploy the backend only, run the following command:
+
 ```
 bc-deploy backend
 ```
 
 If you want to deploy the frontend only, run the following command:
+
 ```
 bc-deploy frontend
 ```
 
 If you want to deploy the admin panel only, run the following command:
+
 ```
 bc-deploy admin
 ```
 
 If you want to deploy the admin panel and the frontend only, run the following command:
+
 ```
 bc-deploy ui
 ```
 
 If you want to deploy the backend, the admin panel and the frontend, run the following command:
+
 ```
 bc-deploy all
 ```
 
-To change the currency, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Change-Currency).
+To change the currency, follow these [instructions](https://github.com/XiSZ/bookcars/wiki/Change-Currency).

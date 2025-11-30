@@ -2,36 +2,40 @@
 
 To build BookCars mobile app, you need to have the following tools installed on your machine:
 
-* [Node.js LTS release](https://nodejs.org/en/)
-* [Git](https://git-scm.com/)
-* [eas-cli](https://expo.dev/eas)
+- [Node.js LTS release](https://nodejs.org/en/)
+- [Git](https://git-scm.com/)
+- [eas-cli](https://expo.dev/eas)
 
 Install eas-cli with the following command:
+
 ```
 npm i -g eas-cli
 ```
 
 # Configuration
 
-* You need to download the [google-services.json](https://docs.expo.dev/push-notifications/push-notifications-setup/#android) file and place it in *./mobile* root directory for push notifications. Otherwise, the mobile app won't build. Don't forget to set Firebase Server key in [expo.dev](https://expo.dev) > Credentials >  Service Credentials > Google Cloud Messaging Token as stated in the documentation.
+- You need to download the [google-services.json](https://docs.expo.dev/push-notifications/push-notifications-setup/#android) file and place it in _./mobile_ root directory for push notifications. Otherwise, the mobile app won't build. Don't forget to set Firebase Server key in [expo.dev](https://expo.dev) > Credentials > Service Credentials > Google Cloud Messaging Token as stated in the documentation.
 
-* If you don't have an Expo [account](https://expo.dev), you'll need to create one to build BookCars mobile app.
+- If you don't have an Expo [account](https://expo.dev), you'll need to create one to build BookCars mobile app.
 
-* Go to [expo.dev](https://expo.dev), Click on *Pojects* then *Create a Project*. Set *BookCars* as project name and click on *Create*.
+- Go to [expo.dev](https://expo.dev), Click on _Pojects_ then _Create a Project_. Set _BookCars_ as project name and click on _Create_.
 
-* Go to *BookCars* project and copy the **project ID**. Open *./mobile/app.json* and paste the **project ID** in **extra.eas.projectId**. Change **owner** field as well (use your expo.dev login).
+- Go to _BookCars_ project and copy the **project ID**. Open _./mobile/app.json_ and paste the **project ID** in **extra.eas.projectId**. Change **owner** field as well (use your expo.dev login).
 
-* Go to *./mobile* folder and run the following command to login to expo:
+- Go to _./mobile_ folder and run the following command to login to expo:
+
 ```
 npx expo login
 ```
 
-* Create an Expo Access Token from [expo.dev](https://expo.dev) (Account Settings > Access Tokens) and set api/.env BC_EXPO_ACCESS_TOKEN setting:
+- Create an Expo Access Token from [expo.dev](https://expo.dev) (Account Settings > Access Tokens) and set api/.env BC_EXPO_ACCESS_TOKEN setting:
+
 ```
 BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 ```
 
-* Create `mobile/.env` file with the following content:
+- Create `mobile/.env` file with the following content:
+
 ```
 BC_API_HOST=https://bookcars.ma:4002
 BC_DEFAULT_LANGUAGE=en
@@ -60,6 +64,7 @@ BC_MIN_RENTAL_HOURS=1 # Minimum rental duration in hours between pick up and dro
 ```
 
 Set the following options:
+
 ```
 BC_API_HOST=https://bookcars.ma:4002
 BC_CDN_USERS=https://bookcars.ma/cdn/bookcars/users
@@ -86,17 +91,20 @@ If you want to use BookCars mobile app on production, you should use HTTPS in Bo
 
 # Instructions
 
-* Clone the source down to your machine:
+- Clone the source down to your machine:
+
 ```
-git clone https://github.com/aelassas/bookcars.git
+git clone https://github.com/XiSZ/bookcars.git
 ```
 
-* Go to mobile folder:
+- Go to mobile folder:
+
 ```
 cd ./mobile
 ```
 
-* Run the following command
+- Run the following command
+
 ```
 npm install
 ```
@@ -104,7 +112,9 @@ npm install
 ## Android
 
 ### EAS Build
+
 To build BookCars Android app with EAS Build hosted service, run the following command:
+
 ```
 npm run build:android
 ```
@@ -114,9 +124,11 @@ npm run build:android
 macOS or Linux are required for local build. For Windows, you should use EAS Build.
 
 You need to install Android Studio, openjdk-17, and set `ANDROID_HOME` and `JAVA_HOME` environment variables. Then, run the following command:
+
 ```
 npm run build:android:local
 ```
+
 On macOS, if you face some issues regrading local build, try to set `ANDROID_HOME` and `JAVA_HOME` environment variables in ./mobile/eas.json as follow:
 
 ```js
@@ -167,6 +179,7 @@ You need a paid Apple Developer account to build the iOS app for both EAS builds
 ### EAS Build
 
 To build BookCars iOS app, run the following command:
+
 ```
 npm run build:ios
 ```
@@ -176,6 +189,7 @@ npm run build:ios
 You need to install fastlane and CocoaPods on macOS.
 
 To build BookCars iOS app locally, run the following command:
+
 ```
 npm run build:ios:local
 ```

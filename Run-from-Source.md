@@ -5,10 +5,13 @@ Below are the instructions to run BookCars from source code.
 1. Install [git](https://github.com/git-guides/install-git), [Node.js](https://github.com/nodesource/distributions/blob/master/README.md#debinstall), [MongoDB](https://www.mongodb.com/docs/manual/tutorial/install-mongodb-on-ubuntu/) and [mongosh](https://www.mongodb.com/docs/mongodb-shell/install/). If you want to use [MongoDB Atlas](https://www.mongodb.com/atlas/database), you can skip installing and configuring MongoDB.
 
 2. Configure MongoDB:
+
 ```
 mongosh
 ```
+
 Create admin user:
+
 ```
 db = db.getSiblingDB('admin')
 db.createUser({ user: "admin", pwd: "PASSWORD", roles:["root"]})
@@ -17,6 +20,7 @@ db.createUser({ user: "admin", pwd: "PASSWORD", roles:["root"]})
 Replace `PASSWORD` with a strong password.
 
 Secure MongoDB by changing mongod.conf as follows:
+
 ```
 net:
   port: 27017
@@ -31,8 +35,9 @@ Restart MongoDB service.
 # Instructions
 
 1. Clone BookCars repo:
+
 ```
-git clone https://github.com/aelassas/bookcars.git
+git clone https://github.com/XiSZ/bookcars.git
 ```
 
 2. Create `backend/.env` file with the following content:
@@ -125,6 +130,7 @@ BC_SENTRY_TRACES_SAMPLE_RATE=1.0 # Tracing sample rate: 1.0 = 100%, 0.1 = 10%, 0
 ```
 
 On Windows, create `C:\inetpub\wwwroot\cdn` folder and add full access right to current user then update the following settings with these values:
+
 ```env
 BC_CDN_ROOT=C:\inetpub\wwwroot\cdn
 BC_CDN_USERS=C:\inetpub\wwwroot\cdn\bookcars\users
@@ -137,6 +143,7 @@ BC_TIMEZONE=UTC
 ```
 
 Then, set the following options:
+
 ```env
 BC_DB_URI=mongodb://admin:PASSWORD@127.0.0.1:27017/bookcars?authSource=admin&appName=bookcars
 BC_COOKIE_SECRET=COOKIE_SECRET
@@ -148,20 +155,22 @@ BC_SMTP_PASS=PASSWORD
 BC_SMTP_FROM=admin@bookcars.ma
 ```
 
-If you want to use MongoDB Atlas, put you MongoDB Atlas URI in `BC_DB_URI` otherwise replace `PASSWORD` in `BC_DB_URI` with your MongoDB password. Replace `JWT_SECRET` with a secret token. Finally, set the SMTP options. SMTP options are necessary for sign up. You can use [sendgrid](https://sendgrid.com/) or any other transactional email provider. 
+If you want to use MongoDB Atlas, put you MongoDB Atlas URI in `BC_DB_URI` otherwise replace `PASSWORD` in `BC_DB_URI` with your MongoDB password. Replace `JWT_SECRET` with a secret token. Finally, set the SMTP options. SMTP options are necessary for sign up. You can use [sendgrid](https://sendgrid.com/) or any other transactional email provider.
 
-If you choose sendgrid, create an account on [sendgrid.com](https://sendgrid.com/), login and go to the dashboard. On the left panel, click on **Email API**, then on **Integration Guide**. Then, choose **SMTP Relay** and follow the steps. You will be prompted to create an API Key. Once you create the API Key and verify the smtp relay, copy the API key in `BC_SMTP_PASS` in *./backend/.env*. Sendgrid's free plan allows to send up to 100 emails/day. If you need to send more than 100 emails/day, switch to a paid plan or choose another transactional email provider.
+If you choose sendgrid, create an account on [sendgrid.com](https://sendgrid.com/), login and go to the dashboard. On the left panel, click on **Email API**, then on **Integration Guide**. Then, choose **SMTP Relay** and follow the steps. You will be prompted to create an API Key. Once you create the API Key and verify the smtp relay, copy the API key in `BC_SMTP_PASS` in _./backend/.env_. Sendgrid's free plan allows to send up to 100 emails/day. If you need to send more than 100 emails/day, switch to a paid plan or choose another transactional email provider.
 
 `COOKIE_SECRET` and `JWT_SECRET` should at least be 32 characters long, but the longer the better. You can use an online password generator and set the password length to 32 or longer.
 
 `BC_TIMEZONE` is used for cenverting dates from UTC to local time in emails. Must be a valid [TZ idenfidier](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones). Default is UTC.
 
-If you want to enable push notifications in the mobile app, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Build-Mobile-App#configuration) and set the following option:
+If you want to enable push notifications in the mobile app, follow these [instructions](https://github.com/XiSZ/bookcars/wiki/Build-Mobile-App#configuration) and set the following option:
+
 ```env
 BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 ```
 
-If you want to enable stripe payment gateway, sign up for a [stripe](https://stripe.com/) account, fill the forms and save the publishable key and the secret key from stripe dashboard. Then, set the secret key in the following option in *backend/.env*:
+If you want to enable stripe payment gateway, sign up for a [stripe](https://stripe.com/) account, fill the forms and save the publishable key and the secret key from stripe dashboard. Then, set the secret key in the following option in _backend/.env_:
+
 ```env
 BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
 ```
@@ -171,27 +180,32 @@ Don't expose stripe secret key on a website or embed it in a mobile application.
 Use only your test API keys for testing. This ensures that you don&#39;t accidentally modify your live customers or charges.
 
 If you want to use PayPal payment gateway instead of Stripe, you need to set:
+
 ```env
 BC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 BC_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
 ```
 
 If you want to test PayPal in sandbox mode, leave:
+
 ```env
 BC_PAYPAL_SANDBOX=true
 ```
 
 If you want to test PayPal in [production mode](https://developer.paypal.com/api/rest/production/), set:
+
 ```env
 BC_PAYPAL_SANDBOX=false
 ```
 
 If you want to use Google reCAPTCHA on the frontend, you need to set:
+
 ```env
 BC_RECAPTCHA_SECRET=RECAPTCHA_SECRET
 ```
 
 Run the backend:
+
 ```bash
 cd ./backend
 npm install
@@ -200,6 +214,7 @@ npm run dev
 ```
 
 3. Create `admin/.env` file with the following content:
+
 ```env
 VITE_NODE_ENV=development
 VITE_PORT=3001
@@ -237,6 +252,7 @@ VITE_BC_RECAPTCHA_SITE_KEY=GOOGLE_RECAPTCHA_SITE_KEY
 `VITE_BC_PAGINATION_MODE`: You can choose between `classic` or `infinite_scroll`. This option defaults to `classic`. If you choose `classic`, you will get a classic pager with next and previous buttons on desktop and infinite scroll on mobile. If you choose `infinite_scroll`, you will get infinite scroll on desktop and mobile.
 
 Run the admin panel:
+
 ```bash
 cd ./admin
 npm install --force
@@ -244,6 +260,7 @@ npm run dev
 ```
 
 4. Create `frontend/.env` file with the following content:
+
 ```env
 VITE_PORT=3002
 VITE_NODE_ENV=development
@@ -295,13 +312,16 @@ If you want to enable stripe payment gateway, set stripe publishable key in `VIT
 reCAPTCHA is by default disabled. If you want to enable it, you have to set `VITE_BC_RECAPTCHA_ENABLED` to `true` and `VITE_BC_RECAPTCHA_SITE_KEY` to Google reCAPTCHA site key.
 
 If you want to use PayPal payment gateway instead of Stripe, you need to set this:
+
 ```env
 VITE_BC_PAYMENT_GATEWAY=PayPal # Stripe or PayPal
 VITE_BC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 ```
+
 You can find PayPal client id in [PayPal Developer Dashboard](https://developer.paypal.com/dashboard).
 
 Run the frontend:
+
 ```bash
 cd ./frontend
 npm install --force
@@ -309,6 +329,7 @@ npm run dev
 ```
 
 5. If you want to run the mobile app, create `mobile/.env` file with the following content:
+
 ```env
 BC_API_HOST=https://bookcars.ma:4002
 BC_DEFAULT_LANGUAGE=en
@@ -334,6 +355,7 @@ BC_DEPOSIT_FILTER_VALUE_3=750
 ```
 
 Set the following options:
+
 ```env
 BC_API_HOST=https://bookcars.ma:4002
 BC_CDN_USERS=https://bookcars.ma:4002/cdn/bookcars/users
@@ -346,15 +368,15 @@ You need to replace `https://bookcars.ma` with an IP or hostname.
 
 If you want to enable stripe payment gateway, set stripe publishable key in `BC_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe dashboard. Use stripe in test mode.
 
-
 6. Configure http://localhost:4002/cdn
 
-* On Windows, create`C:\inetpub\wwwroot\cdn\bookcars` folder and add full access permissions to the user who is running BookCars API on `C:\inetpub\wwwroot\cdn`.
-* On Linux, create `/var/www/cdn` folder and add full access permissions to the user who is running BookCars API on `/var/www/cdn`.
+- On Windows, create`C:\inetpub\wwwroot\cdn\bookcars` folder and add full access permissions to the user who is running BookCars API on `C:\inetpub\wwwroot\cdn`.
+- On Linux, create `/var/www/cdn` folder and add full access permissions to the user who is running BookCars API on `/var/www/cdn`.
 <!--
+
 7. Create an admin user from http://localhost:3001/sign-up
--->
-7. To run the mobile app simply download Expo app on your device and run the following commands from ./mobile folder:
+   -->
+8. To run the mobile app simply download Expo app on your device and run the following commands from ./mobile folder:
 
 ```bash
 npm install
@@ -363,6 +385,6 @@ npm start
 
 You need to download the [google-services.json](https://docs.expo.dev/push-notifications/using-fcm/) file and place it in ./mobile root directory for push notifications.
 
-You can find detailed instructions about running the mobile app [here](https://github.com/aelassas/bookcars/wiki/Run-mobile-app).
+You can find detailed instructions about running the mobile app [here](https://github.com/XiSZ/bookcars/wiki/Run-mobile-app).
 
-To change the currency, follow these [instructions](https://github.com/aelassas/bookcars/wiki/Change-Currency).
+To change the currency, follow these [instructions](https://github.com/XiSZ/bookcars/wiki/Change-Currency).

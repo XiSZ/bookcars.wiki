@@ -2,11 +2,11 @@ Here you can find a list of questions and answers relating to BookCars.
 
 ## Is BookCars free to use, or are certain features restricted?
 
-BookCars is free and open source. BookCars is licensed under the [MIT License](https://github.com/aelassas/bookcars/blob/main/LICENSE). The license is permissive. This means that you have lots of permission and few restrictions. You have permission to use the code, to modify it, to publish it, make something with it and sell it, etc.
+BookCars is free and open source. BookCars is licensed under the [MIT License](https://github.com/XiSZ/bookcars/blob/main/LICENSE). The license is permissive. This means that you have lots of permission and few restrictions. You have permission to use the code, to modify it, to publish it, make something with it and sell it, etc.
 
 There are no locked or restricted features. If you deploy BookCars on your server, you can access all features available.
 
-On demo links provided on GitHub, some features are locked. If you want to unlock these features, contact the [project owner](https://github.com/aelassas) by email (requires login).
+On demo links provided on GitHub, some features are locked. If you want to unlock these features, contact the [project owner](https://github.com/XiSZ) by email (requires login).
 
 ## Can people use BookCars for commercial needs? Any licensing caveats?
 
@@ -14,17 +14,18 @@ BookCars is licensed under the MIT License, which means you can absolutely use i
 
 You can:
 
-* Use it in commercial and proprietary products
-* Modify and adapt the code as you need
-* Distribute your modified or original version
-* Use it privately or publicly
+- Use it in commercial and proprietary products
+- Modify and adapt the code as you need
+- Distribute your modified or original version
+- Use it privately or publicly
 
 Caveats:
 
-* You must include the original license and copyright notice in your distribution
-* There is no warranty—you use it at your own risk (this clause protects open-source maintainers from liability while allowing users full freedom to use the software)
+- You must include the original license and copyright notice in your distribution
+- There is no warranty—you use it at your own risk (this clause protects open-source maintainers from liability while allowing users full freedom to use the software)
 
 There are no other restrictions. It's a very permissive and business-friendly license.
+
 <!--
 ##  Is it normal that even when the car is booked for a certain period of time, another person can still reserve it?
 
@@ -45,31 +46,33 @@ This option helps manage car availability more easily based on rental policy.
 
 BookCars allows admins to configure rules that control how rental date and time selections behave across the platform. These settings help ensure cars are not booked with unrealistic timeframes or outside of operating hours.
 
-#### Location  
+#### Location
+
 **Admin Panel → Settings → Rental Settings**
 
 #### Example Use Case
 
 If the business operates between 09:00 and 19:00, and needs to be at least 2 hours in future for pick up, and a minimum rental duration of 24 hours, the settings would look like:
 
-| Setting | Value |
-|--------|---------|
-| Minimum required time in hours before pick-up | 2 |
-| Minimum rental duration in hours between pick up and drop off | 24 |
-| Minimum allowed hour for pickup and drop-off | 9 |
-| Maximum allowed hour for pickup and drop-off | 19 |
+| Setting                                                       | Value |
+| ------------------------------------------------------------- | ----- |
+| Minimum required time in hours before pick-up                 | 2     |
+| Minimum rental duration in hours between pick up and drop off | 24    |
+| Minimum allowed hour for pickup and drop-off                  | 9     |
+| Maximum allowed hour for pickup and drop-off                  | 19    |
 
-You can find more information about these settings [here](https://github.com/aelassas/bookcars/wiki/Rental-Date-and-Time-Configuration).
+You can find more information about these settings [here](https://github.com/XiSZ/bookcars/wiki/Rental-Date-and-Time-Configuration).
 
 ## Is there a link to make donations?
 
-Yes, of course. You can donate through [GitHub Sponsorship](https://github.com/sponsors/aelassas) (one-time or monthly), [PayPal](https://www.paypal.me/aelassaspp), or [Buy Me a Coffee](https://buymeacoffee.com/aelassas). Even a simple star on the [GitHub repository](https://github.com/aelassas/bookcars) helps spread the word and is greatly appreciated.
+Yes, of course. You can donate through [GitHub Sponsorship](https://github.com/sponsors/XiSZ) (one-time or monthly), [PayPal](https://www.paypal.me/XiSZpp), or [Buy Me a Coffee](https://buymeacoffee.com/XiSZ). Even a simple star on the [GitHub repository](https://github.com/XiSZ/bookcars) helps spread the word and is greatly appreciated.
 
 ## How can I hide suppliers from the frontend?
 
 `VITE_BC_HIDE_SUPPLIERS` setting allows to toggle supplier visibility in the frontend.
 
-To hide suppliers from the frontend, simply set it to `true` in *frontend/.env*:
+To hide suppliers from the frontend, simply set it to `true` in _frontend/.env_:
+
 ```env
 VITE_BC_HIDE_SUPPLIERS=true
 ```
@@ -78,27 +81,29 @@ Then re-run the frontend if you are in a development environment or redeploy the
 
 ## How Do I Set Minimum Rental Days for a Supplier?
 
-You can set the **minimum rental days** for a supplier from the **Supplier** page in the admin dashboard. This setting ensures that customers can only book rentals that meet or exceed the specified minimum rental period. 
+You can set the **minimum rental days** for a supplier from the **Supplier** page in the admin dashboard. This setting ensures that customers can only book rentals that meet or exceed the specified minimum rental period.
 
-If the **minimum rental days** for a supplier is set to **3**, only rental periods of **3 days or more** will be allowed. Rental searches with a duration **less than 3 days** will not display available vehicles from that supplier.  
+If the **minimum rental days** for a supplier is set to **3**, only rental periods of **3 days or more** will be allowed. Rental searches with a duration **less than 3 days** will not display available vehicles from that supplier.
 
-### Example:  
-- Minimum Rental Days: `3`  
-- Customer searches for a 2-day rental: No results will be shown.  
-- Customer searches for a 3-day or longer rental: Available vehicles will be displayed.  
+### Example:
 
-## How Can I Enable *Pay at Counter* and *Pay Deposit* Checkout Options?
+- Minimum Rental Days: `3`
+- Customer searches for a 2-day rental: No results will be shown.
+- Customer searches for a 3-day or longer rental: Available vehicles will be displayed.
 
-To enable the **Pay at Counter** and **Pay Deposit** checkout options, follow these steps:  
+## How Can I Enable _Pay at Counter_ and _Pay Deposit_ Checkout Options?
 
-1. Go to the **Supplier** page in the **Admin Dashboard**.  
-2. Locate the option **"Authorize Payment Later"**.  
-3. Toggle this option **ON** to allow customers to:  
-   - **Pay at Counter** (pay the full amount in person).  
-   - **Pay Deposit** (pay a partial amount upfront and the rest later).  
+To enable the **Pay at Counter** and **Pay Deposit** checkout options, follow these steps:
 
-### Important Note:  
-- If **"Authorize Payment Later"** is **disabled**, only the **Pay in Full Online** option will be available at checkout.  
+1. Go to the **Supplier** page in the **Admin Dashboard**.
+2. Locate the option **"Authorize Payment Later"**.
+3. Toggle this option **ON** to allow customers to:
+   - **Pay at Counter** (pay the full amount in person).
+   - **Pay Deposit** (pay a partial amount upfront and the rest later).
+
+### Important Note:
+
+- If **"Authorize Payment Later"** is **disabled**, only the **Pay in Full Online** option will be available at checkout.
 
 This feature gives suppliers flexibility in how they handle payments, allowing customers to choose their preferred payment method.
 
@@ -120,10 +125,10 @@ To receive email notifications, ensure that the **"Enable Email Notifications"**
 
 To show bank details to suppliers, follow these steps:
 
-1. **Login as admin** to the admin dashboard.  
-2. Click on your avatar in the top right corner, then select **Settings**.  
-3. Navigate to the **Bank Details** section.  
-4. Add your bank details and enable the **Show Bank Details Page** option.  
+1. **Login as admin** to the admin dashboard.
+2. Click on your avatar in the top right corner, then select **Settings**.
+3. Navigate to the **Bank Details** section.
+4. Add your bank details and enable the **Show Bank Details Page** option.
 
 Once enabled, a new menu item called **Bank Details** will appear in the navbar, allowing suppliers to view the bank details.
 
@@ -131,7 +136,7 @@ Only admins can edit bank details.
 
 ## How do I set a price change rate for a supplier?
 
-Check out this [doc](https://github.com/aelassas/bookcars/wiki/Price-Calculation#price-change-rate) to set a price change rate for a supplier.
+Check out this [doc](https://github.com/XiSZ/bookcars/wiki/Price-Calculation#price-change-rate) to set a price change rate for a supplier.
 
 ## How do I set up brevo as email provider?
 
@@ -170,6 +175,7 @@ sudo systemctl restart bookcars.service
 ## How to create admin account?
 
 If you don't want to use the demo database, create an admin user by running the following command from `backend` to create admin user:
+
 ```bash
 npm run setup
 ```
@@ -177,10 +183,11 @@ npm run setup
 It will create an admin user with the email provided in `BC_ADMIN_EMAIL` in `backend/.env` and `B00kC4r5` as password. Change the password once you log in to admin panel.
 
 To delete the admin user with the email provided in `BC_ADMIN_EMAIL`, run the following command from `backend`:
+
 ```bash
 npm run reset
 ```
 
 ## I want to make changes to BookCars but still get updates from the main repository. How can I do that?
 
-You can [fork the repository](https://github.com/aelassas/bookcars), make your changes, and keep your version in sync with the main repository by following the [Fork, Customize, and Sync](https://github.com/aelassas/bookcars/wiki/Fork,-Customize,-and-Sync) guide.
+You can [fork the repository](https://github.com/XiSZ/bookcars), make your changes, and keep your version in sync with the main repository by following the [Fork, Customize, and Sync](https://github.com/XiSZ/bookcars/wiki/Fork,-Customize,-and-Sync) guide.

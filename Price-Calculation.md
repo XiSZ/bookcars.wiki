@@ -1,40 +1,39 @@
 ## Table of Contents
 
-1. [Pricing Fields](#pricing-fields)  
-1. [Discounted Prices](#discounted-prices)  
-1. [Date-Based Price Rates](#date-based-price-rates)  
-    1. [How to Set](#how-to-set)  
-    1. [Behavior](#behavior)  
-1. [Price Change Rate](#price-change-rate)  
-1. [Calculation Algorithm](#calculation-algorithm)  
-    1. [Date-Based Price Rates Calculation](#date-based-price-rates-calculation)  
-    1. [Default Pricing Calculation](#default-pricing-calculation)  
-        1. [Basic Rules](#basic-rules)  
-        1. [Examples](#examples)  
-            1. [Example 1: 10 Hours](#example-1-rental-for-10-hours)  
-            1. [Example 2: 36 Hours](#example-2-rental-for-36-hours-1-day-and-12-hours)  
-            1. [Example 3: 10 Days](#example-3-rental-for-10-days)  
-            1. [Example 4: 42 Days](#example-4-rental-for-42-days)  
-    1. [Function Reference](#function-reference)  
-
+1. [Pricing Fields](#pricing-fields)
+1. [Discounted Prices](#discounted-prices)
+1. [Date-Based Price Rates](#date-based-price-rates)
+   1. [How to Set](#how-to-set)
+   1. [Behavior](#behavior)
+1. [Price Change Rate](#price-change-rate)
+1. [Calculation Algorithm](#calculation-algorithm)
+   1. [Date-Based Price Rates Calculation](#date-based-price-rates-calculation)
+   1. [Default Pricing Calculation](#default-pricing-calculation)
+      1. [Basic Rules](#basic-rules)
+      1. [Examples](#examples)
+         1. [Example 1: 10 Hours](#example-1-rental-for-10-hours)
+         1. [Example 2: 36 Hours](#example-2-rental-for-36-hours-1-day-and-12-hours)
+         1. [Example 3: 10 Days](#example-3-rental-for-10-days)
+         1. [Example 4: 42 Days](#example-4-rental-for-42-days)
+   1. [Function Reference](#function-reference)
 
 ## Pricing Fields
 
 Each car in BookCars supports a set of flexible pricing fields to accommodate different rental durations and discount strategies.
 
-| Field                         | Duration       | Required | Description                                      |
-|------------------------------|----------------|----------|--------------------------------------------------|
-| **Daily Price**              | 1 day          | ✅ Yes   | Base daily rental price                          |
-| **Discounted Daily Price**   | 1 day          | ❌ No    | Reduced daily rate                               |
-| **Hourly Price**             | 1 hour         | ❌ No    | Base price for hourly rentals                    |
-| **Discounted Hourly Price**  | 1 hour         | ❌ No    | Reduced hourly rate                              |
-| **Bi-Weekly Price**          | 3 days         | ❌ No    | Price for a 3-day rental block                   |
-| **Discounted Bi-Weekly Price**| 3 days        | ❌ No    | Reduced price for a 3-day rental block           |
-| **Weekly Price**             | 7 days         | ❌ No    | Price for a 7-day rental                         |
-| **Discounted Weekly Price**  | 7 days         | ❌ No    | Reduced weekly price                             |
-| **Monthly Price**            | 30 days        | ❌ No    | Price for a 30-day rental                        |
-| **Discounted Monthly Price** | 30 days        | ❌ No    | Reduced monthly price                            |
-| **Date-Based Price Rates**   | Custom dates   | ❌ No    | Overrides daily pricing for specific date ranges |
+| Field                          | Duration     | Required | Description                                      |
+| ------------------------------ | ------------ | -------- | ------------------------------------------------ |
+| **Daily Price**                | 1 day        | ✅ Yes   | Base daily rental price                          |
+| **Discounted Daily Price**     | 1 day        | ❌ No    | Reduced daily rate                               |
+| **Hourly Price**               | 1 hour       | ❌ No    | Base price for hourly rentals                    |
+| **Discounted Hourly Price**    | 1 hour       | ❌ No    | Reduced hourly rate                              |
+| **Bi-Weekly Price**            | 3 days       | ❌ No    | Price for a 3-day rental block                   |
+| **Discounted Bi-Weekly Price** | 3 days       | ❌ No    | Reduced price for a 3-day rental block           |
+| **Weekly Price**               | 7 days       | ❌ No    | Price for a 7-day rental                         |
+| **Discounted Weekly Price**    | 7 days       | ❌ No    | Reduced weekly price                             |
+| **Monthly Price**              | 30 days      | ❌ No    | Price for a 30-day rental                        |
+| **Discounted Monthly Price**   | 30 days      | ❌ No    | Reduced monthly price                            |
+| **Date-Based Price Rates**     | Custom dates | ❌ No    | Overrides daily pricing for specific date ranges |
 
 **Only Daily Price is required.** All other pricing fields are optional.
 
@@ -177,11 +176,12 @@ If date-based pricing is disabled, pricing is calculated using the car’s prede
 
 ### Function Reference
 
-This pricing logic is implemented in the following function: [calculatePrice](https://github.com/aelassas/bookcars/blob/394737148ada811a7807caad99b4b2f56ce34b11/packages/bookcars-helper/index.ts#L271)
+This pricing logic is implemented in the following function: [calculatePrice](https://github.com/XiSZ/bookcars/blob/394737148ada811a7807caad99b4b2f56ce34b11/packages/bookcars-helper/index.ts#L271)
 
 This function is used by **both the frontend and mobile app** to ensure consistent and accurate pricing across all platforms.
 
 It dynamically applies the appropriate price tiers based on:
+
 - Rental duration (in days and hours)
 - Available pricing fields (hourly, daily, bi-weekly, weekly, monthly)
 - Optional date-based overrides

@@ -1,19 +1,21 @@
 # Prerequisites
 
-* If you don't have an Expo [account](https://expo.dev), you'll need to create one.
+- If you don't have an Expo [account](https://expo.dev), you'll need to create one.
 
-* Go to ./mobile folder and run the following command to login to expo:
+- Go to ./mobile folder and run the following command to login to expo:
+
 ```
 npx expo login
 ```
 
-* Go to [expo.dev](https://expo.dev), Click on *Pojects* then *Create a Project*. Set *BookCars* as project name and click on *Create*.
+- Go to [expo.dev](https://expo.dev), Click on _Pojects_ then _Create a Project_. Set _BookCars_ as project name and click on _Create_.
 
-* Go to *BookCars* project and copy the **project ID**. Open *./mobile/app.json* and paste the **project ID** in **extra.eas.projectId**.
+- Go to _BookCars_ project and copy the **project ID**. Open _./mobile/app.json_ and paste the **project ID** in **extra.eas.projectId**.
 
 # Instructions
 
 To run the mobile app, create `./mobile/.env` file with the following content:
+
 ```
 BC_API_HOST=https://bookcars.ma:4002
 BC_DEFAULT_LANGUAGE=en
@@ -42,6 +44,7 @@ BC_MIN_RENTAL_HOURS=1 # Minimum rental duration in hours between pick up and dro
 ```
 
 Set the following options:
+
 ```
 BC_API_HOST=https://bookcars.ma:4002
 BC_CDN_USERS=https://bookcars.ma/cdn/bookcars/users
@@ -62,7 +65,7 @@ If you want to enable stripe payment gateway, set stripe publishable key in `BC_
 
 `BC_BASE_CURRENCY` is the three-letter ISO 4217 alphabetic currency code, e.g. "USD" or "EUR". Required for Stripe payments. Must be a supported currency: https://docs.stripe.com/currencies
 
-Install the demo database by following these [instructions](https://github.com/aelassas/bookcars/wiki/Demo-Database).
+Install the demo database by following these [instructions](https://github.com/XiSZ/bookcars/wiki/Demo-Database).
 
 <!--
 Configure http://localhost/cdn
@@ -74,7 +77,7 @@ On Linux, install NGINX and update `/etc/nginx/sites-enabled/default` as follows
 server {
     listen 80 default_server;
     server_name _;
-    
+
     ...
 
     location /cdn {
@@ -86,15 +89,17 @@ server {
 Create `/var/www/cdn/bookcars` folder add full access permissions to the user who is running BookCars API on `/var/www/cdn/bookcars`.
 -->
 
-Configure `./backend` by following these [instructions](https://github.com/aelassas/bookcars/wiki/Run-from-Code).
+Configure `./backend` by following these [instructions](https://github.com/XiSZ/bookcars/wiki/Run-from-Code).
 
 Run `./backend` with the following command:
+
 ```
 cd ./backend
 npm run dev
 ```
 
 Run the mobile app by simply installing Expo app on your device from App Store/Play Store and running the following commands from `./mobile` folder:
+
 ```
 cd ./mobile
 npm install
@@ -109,4 +114,4 @@ If you want to enable BookCars push notifications, Download [google-services.jso
 
 # Run iOS App
 
-To run iOS App on macOS, follow the steps in https://github.com/aelassas/bookcars/blob/main/mobile/ios.sh
+To run iOS App on macOS, follow the steps in https://github.com/XiSZ/bookcars/blob/main/mobile/ios.sh

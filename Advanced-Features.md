@@ -1,9 +1,10 @@
 ## Table Of Contents
-   1. [Security Practices](https://github.com/aelassas/bookcars/wiki/Advanced-Features#security-practices)
-   1. [Monitoring & Logging](https://github.com/aelassas/bookcars/wiki/Advanced-Features#monitoring--logging)
-   1. [Deployment & Hosting](https://github.com/aelassas/bookcars/wiki/Advanced-Features#deployment--hosting)
-   1. [Extensibility & Customization](https://github.com/aelassas/bookcars/wiki/Advanced-Features#extensibility--customization)
-   1. [Analytics & Tracking](https://github.com/aelassas/bookcars/wiki/Advanced-Features#analytics--tracking)
+
+1.  [Security Practices](https://github.com/XiSZ/bookcars/wiki/Advanced-Features#security-practices)
+1.  [Monitoring & Logging](https://github.com/XiSZ/bookcars/wiki/Advanced-Features#monitoring--logging)
+1.  [Deployment & Hosting](https://github.com/XiSZ/bookcars/wiki/Advanced-Features#deployment--hosting)
+1.  [Extensibility & Customization](https://github.com/XiSZ/bookcars/wiki/Advanced-Features#extensibility--customization)
+1.  [Analytics & Tracking](https://github.com/XiSZ/bookcars/wiki/Advanced-Features#analytics--tracking)
 
 ## Security Practices
 
@@ -29,15 +30,14 @@ Logging and debugging are vital for observability and diagnostics:
 
 - **Backend Logging**: Uses Winston, a flexible and extensible logging library that supports multiple transports (console, file, remote).
 - **MongoDB Debug Mode**: Can be enabled in `backend/.env` to trace database operations:
-  
+
 ```env
 BC_DB_DEBUG=true
 ```
 
-You can find more details about logging [here](https://github.com/aelassas/bookcars/wiki/Logs).
+You can find more details about logging [here](https://github.com/XiSZ/bookcars/wiki/Logs).
 
-BookCars supports error monitoring through Sentry (https://sentry.io), which captures runtime exceptions and performance metrics. This is useful for diagnosing backend issues in production or staging environments. You can find more details [here](https://github.com/aelassas/bookcars/wiki/Setup-Sentry).
-
+BookCars supports error monitoring through Sentry (https://sentry.io), which captures runtime exceptions and performance metrics. This is useful for diagnosing backend issues in production or staging environments. You can find more details [here](https://github.com/XiSZ/bookcars/wiki/Setup-Sentry).
 
 ## Deployment & Hosting
 
@@ -48,17 +48,17 @@ BookCars supports multiple deployment strategies:
 - **Static File Delivery**: Uses Express to serve frontend static assets.
 - **Environment Configuration**:
   - All environments (development, staging, production) are configured via `.env` files.
-  - Self-hosted Deployment instructions and required variables are documented [here](https://github.com/aelassas/bookcars/wiki/Installing-(Self%E2%80%90hosted)).
-  - Docker Deployment instructions and required variables are documented [here](https://github.com/aelassas/bookcars/wiki/Installing-(Docker)).
+  - Self-hosted Deployment instructions and required variables are documented [here](<https://github.com/XiSZ/bookcars/wiki/Installing-(Self%E2%80%90hosted)>).
+  - Docker Deployment instructions and required variables are documented [here](<https://github.com/XiSZ/bookcars/wiki/Installing-(Docker)>).
 
 ## Extensibility & Customization
 
 BookCars is highly configurable and easy to customize:
 
 - **Language Support**:
-  - Add new translations by following this [guide](https://github.com/aelassas/bookcars/wiki/Add-New-Language).
+  - Add new translations by following this [guide](https://github.com/XiSZ/bookcars/wiki/Add-New-Language).
 - **Currency Support**:
-  - Add support for more currencies by following this [guide](https://github.com/aelassas/bookcars/wiki/Add-New-Currency)
+  - Add support for more currencies by following this [guide](https://github.com/XiSZ/bookcars/wiki/Add-New-Currency)
 - **Modular Design**:
   - Shared packages and isolated features make customization seamless across mobile, web, and admin interfaces.
 
@@ -77,4 +77,3 @@ VITE_BC_GOOGLE_ANALYTICS_ID=G-XXXXXXXXXX
   - GDPR-friendly implementation
 
 Configuration is located in `frontend/.env`.
-
