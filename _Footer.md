@@ -1,1 +1,1 @@
-Copyright © Akram El Assas. All rights reserved.
+Fork by XiSZ - Copyright © Akram El Assas. All rights reserved.
