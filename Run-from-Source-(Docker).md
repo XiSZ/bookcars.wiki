@@ -18,3 +18,23 @@
    - MongoDB Express: http://localhost:8084
 
 An admin user is automatically created with the email provided in `BC_ADMIN_EMAIL` in backend/.env.docker and `B00kC4r5 ` as password. You can change the password once you login to the admin panel.
+
+**Important:**
+
+For `admin/.env.docker`, make sure to include these configs:
+```yaml
+# for development inside docker
+VITE_PORT=3001
+VITE_HMR_HOST=localhost
+VITE_HMR_PORT=3001
+VITE_HMR_CLIENT_PORT=3001
+```
+
+For `frontend/.env.docker`, make sure to include these configs:
+```yaml
+# for development inside docker
+VITE_PORT=8080
+VITE_HMR_HOST=localhost
+VITE_HMR_PORT=8080
+VITE_HMR_CLIENT_PORT=8080
+```
